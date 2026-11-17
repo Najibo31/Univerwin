@@ -2528,12 +2528,13 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 }
 /* ordinateur : seuls la recherche et ses boutons gardent le liseré */
 @media (min-width: 1024px) {
-  .ck-emb:not(.ck-sbtn)::after, .ck-emb:not(.ck-sbtn)::before { content: none; }
+  .ck-emb:not(.ck-sbtn):not(.ck-emb-all)::after, .ck-emb:not(.ck-sbtn):not(.ck-emb-all)::before { content: none; }
 }
 
 /* ---------- Onglets du fil : toujours collés en haut (téléphone) ---------- */
+/* (18/11) sur téléphone, la barre des filtres ne suit plus le défilement : elle reste à sa place dans le fil */
 @media (max-width: 1023px) {
-  .ln-bar { position: -webkit-sticky; position: sticky; z-index: 34; }
+  .ln-bar { position: relative !important; top: auto !important; z-index: 2; background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .ln-pill.ck-emb { overflow: visible; }
 }
 
@@ -2701,3 +2702,16 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 :root[data-shell="uw"] .radar-blip[data-cat].is-active .radar-blip-dot :is(svg, .ck-emo) { color: #FFFFFF !important; }
 :root[data-shell="uw"] .radar-blip-deal { background: var(--p-gold) !important; color: #FFFFFF !important; }
 :root[data-shell="uw"] .radar-sweep { background: conic-gradient(from 0deg, color-mix(in srgb, var(--p-gold) 26%, transparent) 0deg, color-mix(in srgb, var(--p-btn) 10%, transparent) 40deg, transparent 75deg, transparent 360deg) !important; }
+
+/* bouton « + » de la barre du bas : liseré chaud au coin, un peu plus présent sur ce fond plein */
+.bn-plus.ck-emb { position: relative; isolation: isolate; }
+.bn-plus.ck-emb::after { padding: 1.75px; background-size: 40px 30px !important; }
+.bn-plus.ck-emb::before { background-size: 38px 28px !important; }
+
+/* ---------- Téléphone : la publication au centre de l'écran s'anime discrètement (18/11) ----------
+   Même liseré que le survol sur ordinateur (un tour, puis il se pose au coin), plus léger. */
+@media (hover: none), (max-width: 1023px) {
+  .ln-card.is-live::after { opacity: 0.6; animation: var(--ck-park-anim) 1.9s cubic-bezier(.3, .6, .3, 1) 1 both; }
+  .ln-card:not(.is-live)::after { opacity: 0; transition: opacity 0.6s ease; }
+}
+@media (prefers-reduced-motion: reduce) { .ln-card.is-live::after { animation: none !important; opacity: 0 !important; } }
