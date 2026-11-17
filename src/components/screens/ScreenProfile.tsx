@@ -28,7 +28,8 @@ import {
 import { useDemo, orderState } from "../../lib/demoStore";
 import { useApp } from "../../context/AppContext";
 import { acctKey } from "../../data/accounts";
-import { CONTRIBUTOR_LEVELS, PERSONAS, MOCK_POSTS } from "../../data/mockData";
+import { CONTRIBUTOR_LEVELS, PERSONAS, MOCK_POSTS, INFLUENCER_POSTS, type Post } from "../../data/mockData";
+import { Play, BarChart3, CalendarDays, Ticket, Star, TriangleAlert, Heart } from "lucide-react";
 import { CoffeeModal } from "../common/CoffeeModal";
 import { LevelBadge } from "../common/LevelBadge";
 import { Emo } from "../common/Emo";
@@ -69,7 +70,7 @@ export const ScreenProfile: React.FC = () => {
   const progress = next ? Math.min(100, Math.max(4, Math.round(((points - level.minPoints) / (next.minPoints - level.minPoints)) * 100))) : 100;
   const influence = Math.min(100, Math.round(points / 25));
 
-  const myPosts = useMemo(() => MOCK_POSTS.filter((p) => p.authorName === name), [name]);
+  const myPosts = useMemo(() => [...MOCK_POSTS, ...INFLUENCER_POSTS].filter((p) => p.authorName === name), [name]);
   const posts = isNewUser ? [] : myPosts.length ? myPosts : MOCK_POSTS.slice(0, 2);
 
   const myShop = useMemo(() => {
@@ -326,20 +327,11 @@ export const ScreenProfile: React.FC = () => {
               <Link to="/creer" className="px-4 py-2 rounded-xl btn-gasra-primary text-sm">{isAr ? "انشر أول منشور" : "Créer ma première publication"}</Link>
             </div>
           )}
-          {tab === "posts" &&
-            posts.map((p) => (
-              <Link key={p.id} to={`/post/${p.id}`} className="block p-4 rounded-2xl border border-gasra-surface-border bg-gasra-surface hover:bg-gasra-surface-subtle transition-colors">
-                <div className="text-[11px] text-gasra-text-muted mb-1">
-                  {p.currentWilaya} · {p.timeAgo}
-                </div>
-                <p className="text-sm text-gasra-text line-clamp-3">{isAr ? p.contentAr : p.contentFr}</p>
-                <div className="flex gap-3 mt-2 text-[11px] text-gasra-text-muted">
-                  <span>{p.commentsCount} commentaires</span>
-                  <span>{p.sharesCount} partages</span>
-                  {p.coffeeTipsDA > 0 && <span><Emo e="☕" /> {p.coffeeTipsDA} DA</span>}
-                </div>
-              </Link>
-            ))}
+          {tab === "posts" && (
+            <div className="pf-feed">
+              {posts.map((p) => <ProfilePostCard key={p.id} p={p} isAr={isAr} />)}
+            </div>
+          )}
 
           {tab === "avis" && isNewUser && (
             <div className="rounded-3xl border border-dashed border-gasra-surface-border py-12 text-center text-sm text-gasra-text-muted">
@@ -381,5 +373,76 @@ export const ScreenProfile: React.FC = () => {
 
       {coffeeOpen && <CoffeeModal isOpen={coffeeOpen} onClose={() => setCoffeeOpen(false)} recipientName={name} postId="profile" />}
     </div>
+  );
+};
+
+
+/* ---------- Carte de publication du profil (fil de l'influenceur) ----------
+   Version compacte du fil : média, type de publication, extrait, et un résumé
+   (sondage, événement, bon plan, avis) avec les réactions. */
+const ProfilePostCard: React.FC<{ p: Post; isAr: boolean }> = ({ p, isAr }) => {
+  const kind = p.dealRef ? "deal" : p.type === "alert" ? "alert" : p.type === "review" ? "review" : p.poll ? "poll" : p.event ? "event" : p.video ? "video" : p.images?.length ? "photo" : "text";
+  const label: Record<string, [string, string]> = {
+    deal: ["Bon plan", "عرض"], alert: ["Info", "تنبيه"], review: ["Avis", "رأي"], poll: ["Sondage", "سبر آراء"],
+    event: ["Événement", "حدث"], video: ["Vidéo", "فيديو"], photo: ["Photos", "صور"], text: ["Publication", "منشور"],
+  };
+  const reacts = Object.values(p.reactions || {}).reduce((n, v) => n + v, 0);
+  const totalVotes = p.poll ? p.poll.options.reduce((n, o) => n + o.votes, 0) : 0;
+  const lead = p.poll ? [...p.poll.options].sort((x, y) => y.votes - x.votes)[0] : null;
+  return (
+    <Link to={`/post/${p.id}`} className={`pf-post k-${kind}`} data-kind={kind}>
+      {(p.video || (p.images && p.images.length > 0)) && (
+        <div className={`pf-media n-${p.video ? 1 : Math.min(p.images!.length, 3)}`}>
+          {p.video ? (
+            <>
+              <img src={p.video.poster} alt="" loading="lazy" />
+              <span className="pf-play"><Play size={18} /></span>
+              <span className="pf-dur">{p.video.duration}</span>
+            </>
+          ) : (
+            p.images!.slice(0, 3).map((src, k) => <img key={k} src={src} alt="" loading="lazy" />)
+          )}
+        </div>
+      )}
+      <div className="pf-pbody">
+        <div className="pf-pmeta">
+          <span className="pf-kind">
+            {kind === "poll" ? <BarChart3 size={12} /> : kind === "event" ? <CalendarDays size={12} /> : kind === "deal" ? <Ticket size={12} /> : kind === "review" ? <Star size={12} /> : kind === "alert" ? <TriangleAlert size={12} /> : kind === "video" ? <Play size={12} /> : null}
+            {isAr ? label[kind][1] : label[kind][0]}
+          </span>
+          <span>{p.timeAgo}</span>
+        </div>
+        <p className="pf-ptext">{isAr ? p.contentAr : p.contentFr}</p>
+
+        {p.poll && lead && (
+          <div className="pf-psum">
+            <span className="pf-pbar"><i style={{ width: `${Math.round((lead.votes / totalVotes) * 100)}%` }} /></span>
+            <small><b>{isAr ? lead.ar : lead.fr}</b> {isAr ? "في المقدمة" : "en tête"} · {Math.round((lead.votes / totalVotes) * 100)} % · {totalVotes.toLocaleString("fr-FR")} votes</small>
+          </div>
+        )}
+        {p.event && (
+          <div className="pf-psum pf-pev">
+            <span className="pf-date"><b>{p.event.day}</b>{p.event.month}</span>
+            <small><b>{isAr ? p.event.titleAr : p.event.titleFr}</b><br />{p.event.whenFr} · {p.event.going} {isAr ? "رايحين" : "y vont"}</small>
+          </div>
+        )}
+        {p.dealRef && (
+          <div className="pf-psum pf-pdeal">
+            <span className="pf-off">{p.dealRef.discount}</span>
+            <small><b>{p.dealRef.businessName}</b> · {p.dealRef.dealPrice} DA <s>{p.dealRef.originalPrice} DA</s></small>
+          </div>
+        )}
+        {p.type === "review" && p.reviewRating && (
+          <div className="pf-stars" aria-label={`${p.reviewRating}/5`}>{Array.from({ length: 5 }).map((_, i) => <Star key={i} size={13} className={i < p.reviewRating! ? "is-on" : ""} />)}</div>
+        )}
+
+        <div className="pf-pfoot">
+          <span><Heart size={13} /> {reacts}</span>
+          <span><MessageCircle size={13} /> {p.commentsCount}</span>
+          <span><Share2 size={13} /> {p.sharesCount}</span>
+          {p.coffeeTipsDA > 0 && <span className="pf-tip"><Emo e="☕" /> {p.coffeeTipsDA} DA</span>}
+        </div>
+      </div>
+    </Link>
   );
 };

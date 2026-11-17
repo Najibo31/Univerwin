@@ -97,7 +97,7 @@ export const UWSidebar: React.FC<{ className?: string }> = ({ className = "" }) 
         ))}
       </nav>
 
-      <button type="button" onClick={() => openPublish()} className="uw-pubbtn ck-pub" title={collapsed ? (isAr ? "نشر" : "Publier") : undefined} aria-haspopup="dialog">
+      <button type="button" onClick={() => openPublish()} className="uw-pubbtn ck-pub ck-emb" title={collapsed ? (isAr ? "نشر" : "Publier") : undefined} aria-haspopup="dialog">
         <PenLine size={16} />
         {!collapsed && <span>{isAr ? "نشر" : "Publier"}</span>}
       </button>

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Send, MessageCircle } from "lucide-react";
 import { useApp } from "../../context/AppContext";
-import { PostComment } from "../../data/mockData";
+import { PostComment, INFLUENCER_POSTS } from "../../data/mockData";
 import { LevelBadge } from "../common/LevelBadge";
 import { ReactionsBar } from "../common/ReactionsBar";
 import { CoffeeModal } from "../common/CoffeeModal";
@@ -14,7 +14,7 @@ export const ScreenPostDetail: React.FC = () => {
   const { posts, language, user, triggerRaniJay } = useApp();
   const isAr = language === "ar";
 
-  const post = posts.find((p) => p.id === id) || posts[0];
+  const post = posts.find((p) => p.id === id) || INFLUENCER_POSTS.find((p) => p.id === id) || posts[0];
   const [comments, setComments] = useState<PostComment[]>(post.comments || []);
   const [newCommentText, setNewCommentText] = useState("");
   const [coffeeModalOpen, setCoffeeModalOpen] = useState(false);

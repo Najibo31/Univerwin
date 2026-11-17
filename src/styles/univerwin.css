@@ -2476,9 +2476,9 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 @keyframes ckHaloOut { from { opacity: 1; } to { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ck-halo { animation: none !important; } }
 /* ordinateur : rien ne change (sauf la recherche, qui a toujours son halo) */
-@media (min-width: 1024px) { .ck-halo:not(.is-all) { display: none; } }
+/* (18/11) ordinateur : le halo s'applique aussi à toutes les fenêtres flottantes */
 /* téléphone / tablette : le halo remplace l'ancien voile sombre plein écran */
-@media (max-width: 1023px) {
+@media all { /* (18/11) étendu à l'ordinateur */
   .ck-hov, .ck-drawer-ov { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   /* le fond de la fenêtre ne doit pas s'estomper (sinon le flou n'apparaît qu'à la fin) : le halo a son propre fondu */
   .ck-modal.ck-hov[data-anim="open"], .ps-ov.ck-hov[data-anim="open"], .ck-sheet-ov.ck-hov[data-anim="open"] { animation: none !important; }
@@ -2511,7 +2511,7 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 .ck-sbtn.ck-emb::before { background: radial-gradient(40px 28px at 0 100%, rgba(255, 255, 255, 0.18), transparent 80%); }
 [dir="rtl"] :is(.ck-emb, .ck-srch-go, .ck-srch-q button)::after { background-position: 0 0; }
 /* téléphone : automatique dans les fenêtres flottantes, sur les boutons qui ne sont pas positionnés à part */
-@media (max-width: 1023px) {
+@media all { /* (18/11) étendu à l'ordinateur */
   :is([data-float], .gasra-drawer-panel) :is(button, .sm-go, .sm-all, .btn-gasra-primary):not(.absolute):not(.fixed):not(.sm-x):not(.ps-x):not(.ck-sheet-x):not(.ck-srch-x):not(.ck-emb):not(.ck-srch-go):not(.ck-srch-q button):not(.ck-noemb):not([class*="rounded-full"]) {
     position: relative; isolation: isolate;
   }
@@ -2529,20 +2529,20 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
   }
 }
 /* ordinateur : seuls la recherche et ses boutons gardent le liseré */
-@media (min-width: 1024px) {
+@media not all { /* (18/11) liseré chaud désormais aussi sur ordinateur */
   .ck-emb:not(.ck-sbtn):not(.ck-emb-all)::after, .ck-emb:not(.ck-sbtn):not(.ck-emb-all)::before { content: none; }
 }
 
 /* ---------- Onglets du fil : toujours collés en haut (téléphone) ---------- */
 /* (18/11) la barre des filtres ne suit plus le défilement (téléphone ET ordinateur) : elle reste à sa place dans le fil */
 :root[data-shell] .ln-bar, html[data-top] .ln-bar { position: relative !important; top: auto !important; z-index: 2; background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-@media (max-width: 1023px) {
+@media all { /* (18/11) étendu à l'ordinateur */
   .ln-bar { position: relative !important; top: auto !important; z-index: 2; background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .ln-pill.ck-emb { overflow: visible; }
 }
 
 /* ---------- Barres de progression : plus elles se remplissent, plus elles se réchauffent ---------- */
-@media (max-width: 1023px) {
+@media all { /* (18/11) étendu à l'ordinateur */
   :root[data-shell="uw"] :is(.sm-list li, .sm-list li.is-hot) .sm-bar i,
   :root[data-shell="uw"] .ck-prog {
     background: linear-gradient(90deg,
@@ -2572,7 +2572,7 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
    Couche fixe dimensionnée sur la plus grande hauteur d'écran (100lvh) : elle ne bouge
    plus quand la barre d'adresse du téléphone apparaît / disparaît au défilement ;
    ni flou, ni mélange, ni animation → aucun recalcul pendant le défilement. */
-@media (max-width: 1023px) {
+@media all { /* (18/11) étendu à l'ordinateur */
   .ck-depth {
     position: fixed; top: 0; left: 0; right: 0; bottom: auto;
     height: 100vh; height: 100lvh;
@@ -2711,13 +2711,32 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 .bn-plus.ck-emb::after { padding: 1.75px; background-size: 40px 30px !important; }
 .bn-plus.ck-emb::before { background-size: 38px 28px !important; }
 
-/* ---------- Téléphone : la publication au centre de l'écran s'anime discrètement (18/11) ----------
-   Même liseré que le survol sur ordinateur (un tour, puis il se pose au coin), plus léger. */
-@media (hover: none), (max-width: 1023px) {
-  .ln-card.is-live::after { opacity: 0.6; animation: var(--ck-park-anim) 1.9s cubic-bezier(.3, .6, .3, 1) 1 both; }
-  .ln-card:not(.is-live)::after { opacity: 0; transition: opacity 0.6s ease; }
+/* ---------- Téléphone : la publication qui arrive au milieu de l'écran s'anime une fois (18/11) ----------
+   Un reflet (couleur principale → accent chaud) file le long du bord puis s'éteint,
+   et la carte monte d'un cheveu. Sans propriété animée spéciale : marche sur tous les téléphones. */
+@keyframes ckCardSweep {
+  0%   { background-position: 120% 0; opacity: 0; }
+  12%  { opacity: 1; }
+  78%  { opacity: 1; }
+  100% { background-position: -20% 0; opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .ln-card.is-live::after { animation: none !important; opacity: 0 !important; } }
+@keyframes ckCardRise {
+  from { transform: translateY(6px); }
+  to   { transform: none; }
+}
+@media (hover: none), (max-width: 1023px) {
+  :root[data-shell] .ln-card::after {
+    padding: 2px !important;
+    background: linear-gradient(105deg, transparent 0%, transparent 34%, color-mix(in srgb, var(--ck-g1) 70%, transparent) 42%, var(--p-gold) 50%, var(--p-gold) 54%, color-mix(in srgb, var(--p-gold) 35%, transparent) 60%, transparent 68%, transparent 100%) !important;
+    background-size: 240% 100% !important; background-repeat: no-repeat !important; background-position: 120% 0;
+    opacity: 0; animation: none !important;
+  }
+  :root[data-shell] .ln-card.is-seen::after { animation: ckCardSweep 1.7s cubic-bezier(.35, .6, .3, 1) 0.05s 1 both !important; }
+  :root[data-shell] .ln-card.is-seen { animation: ckCardRise 0.5s cubic-bezier(.2, .8, .3, 1) both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-shell] .ln-card.is-seen, :root[data-shell] .ln-card.is-seen::after { animation: none !important; }
+}
 
 /* ---------- Séparation en haut des histoires, portée par la barre du haut (téléphone, fil) ----------
    Le fil est collé sous la barre : il s'efface quand la barre se cache au défilement
@@ -2728,3 +2747,47 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
   opacity: 0.9; transition: opacity 0.25s ease;
 }
 .ck-mtop.has-sep.is-hidden::after { opacity: 0; transition-duration: 0.12s; }
+
+/* ---------- Profil : fil de l'influenceur (18/11) ---------- */
+.pf-feed { display: grid; gap: 12px; }
+@media (min-width: 900px) { .pf-feed { display: block; columns: 2; column-gap: 12px; } .pf-feed > .pf-post { break-inside: avoid; margin-bottom: 12px; } }
+.pf-post {
+  --kc: var(--p-btn);
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 20px; background: var(--p-surface); color: var(--p-ink);
+  box-shadow: inset 0 0 0 1px var(--uw-line);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.pf-post:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kc) 40%, transparent), 0 12px 28px -18px color-mix(in srgb, var(--kc) 60%, transparent); }
+.pf-post.k-deal { --kc: var(--p-gold); }
+.pf-post.k-alert { --kc: var(--uw-bad, #C0392B); }
+.pf-post.k-review { --kc: var(--ck-warm); }
+.pf-post.k-poll { --kc: var(--p-btn); }
+.pf-post.k-event { --kc: var(--uw-ok, #1F7A5C); }
+.pf-post.k-video { --kc: var(--p-gold); }
+.pf-media { position: relative; display: grid; gap: 2px; background: var(--p-soft); }
+.pf-media.n-1 { aspect-ratio: 16 / 9; }
+.pf-media.n-2 { grid-template-columns: 1fr 1fr; aspect-ratio: 2 / 1; }
+.pf-media.n-3 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; aspect-ratio: 16 / 9; }
+.pf-media.n-3 img:first-child { grid-row: span 2; }
+.pf-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pf-play { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--p-gold) 88%, transparent); color: #FFFFFF; box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.5); }
+.pf-dur { position: absolute; right: 10px; bottom: 10px; padding: 2px 7px; border-radius: 8px; font: 600 11px "IBM Plex Mono", monospace; color: #FFFFFF; background: rgba(0, 0, 0, 0.55); }
+.pf-pbody { padding: 12px 14px 12px; display: flex; flex-direction: column; gap: 8px; }
+.pf-pmeta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--p-ink3); }
+.pf-kind { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; color: var(--kc); background: color-mix(in srgb, var(--kc) 13%, transparent); }
+.pf-ptext { font-size: 14px; line-height: 1.55; color: var(--p-ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.pf-psum { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: color-mix(in srgb, var(--kc) 8%, var(--p-soft)); font-size: 12px; color: var(--p-ink2); }
+.pf-psum b { color: var(--p-ink); }
+.pf-psum:has(.pf-pbar) { flex-direction: column; align-items: stretch; gap: 6px; }
+.pf-pbar { display: block; height: 5px; border-radius: 5px; background: color-mix(in srgb, var(--p-ink) 10%, transparent); overflow: hidden; }
+.pf-pbar i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--p-btn), var(--p-gold)); }
+.pf-date { flex: none; width: 42px; height: 44px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; font-size: 10px; text-transform: uppercase; color: var(--kc); background: color-mix(in srgb, var(--kc) 14%, var(--p-surface)); }
+.pf-date b { font-size: 17px; }
+.pf-off { flex: none; padding: 5px 8px; border-radius: 9px; font-weight: 800; font-size: 13px; color: #FFFFFF; background: linear-gradient(135deg, var(--p-gold), color-mix(in srgb, var(--p-gold) 55%, var(--ck-warm))); }
+.pf-psum s { opacity: 0.6; }
+.pf-stars { display: flex; gap: 2px; color: color-mix(in srgb, var(--p-ink) 25%, transparent); }
+.pf-stars .is-on { color: var(--ck-warm); fill: currentColor; }
+.pf-pfoot { display: flex; align-items: center; gap: 14px; padding-top: 8px; border-top: 1px solid var(--uw-line); font-size: 12px; color: var(--p-ink3); }
+.pf-pfoot span { display: inline-flex; align-items: center; gap: 4px; }
+.pf-pfoot .pf-tip { margin-inline-start: auto; color: var(--ck-warm); font-weight: 600; }

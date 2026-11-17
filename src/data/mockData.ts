@@ -1026,3 +1026,82 @@ const EXTRA_POSTS: Post[] = [
   while (o < original.length) merged.push(original[o++]);
   MOCK_POSTS.splice(0, MOCK_POSTS.length, ...merged);
 }
+
+/* ---------------------------------------------------------------------------
+   Fil de l'influenceur (Amine Rezgui, créateur local certifié) : ses publications
+   affichées sur son profil (photos, vidéo, sondage, événement, bon plan, avis, info).
+   --------------------------------------------------------------------------- */
+const P = (f: string) => `/assets/products/${f}`;
+const amine = (p: Partial<Post> & Pick<Post, "id" | "contentFr" | "contentAr">): Post =>
+  mkPost({
+    authorId: "user-amine", authorName: "Amine Rezgui", authorRole: "Créateur local",
+    authorLevel: { levelNumber: 2, titleFr: "Weld el Houma", titleAr: "ولد الحومة" },
+    ...p,
+  });
+
+export const INFLUENCER_POSTS: Post[] = [
+  amine({
+    id: "post-am1", timeAgo: "Il y a 1 h",
+    contentFr: "Nouvelle vidéo 🎬 La tournée des meilleures garantitas de Bab Ezzouar : 5 adresses, 5 notes, un seul gagnant. Vous êtes d'accord avec mon classement ?",
+    contentAr: "فيديو جديد 🎬 جولة أحسن كرنطيطة في باب الزوار : 5 بلايص، 5 نقاط، رابح واحد. راكم متفقين مع الترتيب تاعي ؟",
+    video: { poster: P("event-front-de-mer.jpg"), duration: "1:12" },
+    reactions: { hbel: 214, ya3tik_saha: 131, hhhh: 22 }, commentsCount: 47, sharesCount: 63, coffeeTipsDA: 650,
+  }),
+  amine({
+    id: "post-am2", timeAgo: "Il y a 3 h",
+    contentFr: "Prochain épisode de « Houma par houma » : c'est vous qui choisissez le quartier 👇",
+    contentAr: "الحلقة الجاية من « حومة بحومة » : انتوما اللي تختارو الحومة 👇",
+    poll: {
+      endsFr: "Fin du vote dans 1 jour",
+      options: [
+        { fr: "La Casbah", ar: "القصبة", votes: 312 },
+        { fr: "Kouba", ar: "القبة", votes: 148 },
+        { fr: "Hussein Dey", ar: "حسين داي", votes: 201 },
+        { fr: "El Harrach", ar: "الحراش", votes: 96 },
+      ],
+    },
+    reactions: { ya3tik_saha: 88, m3ak: 41 }, commentsCount: 29, sharesCount: 12,
+  }),
+  amine({
+    id: "post-am3", timeAgo: "Hier",
+    contentFr: "Ce matin au marché de Bab Ezzouar : dattes Deglet Nour, miel de montagne et les premières olives. Les prix sont dans les commentaires 🧺",
+    contentAr: "الصباح في سوق باب الزوار : دقلة نور، عسل الجبل وأول الزيتون. الأسوام في التعليقات 🧺",
+    images: [P("dattes.jpg"), P("miel.jpg"), P("huile-olive.jpg")],
+    reactions: { hbel: 156, ya3tik_saha: 74 }, commentsCount: 38, sharesCount: 21, coffeeTipsDA: 200,
+  }),
+  amine({
+    id: "post-am4", timeAgo: "Hier",
+    contentFr: "Rencontre des créateurs du quartier 🤝 On parle contenu local, bons plans et partenariats avec les commerçants. Places limitées, venez avec vos idées !",
+    contentAr: "لقاء صناع المحتوى في الحومة 🤝 نهدرو على المحتوى المحلي، العروض والشراكة مع التجار. البلايص محدودة، جيبو أفكاركم !",
+    event: { titleFr: "Rencontre des créateurs locaux", titleAr: "لقاء صناع المحتوى المحليين", day: "23", month: "nov.", whenFr: "Lundi · 18h", placeFr: "Café des Frères, Kouba", going: 57 },
+    reactions: { rani_jay: 64, hbel: 18 }, commentsCount: 16, sharesCount: 22,
+  }),
+  amine({
+    id: "post-am5", timeAgo: "Il y a 2 j", type: "deal_promo",
+    contentFr: "Pour mes abonnés : -25 % sur les écouteurs sans fil chez Amine Tech Corner, cette semaine seulement. Testés pendant un mois, la batterie tient vraiment 🎧",
+    contentAr: "لمتابعيني : -25% على الكيتمان بلا خيط عند Amine Tech Corner، هاد السمانة برك. جربتهم شهر، الباتري تصبر بصح 🎧",
+    images: [P("ecouteurs.jpg")],
+    dealRef: { ...MOCK_DEALS[0], id: "deal-am5", businessName: "Amine Tech Corner", businessId: "biz-am5", titleFr: "Écouteurs sans fil Pro", titleAr: "سماعات بلا خيط", discount: "-25%", originalPrice: 5500, dealPrice: 4100, creatorCommissionDA: 250, category: "Électronique" },
+    reactions: { ya3tik_saha: 61, rani_jay: 33 }, commentsCount: 11, sharesCount: 15,
+  }),
+  amine({
+    id: "post-am6", timeAgo: "Il y a 3 j", type: "review", reviewRating: 5,
+    contentFr: "Avis : l'atelier de réparation de Ammi Saïd a sauvé mon téléphone en 20 minutes, prix honnête et travail propre. Une adresse à garder ⭐⭐⭐⭐⭐",
+    contentAr: "رأيي : ورشة عمي سعيد صلحتلي التيليفون في 20 دقيقة، سومة معقولة وخدمة نقية. عنوان لازم تحفظوه ⭐⭐⭐⭐⭐",
+    images: [P("reparation.jpg")],
+    reactions: { ya3tik_saha: 97, m3ak: 12 }, commentsCount: 9, sharesCount: 7,
+  }),
+  amine({
+    id: "post-am7", timeAgo: "Il y a 4 j", type: "alert",
+    contentFr: "Info utile ⚠️ Coupure d'eau prévue jeudi de 8h à 14h à la Cité 5 Juillet et autour du marché. Pensez à faire des réserves et partagez à vos voisins.",
+    contentAr: "معلومة مهمة ⚠️ قطع الما نهار الخميس من 8 حتى 14 في حي 5 جويلية وقرب السوق. خبيو الما وبارطاجيو للجيران.",
+    reactions: { m3ak: 120, ya3tik_saha: 46 }, commentsCount: 24, sharesCount: 88,
+  }),
+  amine({
+    id: "post-am8", timeAgo: "Il y a 5 j",
+    contentFr: "Le jardin partagé de la cité a enfin ses premières tomates 🍅 Merci aux 30 voisins qui ont donné un coup de main depuis l'été.",
+    contentAr: "الجنينة المشتركة تاع الحي جابت أول طماطم 🍅 شكرا للـ 30 جار اللي عاونو من الصيف.",
+    images: [P("jardin.jpg"), P("plaid.jpg")],
+    reactions: { hbel: 133, ya3tik_saha: 90 }, commentsCount: 19, sharesCount: 10,
+  }),
+];
