@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { CkHalo } from "../common/CkHalo";
 import { Link } from "react-router-dom";
 import {
   MapPin,
@@ -220,8 +221,9 @@ export const ScreenBusiness: React.FC = () => {
 
       {/* QR Code Simulation Modal for the deal */}
       {showQRModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4">
-          <div className="w-full max-w-xs rounded-3xl bg-gasra-surface p-6 text-center border border-gasra-surface-border shadow-2xl">
+        <div className="ck-hov fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4">
+          <CkHalo />
+          <div data-float className="relative w-full max-w-xs rounded-3xl bg-gasra-surface p-6 text-center border border-gasra-surface-border shadow-2xl">
             <h3 className="font-bold text-sm text-gasra-text mb-1">
               {isAr ? "امسح عند الكاسة للاستفادة" : "Présentez ce QR au comptoir"}
             </h3>

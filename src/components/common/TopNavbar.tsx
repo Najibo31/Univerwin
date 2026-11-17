@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
-  Search,
   Bell,
   Wallet,
   Menu,
@@ -14,6 +13,8 @@ import { useApp } from "../../context/AppContext";
 import { Sidebar } from "./Sidebar";
 import { NotificationDropdown } from "./NotificationDropdown";
 import { CelestialThemeToggle } from "./CelestialThemeToggle";
+import { SearchButton } from "./SearchOverlay";
+import { CkHalo } from "./CkHalo";
 import { LayoutCompare } from "./LayoutCompare";
 
 export const TopNavbar: React.FC = () => {
@@ -32,16 +33,7 @@ export const TopNavbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const drawer = usePresence(mobileMenuOpen, 240);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const navigate = useNavigate();
-
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      navigate(`/explorer?q=${encodeURIComponent(searchQuery)}`);
-    }
-  };
-
+  const panelRef = React.useRef<HTMLDivElement | null>(null);
   return (
     <>
       <header className="relative z-40 w-full gasra-topbar no-gradient-border">
@@ -60,57 +52,10 @@ export const TopNavbar: React.FC = () => {
             <Wordmark size="sm" />
           </div>
 
-          {/* Center: Universal Search Input matching user's screenshot ("Rechercher partout") */}
-          <form
-            onSubmit={handleSearchSubmit}
-            className="flex-1 max-w-lg mx-2 sm:mx-6 hidden md:block"
-          >
-            <div className="relative">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Rechercher partout (commerces, posts, wilaya...)"
-                className="w-full pl-10 pr-12 py-2 rounded-2xl bg-gasra-surface/90 border border-gasra-surface-border focus:border-gasra-accent focus:ring-2 focus:ring-gasra-accent/30 text-xs sm:text-sm text-gasra-text placeholder:text-gasra-text-muted transition-all outline-none"
-              />
-              <Search
-                size={16}
-                className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gasra-text-muted"
-              />
-              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-mono px-1.5 py-0.5 rounded bg-gasra-surface-subtle border border-gasra-surface-border text-gasra-text-muted">
-                ⌘K
-              </span>
-            </div>
-          </form>
-
-          {/* Right: Quick controls (Theme, Language pills, Trophies, Notifications, Wallet) */}
+          {/* Droite : recherche (bouton coloré), trophées, notifications, portefeuille.
+              Le thème et la langue sont dans le menu ☰. */}
           <div className="flex items-center gap-1.5 sm:gap-2.5">
-            {/* Theme Toggle — cadran d'éclipse céleste */}
-            <CelestialThemeToggle />
-
-            {/* Language Selector Pills: FR / EN / عربي / ⵜⴰⵎ (matching screenshot) */}
-            <div dir="ltr" className="flex items-center p-0.5 rounded-xl bg-gasra-surface-subtle border border-gasra-surface-border text-[11px] font-bold">
-              <button
-                onClick={() => setLanguage("fr")}
-                className={`w-10 text-center py-1 rounded-lg transition-colors ${
-                  language === "fr"
-                    ? "bg-gasra-accent text-gasra-on-accent shadow-xs"
-                    : "text-gasra-text-secondary hover:text-gasra-accent"
-                }`}
-              >
-                FR
-              </button>
-              <button
-                onClick={() => setLanguage("ar")}
-                className={`w-10 text-center py-1 rounded-lg transition-colors ${
-                  language === "ar"
-                    ? "bg-gasra-accent text-gasra-on-accent shadow-xs"
-                    : "text-gasra-text-secondary hover:text-gasra-accent"
-                }`}
-              >
-                عربي
-              </button>
-            </div>
+            <SearchButton />
 
             {/* Gamification / Missions Icon - Golden Trophy */}
             <Link
@@ -128,6 +73,7 @@ export const TopNavbar: React.FC = () => {
             <div className="relative">
               <button
                 onClick={() => setNotificationsOpen(!notificationsOpen)}
+                data-notif-trigger
                 className={`relative p-2 rounded-xl transition-all group ${
                   notificationsOpen
                     ? "bg-gasra-accent/20 text-gasra-accent"
@@ -169,10 +115,11 @@ export const TopNavbar: React.FC = () => {
       {drawer.mounted && (
         <div data-anim={drawer.state} className="ck-drawer fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            className="ck-drawer-ov fixed inset-0 bg-black/60 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="gasra-drawer-panel relative w-72 max-w-[80vw] h-full border-r border-gasra-surface-border p-4 flex flex-col z-10 shadow-2xl overflow-y-auto">
+          <CkHalo state={drawer.state} target={panelRef} />
+          <div ref={panelRef} className="gasra-drawer-panel relative w-72 max-w-[80vw] h-full border-r border-gasra-surface-border p-4 flex flex-col z-10 shadow-2xl overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-gasra-surface-border mb-3">
               <Wordmark size="md" />
               <button
@@ -181,6 +128,20 @@ export const TopNavbar: React.FC = () => {
               >
                 <X size={18} />
               </button>
+            </div>
+            {/* Réglages d'affichage : thème et langue (sortis de la barre du haut) */}
+            <div className="ck-dset" role="group" aria-label={language === "ar" ? "إعدادات العرض" : "Affichage"}>
+              <div className="ck-dset-row">
+                <span>{language === "ar" ? "المظهر" : "Thème"}<small>{theme === "dark" ? (language === "ar" ? "ليلي" : "Nuit") : (language === "ar" ? "نهاري" : "Jour")}</small></span>
+                <CelestialThemeToggle className="ck-noemb" />
+              </div>
+              <div className="ck-dset-row">
+                <span>{language === "ar" ? "اللغة" : "Langue"}</span>
+                <div dir="ltr" className="ck-dset-lang">
+                  <button type="button" aria-pressed={language === "fr"} onClick={() => setLanguage("fr")} className={language === "fr" ? "ck-emb" : ""}>FR</button>
+                  <button type="button" aria-pressed={language === "ar"} onClick={() => setLanguage("ar")} className={language === "ar" ? "ck-emb" : ""}>عربي</button>
+                </div>
+              </div>
             </div>
             <div className="uw-drawer-compare px-3 pt-3"><LayoutCompare inline /></div>
             <Sidebar onItemClick={() => setMobileMenuOpen(false)} isMobileDrawer={true} />

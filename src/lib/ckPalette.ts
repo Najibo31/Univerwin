@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 
 /**
  * Palette de couleurs du site (indépendante du mode clair / sombre) :
- *  - « lagune »  : Chaux & lagune (clair) · Lagune de nuit (sombre) — par défaut
- *  - « alger »   : Nuit d'Alger (sombre, bleu #A8C8F0) · Alger la Blanche (clair)
+ *  - « lagune »  : Chaux & lagune (clair) · Lagune de nuit (sombre)
+ *  - « alger »   : Nuit d'Alger (sombre, bleu #A8C8F0) · Alger la Blanche (clair) — par défaut
  * Stockée sur l'appareil ; appliquée via <html data-ck-pal="…"> (voir index.html).
  */
 export type CkPalette = "lagune" | "alger";
@@ -12,9 +12,9 @@ const EVT = "ck-palette";
 
 export function getCkPalette(): CkPalette {
   try {
-    return localStorage.getItem(KEY) === "alger" ? "alger" : "lagune";
+    return localStorage.getItem(KEY) === "lagune" ? "lagune" : "alger";
   } catch {
-    return "lagune";
+    return "alger";
   }
 }
 

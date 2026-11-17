@@ -146,9 +146,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Sombre par défaut ; le choix de l'utilisateur est mémorisé (lu aussi par index.html avant l'affichage)
   const [theme, setTheme] = useState<Theme>(() => {
     try {
-      return (localStorage.getItem("gasra.theme") as Theme) || "light";
+      return (localStorage.getItem("gasra.theme") as Theme) || "dark";
     } catch {
-      return "light";
+      return "dark";
     }
   });
   // Version UniverWin : un seul style, « patrimoine »

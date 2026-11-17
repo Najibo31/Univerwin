@@ -250,7 +250,7 @@ export const ScreenMissions: React.FC = () => {
                         </span>
                       </div>
                       <div className="h-1.5 rounded-full bg-gasra-surface-subtle overflow-hidden">
-                        <motion.div className="h-full rounded-full bg-gasra-accent" initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.8, ease: "easeOut" }} />
+                        <motion.div className={`ck-prog h-full rounded-full bg-gasra-accent ${pct >= 85 ? "is-near" : ""}`} style={{ ["--pct" as string]: pct } as React.CSSProperties} initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ duration: 0.8, ease: "easeOut" }} />
                       </div>
                       {m.status === "available" && (
                         <button disabled={full} onClick={() => join(m.id)} className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl btn-gasra-primary text-sm disabled:opacity-40">

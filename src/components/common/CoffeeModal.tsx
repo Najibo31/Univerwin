@@ -1,4 +1,5 @@
 import { usePresence } from "../../hooks/usePresence";
+import { CkHalo } from "./CkHalo";
 import React, { useState } from "react";
 import { X, Coffee, Check, AlertCircle } from "lucide-react";
 import { useApp } from "../../context/AppContext";
@@ -47,8 +48,9 @@ export const CoffeeModal: React.FC<CoffeeModalProps> = ({
   };
 
   return (
-    <div data-anim={pres.state} className="ck-modal fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4">
-      <div className="relative w-full max-w-sm rounded-3xl bg-gasra-surface border border-gasra-surface-border p-6 shadow-2xl text-gasra-text">
+    <div data-anim={pres.state} className="ck-modal ck-hov fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4">
+      <CkHalo state={pres.state} />
+      <div data-float className="relative w-full max-w-sm rounded-3xl bg-gasra-surface border border-gasra-surface-border p-6 shadow-2xl text-gasra-text">
         <button
           onClick={onClose}
           className="absolute top-5 end-5 p-1.5 rounded-full text-gasra-text-muted hover:bg-gasra-surface-subtle"

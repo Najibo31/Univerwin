@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { CkHalo } from "../common/CkHalo";
 import { useParams, Link, useNavigate } from "react-router-dom";
 import {
   ShieldCheck,
@@ -168,8 +169,9 @@ export const ScreenMarketplace: React.FC = () => {
 
         {/* Escrow Modal */}
         {escrowModalOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4 animate-in fade-in">
-            <div className="w-full max-w-sm rounded-3xl bg-gasra-surface p-6 border border-gasra-surface-border shadow-2xl text-gasra-text">
+          <div className="ck-hov fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4 animate-in fade-in">
+            <CkHalo />
+            <div data-float className="relative w-full max-w-sm rounded-3xl bg-gasra-surface p-6 border border-gasra-surface-border shadow-2xl text-gasra-text">
               {escrowSuccess ? (
                 <div className="py-6 text-center">
                   <div className="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto mb-3">

@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Image, Video, BarChart3, CalendarDays } from "lucide-react";
 import { openPublish } from "../../lib/publishStore";
 import type { DraftKind } from "../../lib/postDraft";
 import { Tag } from "lucide-react";
 import { useApp } from "../../context/AppContext";
+import { Emo } from "../common/Emo";
 
 
 /**
@@ -22,15 +23,17 @@ export function greetAr() {
 }
 
 export const UWComposer: React.FC = () => {
-  const { user } = useApp();
+  const { user, language } = useApp();
+  const isAr = language === "ar";
   const navigate = useNavigate();
   const [scope, setScope] = useState<"quartier" | "ville">("quartier");
   const [txt, setTxt] = useState("");
   const [err, setErr] = useState(false);
   const [open, setOpen] = useState(false);
+  const taRef = React.useRef<HTMLTextAreaElement | null>(null);
   const firstName = user.name.split(" ")[0];
   const hints = [
-    `Quoi de neuf dans ta houma, ${firstName} ?`,
+    "Quoi de neuf dans ta houma ?",
     "Un bon plan à partager ?",
     "Une question pour tes voisins ?",
     "Raconte-nous ta journée…",
@@ -42,26 +45,53 @@ export const UWComposer: React.FC = () => {
     const t = setInterval(() => setHint((i) => (i + 1) % hints.length), 3800);
     return () => clearInterval(t);
   }, [open, txt]); // eslint-disable-line react-hooks/exhaustive-deps
+  React.useEffect(() => { if (open) taRef.current?.focus(); }, [open]);
   const go = (k?: DraftKind) => { openPublish(k, txt.trim() || undefined); setTxt(""); setOpen(false); };
+  const today = new Date().toLocaleDateString(isAr ? "ar-DZ" : "fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  void navigate;
+
+  /* salutation du moment fusionnée avec la zone de publication (une seule ligne repliée) */
+  const greeting = (
+    <span className="ck-cg-t" title={today}>
+      <span className="ck-cg-ar" lang={isAr ? "fr" : "ar"} dir={isAr ? "ltr" : "rtl"}>{isAr ? greet() : greetAr()}</span>
+      <span className="ck-cg-sep" aria-hidden="true">·</span>
+      {isAr ? "مرحبا" : greet()}, <b>{firstName}</b>
+      <span className="ck-wave" aria-hidden="true"><Emo e="👋" /></span>
+    </span>
+  );
 
   return (
     <section
-      className={`uw-comp gasra-card-glass rounded-3xl ${open ? "is-open" : "is-folded"}`}
+      className={`uw-comp ck-comp gasra-card-glass rounded-3xl ${open ? "is-open" : "is-folded"}`}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node) && !txt.trim()) { setOpen(false); setErr(false); }
       }}
     >
       <div className="uw-ctop">
         <span className="uw-av">{user.avatarInitials}</span>
-        <textarea
-          value={txt}
-          onChange={(e) => { setTxt(e.target.value); if (err) setErr(false); }}
-          onFocus={() => setOpen(true)}
-          onClick={() => setOpen(true)}
-          rows={open ? 3 : 1}
-          placeholder={hints[hint]}
-          aria-label="Écrire une publication"
-        />
+        {open ? (
+          <div className="ck-cg-open">
+            <span className="ck-cg-line">{greeting}</span>
+            <textarea
+              ref={taRef}
+              value={txt}
+              onChange={(e) => { setTxt(e.target.value); if (err) setErr(false); }}
+              rows={3}
+              placeholder={hints[hint]}
+              aria-label="Écrire une publication"
+            />
+          </div>
+        ) : (
+          <button type="button" className="ck-cg-fold" onClick={() => setOpen(true)} onFocus={() => setOpen(true)} aria-label="Écrire une publication">
+            <span className="ck-cg-line">{greeting}</span>
+            <span key={hint} className="ck-cg-hint">{txt || hints[hint]}</span>
+          </button>
+        )}
+        {!open && (
+          <Link to="/portefeuille" className="ck-cg-pts xl:hidden" title={today}>
+            {(user.points ?? 0).toLocaleString("fr-FR")}<small>pts</small>
+          </Link>
+        )}
       </div>
       {err && <p className="uw-err">Écris quelque chose avant de publier.</p>}
       {open && (
@@ -76,7 +106,7 @@ export const UWComposer: React.FC = () => {
         </div>
         <button
           type="button"
-          className="uw-btn"
+          className="uw-btn ck-emb"
           onClick={() => (txt.trim() ? go("text") : setErr(true))}
         >
           Publier

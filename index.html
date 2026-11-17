@@ -4,8 +4,12 @@
     <!-- Applique le thème avant le premier affichage (évite le flash clair → sombre) -->
     <script>
       (function () {
-        var t = "light", s = "patrimoine", p = "f", l = "blocs";
-        try { t = localStorage.getItem("gasra.theme") || "light"; p = localStorage.getItem("gasra.palette") || "uw"; if (p === "uw") p = (t === "dark" ? "a" : "e"); l = localStorage.getItem("gasra.layout") === "flux" ? "flux" : "blocs"; } catch (e) {}
+        var t = "dark", s = "patrimoine", p = "f", l = "blocs";
+        try {
+          // démarrage sur « Nuit d'Alger » (palette bleue, mode nuit) — appliqué une fois, ensuite le choix de l'utilisateur est gardé
+          if (!localStorage.getItem("ck.defaults.v2")) { localStorage.setItem("gasra.theme", "dark"); localStorage.setItem("ck.palette", "alger"); localStorage.setItem("ck.defaults.v2", "1"); }
+        } catch (e) {}
+        try { t = localStorage.getItem("gasra.theme") || "dark"; p = localStorage.getItem("gasra.palette") || "uw"; if (p === "uw") p = (t === "dark" ? "a" : "e"); l = localStorage.getItem("gasra.layout") === "flux" ? "flux" : "blocs"; } catch (e) {}
         var d = document.documentElement;
         d.setAttribute("data-theme", t);
         d.setAttribute("data-style", s);
@@ -13,7 +17,8 @@
         d.setAttribute("data-shell", "uw");
         d.setAttribute("data-layout", l);
         if (t === "dark") d.classList.add("dark");
-        try { if (localStorage.getItem("ck.palette") === "alger") d.setAttribute("data-ck-pal", "alger"); } catch (e) {}
+        var cp = "alger"; try { cp = localStorage.getItem("ck.palette") || "alger"; } catch (e) {}
+        if (cp !== "lagune") d.setAttribute("data-ck-pal", "alger");
       })();
     </script>
     <meta charset="UTF-8" />
@@ -21,7 +26,7 @@
     <title>Gasra (قصرة) — De ton quartier, à ton pays</title>
     <meta name="description" content="Plateforme sociale algérienne : transforme le temps passé sur son téléphone en revenu local avec les Bons du quartier et la réputation par wilaya." />
     <meta name="theme-color" content="#F5EDE0" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1A1714" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#01081B" media="(prefers-color-scheme: dark)" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

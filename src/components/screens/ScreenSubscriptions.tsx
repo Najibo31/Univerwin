@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { CkHalo } from "../common/CkHalo";
 import { useNavigate } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, Zap, Star, Crown, ShieldCheck, Check, X, CheckCircle2 } from "lucide-react";
@@ -93,8 +94,9 @@ export const ScreenSubscriptions: React.FC = () => {
       <AnimatePresence>
         {target && (
           <motion.div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <div className="absolute inset-0 bg-black/55 backdrop-blur-sm" onClick={() => setConfirm(null)} />
-            <motion.div initial={{ y: 30 }} animate={{ y: 0 }} exit={{ y: 30 }} className="relative w-full max-w-sm gasra-card-glass rounded-3xl p-6 space-y-4 text-center">
+            <div className="ck-hov absolute inset-0 bg-black/55 backdrop-blur-sm" onClick={() => setConfirm(null)} />
+            <CkHalo />
+            <motion.div data-float initial={{ y: 30 }} animate={{ y: 0 }} exit={{ y: 30 }} className="relative w-full max-w-sm gasra-card-glass rounded-3xl p-6 space-y-4 text-center">
               <button onClick={() => setConfirm(null)} className="absolute top-3 end-3 p-1.5 rounded-xl hover:bg-gasra-surface-subtle" aria-label="Fermer">
                 <X size={17} />
               </button>

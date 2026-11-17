@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { CkHalo } from "./CkHalo";
 import { Link } from "react-router-dom";
 import { Sparkles, X, Clock, Users, ChevronRight } from "lucide-react";
 import { useApp } from "../../context/AppContext";
@@ -48,7 +49,7 @@ export const SpecialMissionsList: React.FC<{ onGo?: () => void }> = ({ onGo }) =
             </span>
             <span><Users size={12} />{isAr ? `${m.spots} أماكن` : `${m.spots} places`}</span>
           </div>
-          <span className="sm-bar"><i style={{ width: `${m.pct}%` }} /></span>
+          <span className="sm-bar"><i className={m.pct >= 85 ? "is-near" : ""} style={{ width: `${m.pct}%`, ["--pct" as string]: m.pct } as React.CSSProperties} /></span>
           <div className="sm-foot">
             <span className="sm-faces" aria-label={`${m.joined} participants`}>
               {m.faces.map((f) => <span key={f}>{f}</span>)}
@@ -92,8 +93,9 @@ export const SpecialMissionsTab: React.FC = () => {
         <span className="sm-tab-n">{SPECIAL.length}</span>
       </button>
 
+      {pres.mounted && <CkHalo state={pres.state} />}
       {pres.mounted && (
-        <aside id="sm-panel" dir={isAr ? "rtl" : "ltr"} className="sm-panel" data-anim={pres.state} aria-label={isAr ? "مهام خاصة" : "Missions spéciales"}>
+        <aside id="sm-panel" data-float dir={isAr ? "rtl" : "ltr"} className="sm-panel" data-anim={pres.state} aria-label={isAr ? "مهام خاصة" : "Missions spéciales"}>
           <header className="sm-head">
             <span className="sm-ic"><Sparkles size={16} /></span>
             <div>

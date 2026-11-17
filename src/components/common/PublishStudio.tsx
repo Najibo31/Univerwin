@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import { CkHalo } from "./CkHalo";
 import { useNavigate, useLocation } from "react-router-dom";
 import { BarChart3, CalendarDays, Globe2, Image as ImageIcon, ImagePlus, MapPin, Minus, Plus, RefreshCw, Sparkles, Tag, Trash2, Type, X, CheckCircle2 } from "lucide-react";
 import { useApp } from "../../context/AppContext";
@@ -195,8 +196,10 @@ export const PublishStudio: React.FC = () => {
   return (
     <>
       {pres.mounted && (
-        <div data-anim={pres.state} className="ps-ov" onClick={() => closePublish()} role="dialog" aria-modal="true" aria-labelledby="ps-title">
+        <div data-anim={pres.state} className="ps-ov ck-hov" onClick={() => closePublish()} role="dialog" aria-modal="true" aria-labelledby="ps-title">
+          <CkHalo state={pres.state} />
           <div
+            data-float
             className="ps-dialog"
             onClick={(e) => e.stopPropagation()}
             onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); submit(); } }}

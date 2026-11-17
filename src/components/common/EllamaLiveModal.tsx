@@ -1,4 +1,5 @@
 import { usePresence } from "../../hooks/usePresence";
+import { CkHalo } from "./CkHalo";
 import React, { useEffect, useState } from "react";
 import { X, Radio, Users, Mic, MicOff, Video, VideoOff, Heart, Send } from "lucide-react";
 import { useApp } from "../../context/AppContext";
@@ -46,8 +47,9 @@ export const EllamaLiveModal: React.FC<{ isOpen: boolean; onClose: () => void }>
 
   return (
     <div data-anim={pres.state} className="ck-modal fixed inset-0 z-[70] flex items-center justify-center p-3">
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full max-w-md gasra-card-glass rounded-3xl shadow-2xl">
+      <div className="ck-hov absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
+      <CkHalo state={pres.state} />
+      <div data-float className="relative w-full max-w-md gasra-card-glass rounded-3xl shadow-2xl">
         <div className="p-4 space-y-3 max-h-[92vh] overflow-y-auto">
           {/* En-tête */}
           <div className="flex items-center justify-between">

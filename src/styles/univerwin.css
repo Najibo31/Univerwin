@@ -2327,3 +2327,323 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
   .ck-depth-flow, .ck-depth-glow { animation: none; }
   .ck-depth-flow { opacity: 0; }
 }
+
+/* =====================================================================
+   RETOUCHES TÉLÉPHONE (17/11)
+   · salutation + publication fusionnées sous les histoires
+   · recherche en bouton coloré (accent chaud de la palette : --p-gold)
+   · histoires plus grandes, libres, fine séparation dessous
+   · halo flouté derrière les fenêtres flottantes, liseré chaud des boutons
+   · barres de progression qui se réchauffent, gagnant du sondage
+   · fond en courbe qui s'enfonce et s'estompe (sans trait), sans saccade au défilement
+   « orange » = var(--p-gold) : il suit la palette (vert d'eau en Alger la Blanche, etc.)
+   ===================================================================== */
+
+/* ---------- Histoires : libres, plus grandes, anneau à dominante chaude ---------- */
+.ck-stories { position: relative; margin-bottom: -6px; }
+.ck-st-top { display: flex; align-items: flex-start; gap: 10px; }
+.ck-st-row {
+  flex: 1 1 auto; min-width: 0; display: flex; align-items: flex-start; gap: 16px;
+  overflow-x: auto; padding: 8px 4px 12px; scroll-snap-type: x proximity;
+  justify-content: safe center;
+}
+.ck-st-row > * { scroll-snap-align: start; }
+.ck-st-av { width: 72px; height: 72px; }
+@media (min-width: 1024px) { .ck-st-av { width: 76px; height: 76px; } .ck-st-row { gap: 20px; } }
+:root[data-shell="uw"] .ck-stories .gasra-story > span.ck-st-name,
+.ck-st-name { display: block; font-size: 12px; font-weight: 500; color: var(--p-ink2); max-width: 82px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+.ck-stories .uw-live-av { font-size: 12px !important; }
+/* fine séparation : un fil qui part de l'accent chaud et se fond dans la couleur principale */
+.ck-st-sep {
+  display: block; height: 1px; margin: 0 8px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--p-gold) 55%, transparent) 22%, color-mix(in srgb, var(--p-gold) 30%, color-mix(in srgb, var(--p-btn) 40%, transparent)) 60%, transparent);
+  opacity: 0.85;
+}
+/* anneau « non vu » : l'accent chaud domine, la couleur principale n'est qu'un reflet */
+:root[data-shell="uw"][data-theme] .ck-stories .story-ring-animated.story-ring-glow {
+  background: conic-gradient(from var(--ck-a),
+    var(--p-gold) 0deg,
+    color-mix(in srgb, var(--p-gold) 65%, var(--ck-warm)) 70deg,
+    var(--p-gold) 140deg,
+    color-mix(in srgb, var(--p-gold) 55%, var(--p-btn)) 210deg,
+    color-mix(in srgb, var(--p-btn) 70%, var(--p-gold)) 250deg,
+    var(--p-gold) 300deg 360deg) !important;
+  padding: 3px !important;
+}
+/* anneau « déjà vu » : discret, mais toujours dans la teinte chaude */
+:root[data-shell="uw"][data-theme] .ck-stories .story-ring-animated:not(.story-ring-glow) {
+  background: conic-gradient(from 200deg, color-mix(in srgb, var(--p-gold) 45%, var(--uw-line)), color-mix(in srgb, var(--p-gold) 20%, var(--uw-line)), color-mix(in srgb, var(--p-gold) 45%, var(--uw-line))) !important;
+}
+:root[data-shell="uw"] .ck-stories .gasra-story .border-dashed { border-color: color-mix(in srgb, var(--p-gold) 75%, transparent) !important; background: color-mix(in srgb, var(--p-gold) 9%, transparent) !important; }
+:root[data-shell="uw"] .ck-stories .gasra-story .border-dashed .text-gasra-accent,
+:root[data-shell="uw"] .ck-stories .gasra-story .border-dashed svg { color: var(--p-gold) !important; }
+:root[data-shell="uw"] .ck-stories .gasra-story .bg-gasra-accent { background: var(--p-gold) !important; color: #FFFFFF !important; }
+
+/* ---------- Bouton de recherche (accent chaud) ---------- */
+.ck-sbtn {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 40px; height: 40px; border-radius: 13px;
+  background: var(--p-gold); color: #FFFFFF;
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--p-gold) 85%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.15s ease, filter 0.2s;
+}
+.ck-sbtn:hover { filter: brightness(1.06); }
+.ck-sbtn svg.lucide { filter: none !important; }
+.ck-sbtn-desk { margin-top: 26px; width: 44px; height: 44px; border-radius: 14px; }
+
+/* ---------- Fenêtre de recherche ---------- */
+.ck-srch-ov { position: fixed; inset: 0; z-index: 95; display: flex; align-items: flex-start; justify-content: center; padding: calc(72px + env(safe-area-inset-top)) 12px 12px; }
+.ck-srch {
+  position: relative; width: min(560px, 100%);
+  background: var(--p-surface); color: var(--p-ink);
+  border-radius: 22px; padding: 12px 12px 14px;
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--uw-line);
+}
+.ck-srch-ov[data-anim="open"] .ck-srch { animation: ckDropIn 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; }
+.ck-srch-ov[data-anim="closing"] .ck-srch { animation: ckDropOut 0.18s ease-in both; }
+.ck-srch-ov[data-anim="closing"] { pointer-events: none; }
+.ck-srch-f { display: flex; align-items: center; gap: 10px; height: 50px; padding: 0 6px 0 16px; border-radius: 999px; background: var(--p-soft); color: var(--p-ink3); }
+.ck-srch-f:focus-within { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--p-gold) 70%, transparent); }
+.ck-srch-f input { border: 0 !important; box-shadow: none !important; padding: 0 !important; background: transparent !important; border-radius: 0 !important; }
+.ck-srch-f input { flex: 1; min-width: 0; height: 100%; background: transparent; border: 0; outline: none; font-size: 16px; color: var(--p-ink); }
+.ck-srch-f input::placeholder { color: var(--p-ink3); }
+:root[data-shell="uw"] .ck-srch-f input:focus-visible { outline: none !important; }
+.ck-srch-x { width: 38px; height: 38px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; color: var(--p-ink2); }
+.ck-srch-x:hover { background: color-mix(in srgb, var(--p-ink) 8%, transparent); }
+.ck-srch-l { margin: 14px 6px 8px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-ink3); }
+.ck-srch-q { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 2px; }
+.ck-srch-q button { display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 12px; font-size: 13.5px; font-weight: 500; background: var(--p-soft); color: var(--p-ink); }
+.ck-srch-q button svg { color: var(--p-gold); }
+.ck-srch-go { margin-top: 14px; width: 100%; height: 46px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 14.5px; background: var(--p-btn); color: var(--p-onbtn); }
+.ck-srch-go:disabled { opacity: 0.55; }
+[dir="rtl"] .ck-flip { transform: scaleX(-1); }
+
+/* ---------- Salutation + publication fusionnées ---------- */
+.ck-comp .ck-cg-fold {
+  flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px;
+  min-height: 44px; padding: 3px 16px; border-radius: 999px; text-align: start;
+  background: color-mix(in srgb, var(--p-ink) 5%, transparent); cursor: text;
+  transition: background-color 0.2s;
+}
+.dark .ck-comp .ck-cg-fold { background: color-mix(in srgb, var(--p-ink) 6%, transparent); }
+.ck-comp .ck-cg-fold:hover { background: color-mix(in srgb, var(--p-ink) 8%, transparent); }
+.ck-cg-line { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 1.35; color: var(--p-ink3); }
+.ck-cg-t b { font-weight: 700; color: var(--p-gold); }
+.ck-cg-ar { font-family: "Noto Kufi Arabic", "Readex Pro", sans-serif; color: color-mix(in srgb, var(--p-gold) 80%, var(--p-ink2)); }
+.ck-cg-ar[lang="fr"] { font-family: inherit; }
+.ck-cg-sep { margin: 0 6px; opacity: 0.6; }
+.ck-cg-t .ck-wave { margin-inline-start: 4px; font-size: 12px; }
+.ck-cg-hint { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14.5px; line-height: 1.35; color: var(--p-ink2); animation: ckHintIn 0.35s ease-out both; }
+@keyframes ckHintIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.ck-cg-open { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.ck-cg-open .ck-cg-line { padding: 2px 4px 0; }
+.ck-cg-pts { flex: none; align-self: center; display: inline-flex; align-items: baseline; gap: 3px; padding: 6px 10px; border-radius: 999px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 700; color: var(--p-ink); background: color-mix(in srgb, var(--p-gold) 12%, var(--p-soft)); }
+.ck-cg-pts small { font-size: 10.5px; font-weight: 600; color: var(--p-ink3); }
+:root[data-shell="uw"] .uw-comp.ck-comp.is-folded { border-radius: 999px !important; padding: 6px !important; }
+:root[data-shell="uw"] .uw-comp.ck-comp.is-folded .uw-ctop { gap: 8px; align-items: center; }
+:root[data-shell="uw"] .uw-comp.ck-comp.is-folded .uw-av { width: 44px !important; height: 44px !important; }
+@media (max-width: 380px) { .ck-cg-ar, .ck-cg-sep { display: none; } }
+
+/* ---------- Menu ☰ : réglages thème + langue ---------- */
+.ck-dset { display: flex; flex-direction: column; gap: 2px; margin: 0 0 6px; padding: 6px; border-radius: 16px; background: color-mix(in srgb, var(--p-ink) 4%, transparent); }
+.ck-dset-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 0 6px 0 10px; font-size: 14px; font-weight: 600; color: var(--p-ink); }
+.ck-dset-row > span { display: flex; flex-direction: column; line-height: 1.2; }
+.ck-dset-row small { font-size: 11.5px; font-weight: 500; color: var(--p-ink3); }
+.ck-dset-lang { display: flex; padding: 3px; border-radius: 12px; background: var(--p-soft); }
+.ck-dset-lang button { min-width: 50px; height: 32px; border-radius: 9px; font-size: 12.5px; font-weight: 700; color: var(--p-ink2); }
+.ck-dset-lang button[aria-pressed="true"] { background: var(--p-btn); color: var(--p-onbtn); }
+
+/* ---------- Notifications : fenêtre posée au-dessus de tout (halo compris) ---------- */
+.ck-float-root { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.ck-float-root > [data-float] { pointer-events: auto; }
+.ck-float-root[data-anim="closing"] > * { pointer-events: none; }
+.ck-notif-pos { position: fixed !important; top: calc(66px + env(safe-area-inset-top)); right: 10px; max-width: calc(100vw - 20px); max-height: calc(100dvh - 170px); overflow-y: auto !important; }
+[dir="rtl"] .ck-notif-pos { right: auto; left: 10px; }
+
+/* ---------- Halo flouté derrière les fenêtres flottantes ----------
+   100 % autour de la fenêtre, puis s'estompe jusqu'à 50 % au bout de l'écran.
+   Les rayons (--rx, --ry) et la zone pleine (--hs) sont calculés par CkHalo. */
+.ck-halo {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  --hx: 50%; --hy: 50%; --rx: 60vmax; --ry: 60vmax; --hs: 40%;
+  background: color-mix(in srgb, var(--p-bg) 22%, transparent);
+  -webkit-backdrop-filter: blur(9px) saturate(1.12);
+  backdrop-filter: blur(9px) saturate(1.12);
+  -webkit-mask-image: radial-gradient(var(--rx) var(--ry) at var(--hx) var(--hy), #000 0%, #000 var(--hs), rgba(0, 0, 0, 0.82) calc(var(--hs) + (100% - var(--hs)) * 0.3), rgba(0, 0, 0, 0.62) calc(var(--hs) + (100% - var(--hs)) * 0.65), rgba(0, 0, 0, 0.5) 100%);
+  mask-image: radial-gradient(var(--rx) var(--ry) at var(--hx) var(--hy), #000 0%, #000 var(--hs), rgba(0, 0, 0, 0.82) calc(var(--hs) + (100% - var(--hs)) * 0.3), rgba(0, 0, 0, 0.62) calc(var(--hs) + (100% - var(--hs)) * 0.65), rgba(0, 0, 0, 0.5) 100%);
+  animation: ckHaloIn 0.28s ease-out both;
+}
+.ck-halo[data-anim="closing"] { animation: ckHaloOut 0.2s ease-in both; }
+@keyframes ckHaloIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ckHaloOut { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ck-halo { animation: none !important; } }
+/* ordinateur : rien ne change (sauf la recherche, qui a toujours son halo) */
+@media (min-width: 1024px) { .ck-halo:not(.is-all) { display: none; } }
+/* téléphone / tablette : le halo remplace l'ancien voile sombre plein écran */
+@media (max-width: 1023px) {
+  .ck-hov, .ck-drawer-ov { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  /* le fond de la fenêtre ne doit pas s'estomper (sinon le flou n'apparaît qu'à la fin) : le halo a son propre fondu */
+  .ck-modal.ck-hov[data-anim="open"], .ps-ov.ck-hov[data-anim="open"], .ck-sheet-ov.ck-hov[data-anim="open"] { animation: none !important; }
+  .ck-modal.ck-hov[data-anim="closing"], .ps-ov.ck-hov[data-anim="closing"], .ck-sheet-ov.ck-hov[data-anim="closing"] { animation: none !important; }
+  /* la fenêtre des missions spéciales passe au-dessus de la barre du bas */
+  .sm-dock.is-open { z-index: 72; }
+}
+
+/* ---------- Liseré chaud au coin inférieur gauche des boutons ----------
+   Un fil fin et un peu lumineux qui part du coin et se fond dans la couleur du bouton.
+   .ck-emb partout où on le pose ; automatique dans les fenêtres flottantes (téléphone). */
+.ck-emb:not(.ln-pill):not(.absolute), .ck-srch-go, .ck-srch-q button { position: relative; isolation: isolate; }
+.ln-pill.ck-emb { isolation: isolate; }
+.ck-emb::after,
+.ck-srch-go::after, .ck-srch-q button::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+  padding: 1.5px;
+  background:
+    radial-gradient(100% 100% at 0 100%, color-mix(in srgb, var(--p-gold) 100%, #FFFFFF 18%) 0%, color-mix(in srgb, var(--p-gold) 70%, transparent) 38%, transparent 78%); background-size: min(64px, 46%) min(40px, 75%); background-repeat: no-repeat; background-position: 0 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.ck-emb::before,
+.ck-srch-go::before, .ck-srch-q button::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  background: radial-gradient(100% 100% at 0 100%, color-mix(in srgb, var(--p-gold) 26%, transparent), transparent 80%); background-size: min(56px, 50%) min(34px, 80%); background-repeat: no-repeat; background-position: 0 100%;
+}
+/* sur un fond déjà chaud (bouton de recherche), le liseré tire vers le clair */
+.ck-sbtn.ck-emb::after { background: radial-gradient(48px 32px at 0 100%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.35) 40%, transparent 78%); }
+.ck-sbtn.ck-emb::before { background: radial-gradient(40px 28px at 0 100%, rgba(255, 255, 255, 0.18), transparent 80%); }
+[dir="rtl"] :is(.ck-emb, .ck-srch-go, .ck-srch-q button)::after { background-position: 0 0; }
+/* téléphone : automatique dans les fenêtres flottantes, sur les boutons qui ne sont pas positionnés à part */
+@media (max-width: 1023px) {
+  :is([data-float], .gasra-drawer-panel) :is(button, .sm-go, .sm-all, .btn-gasra-primary):not(.absolute):not(.fixed):not(.sm-x):not(.ps-x):not(.ck-sheet-x):not(.ck-srch-x):not(.ck-emb):not(.ck-srch-go):not(.ck-srch-q button):not(.ck-noemb):not([class*="rounded-full"]) {
+    position: relative; isolation: isolate;
+  }
+  :is([data-float], .gasra-drawer-panel) :is(button, .sm-go, .sm-all, .btn-gasra-primary):not(.absolute):not(.fixed):not(.sm-x):not(.ps-x):not(.ck-sheet-x):not(.ck-srch-x):not(.ck-emb):not(.ck-srch-go):not(.ck-srch-q button):not(.ck-noemb):not([class*="rounded-full"])::after {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; padding: 1.5px;
+    background: radial-gradient(100% 100% at 0 100%, color-mix(in srgb, var(--p-gold) 100%, #FFFFFF 18%) 0%, color-mix(in srgb, var(--p-gold) 65%, transparent) 36%, transparent 78%); background-size: min(56px, 46%) min(36px, 75%); background-repeat: no-repeat; background-position: 0 100%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    display: block; opacity: 1; transform: none; animation: none;
+  }
+  :is([data-float], .gasra-drawer-panel) :is(button, .sm-go, .sm-all, .btn-gasra-primary):not(.absolute):not(.fixed):not(.sm-x):not(.ps-x):not(.ck-sheet-x):not(.ck-srch-x):not(.ck-emb):not(.ck-srch-go):not(.ck-srch-q button):not(.ck-noemb):not([class*="rounded-full"])::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+    background: radial-gradient(100% 100% at 0 100%, color-mix(in srgb, var(--p-gold) 22%, transparent), transparent 80%); background-size: min(48px, 50%) min(30px, 80%); background-repeat: no-repeat; background-position: 0 100%;
+    display: block; opacity: 1; transform: none; animation: none;
+  }
+}
+/* ordinateur : seuls la recherche et ses boutons gardent le liseré */
+@media (min-width: 1024px) {
+  .ck-emb:not(.ck-sbtn)::after, .ck-emb:not(.ck-sbtn)::before { content: none; }
+}
+
+/* ---------- Onglets du fil : toujours collés en haut (téléphone) ---------- */
+@media (max-width: 1023px) {
+  .ln-bar { position: -webkit-sticky; position: sticky; z-index: 34; }
+  .ln-pill.ck-emb { overflow: visible; }
+}
+
+/* ---------- Barres de progression : plus elles se remplissent, plus elles se réchauffent ---------- */
+@media (max-width: 1023px) {
+  :root[data-shell="uw"] :is(.sm-list li, .sm-list li.is-hot) .sm-bar i,
+  :root[data-shell="uw"] .ck-prog {
+    background: linear-gradient(90deg,
+      var(--p-btn),
+      color-mix(in oklab, var(--p-gold) calc(var(--pct, 50) * 1%), var(--p-btn))) !important;
+    transition: width 0.6s ease;
+  }
+  :root[data-shell="uw"] :is(.sm-bar i, .ck-prog).is-near {
+    box-shadow: 0 0 10px -1px color-mix(in srgb, var(--p-gold) 70%, transparent);
+  }
+  /* sondage : seule la réponse en tête se termine par l'accent chaud */
+  .ln-opt.is-win i {
+    background: linear-gradient(90deg,
+      color-mix(in srgb, var(--kc) 22%, transparent) 0%,
+      color-mix(in srgb, var(--kc) 22%, transparent) 55%,
+      color-mix(in srgb, var(--p-gold) 45%, transparent) 92%,
+      color-mix(in srgb, var(--p-gold) 80%, transparent) 100%) !important;
+    box-shadow: inset -2px 0 0 var(--p-gold);
+  }
+  [dir="rtl"] .ln-opt.is-win i { background: linear-gradient(270deg, color-mix(in srgb, var(--kc) 22%, transparent) 0%, color-mix(in srgb, var(--kc) 22%, transparent) 55%, color-mix(in srgb, var(--p-gold) 45%, transparent) 92%, color-mix(in srgb, var(--p-gold) 80%, transparent) 100%) !important; box-shadow: inset 2px 0 0 var(--p-gold); }
+  .ln-opt.is-win b { color: var(--p-gold); }
+}
+
+/* ---------- Fond (téléphone / tablette) : une courbe qui s'enfonce dans l'écran ----------
+   Plus de bande coupée net : la couleur monte du bas en une grande courbe douce,
+   file vers le lointain et perd son opacité peu à peu jusqu'à disparaître.
+   Couche fixe dimensionnée sur la plus grande hauteur d'écran (100lvh) : elle ne bouge
+   plus quand la barre d'adresse du téléphone apparaît / disparaît au défilement ;
+   ni flou, ni mélange, ni animation → aucun recalcul pendant le défilement. */
+@media (max-width: 1023px) {
+  .ck-depth {
+    position: fixed; top: 0; left: 0; right: 0; bottom: auto;
+    height: 100vh; height: 100lvh;
+    background: var(--d-sky) !important;
+    transform: translate3d(0, 0, 0); will-change: transform;
+    contain: strict;
+  }
+  .ck-depth > span { display: none !important; }
+  /* corps de la courbe : ellipse très large, posée sous l'écran, bord fondu sur une grande hauteur */
+  .ck-depth::before {
+    content: ""; position: absolute; left: -45%; right: -45%; bottom: -34%; height: 92%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side,
+      var(--d-near) 0%,
+      color-mix(in srgb, var(--d-near) 92%, transparent) 30%,
+      color-mix(in srgb, var(--d-near) 74%, transparent) 50%,
+      color-mix(in srgb, var(--d-near) 50%, transparent) 64%,
+      color-mix(in srgb, var(--d-near) 28%, transparent) 76%,
+      color-mix(in srgb, var(--d-near) 12%, transparent) 86%,
+      color-mix(in srgb, var(--d-near) 4%, transparent) 94%,
+      transparent 100%);
+  }
+  /* la courbe elle-même : un arc lumineux qui part des bords, file vers le centre, s'efface */
+  .ck-depth::after {
+    content: ""; position: absolute; left: -30%; right: -30%; bottom: -18%; height: 68%;
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side,
+        transparent 58%,
+        color-mix(in srgb, var(--d-road) 18%, transparent) 70%,
+        color-mix(in srgb, var(--d-road) 46%, transparent) 82%,
+        color-mix(in srgb, var(--d-road) 22%, transparent) 91%,
+        transparent 100%),
+      radial-gradient(28% 9% at 50% 7%, var(--d-glow), transparent 100%);
+    /* plus l'arc s'enfonce (vers le haut de l'écran), plus il perd en opacité */
+    -webkit-mask-image: linear-gradient(0deg, #000 0%, #000 30%, rgba(0, 0, 0, 0.55) 62%, rgba(0, 0, 0, 0.18) 84%, transparent 100%);
+    mask-image: linear-gradient(0deg, #000 0%, #000 30%, rgba(0, 0, 0, 0.55) 62%, rgba(0, 0, 0, 0.18) 84%, transparent 100%);
+  }
+}
+:root[data-shell="uw"] .ck-sbtn, :root[data-shell="uw"] .ck-sbtn svg.lucide { color: #FFFFFF !important; stroke: #FFFFFF !important; }
+.ck-sbtn.ck-sbtn-desk { display: none; }
+@media (min-width: 1024px) { .ck-sbtn.ck-sbtn-desk { display: inline-flex; } }
+/* points : pastille compacte (chiffre au-dessus, « pts » dessous) pour laisser la place au texte */
+.ck-cg-pts { flex-direction: column; align-items: center; gap: 0; padding: 5px 9px; line-height: 1.1; border-radius: 14px; font-size: 12px; }
+.ck-cg-pts small { font-size: 9.5px; letter-spacing: 0.04em; }
+:root[data-shell="uw"] .uw-comp.ck-comp.is-folded .uw-av { width: 40px !important; height: 40px !important; font-size: 13px; }
+.ck-comp .ck-cg-fold { padding: 3px 14px; }
+@media (max-width: 1023px) { :root[data-shell="uw"] .uw-comp.ck-comp.is-folded .uw-ctop { gap: 6px; } }
+.ck-cg-hint { font-size: 14px; }
+:root[data-shell="uw"] .uw-comp.ck-comp.is-folded { padding: 5px !important; }
+@media (min-width: 1280px) { .ck-cg-pts.xl\:hidden { display: none; } }
+
+/* ---------- Touches de palette (discrètes, hors fil d'actualité) ---------- */
+/* accroche au-dessus du titre de chaque page : teinte chaude */
+.ck-page > .ck-eyebrow { color: color-mix(in srgb, var(--p-gold) 72%, var(--p-ink2)) !important; }
+/* barre du bas : le repère de l'onglet actif part de la couleur principale vers l'accent chaud */
+.bn-item.is-active::after { width: 22px; background: linear-gradient(90deg, var(--p-btn), var(--p-gold)) !important; }
+/* menu latéral (ordinateur) : un fil chaud très court marque la rubrique active */
+.ck-lnav .uw-nb.is-active { position: relative; }
+.ck-lnav .uw-nb.is-active::before {
+  content: "" !important; display: block !important; position: absolute; left: 0; top: 50%; width: 3px; height: 16px; margin-top: -8px;
+  border-radius: 0 3px 3px 0; background: linear-gradient(180deg, var(--p-gold), color-mix(in srgb, var(--p-gold) 40%, var(--p-btn)));
+}
+[dir="rtl"] .ck-lnav .uw-nb.is-active::before { left: auto; right: 0; border-radius: 3px 0 0 3px; }
+/* onglets des pages (Missions, Profil, Explorer…) : l'onglet actif reçoit le liseré chaud au coin */
+.explore-tab-pill { overflow: visible; }
+.explore-tab-pill::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1.5px;
+  background: radial-gradient(100% 100% at 0 100%, var(--p-gold) 0%, color-mix(in srgb, var(--p-gold) 60%, transparent) 38%, transparent 78%);
+  background-size: min(48px, 50%) min(30px, 80%); background-repeat: no-repeat; background-position: 0 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0.85;
+}

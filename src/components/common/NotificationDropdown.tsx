@@ -1,4 +1,6 @@
 import { usePresence } from "../../hooks/usePresence";
+import { createPortal } from "react-dom";
+import { CkHalo } from "./CkHalo";
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
@@ -40,6 +42,7 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({
     if (!isOpen) return;
 
     const handleClickOutside = (e: MouseEvent) => {
+      if ((e.target as HTMLElement)?.closest?.("[data-notif-trigger]")) return;
       if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
         onClose();
       }
@@ -85,11 +88,14 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({
     }
   };
 
-  return (
+  return createPortal(
+    <div className="ck-float-root" data-anim={pres.state}>
+    <CkHalo state={pres.state} className="is-all" />
     <div
       ref={dropdownRef}
       data-anim={pres.state}
-      className="ck-pop absolute right-0 top-full mt-2 w-80 sm:w-96 rounded-3xl gasra-card-glass border border-gasra-surface-border shadow-2xl backdrop-blur-2xl z-50 overflow-hidden"
+      data-float
+      className="ck-pop ck-notif-pos w-80 sm:w-96 rounded-3xl gasra-card-glass border border-gasra-surface-border shadow-2xl backdrop-blur-2xl z-50 overflow-hidden"
     >
       {/* Header */}
       <div className="p-4 border-b border-gasra-surface-border bg-gasra-surface/80 flex items-center justify-between">
@@ -217,5 +223,7 @@ export const NotificationDropdown: React.FC<NotificationDropdownProps> = ({
         </Link>
       </div>
     </div>
+    </div>,
+    document.body
   );
 };

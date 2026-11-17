@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { CkHalo } from "../common/CkHalo";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ShoppingCart,
@@ -136,8 +137,9 @@ const Modal: React.FC<{ open: boolean; onClose: () => void; children: React.Reac
   <AnimatePresence>
     {open && (
       <motion.div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-3" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-        <div className="absolute inset-0 bg-black/55 backdrop-blur-sm" onClick={onClose} />
-        <motion.div
+        <div className="ck-hov absolute inset-0 bg-black/55 backdrop-blur-sm" onClick={onClose} />
+        <CkHalo />
+        <motion.div data-float
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 30, opacity: 0 }}

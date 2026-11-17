@@ -1,11 +1,10 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   Plus,
   MessageCircle,
   Share2,
   SlidersHorizontal,
-  Search,
   Play,
 } from "lucide-react";
 import { useApp } from "../../context/AppContext";
@@ -17,8 +16,8 @@ import { CoffeeModal } from "../common/CoffeeModal";
 import { EllamaLiveModal } from "../common/EllamaLiveModal";
 import { WelcomeCard } from "../common/WelcomeCard";
 
-import { UWComposer, greet, greetAr } from "../univerwin/UWCrest";
-import { Emo } from "../common/Emo";
+import { UWComposer } from "../univerwin/UWCrest";
+import { SearchButton } from "../common/SearchOverlay";
 
 // Stories / Status data inspired by the user's screenshot
 interface StoryItem {
@@ -49,8 +48,6 @@ export const ScreenFeed: React.FC = () => {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [votes, setVotes] = useState<Record<string, number>>({});
   const [going, setGoing] = useState<Record<string, boolean>>({});
-  const [q, setQ] = useState("");
-  const navigate = useNavigate();
 
 
   const filteredPosts = posts.filter((post) => {
@@ -72,47 +69,21 @@ export const ScreenFeed: React.FC = () => {
         {/* Bienvenue (nouveau compte) */}
         {user.isNew && <WelcomeCard name={user.name.split(" ")[0]} />}
 
-        {/* Structure UniverWin : le bandeau d'accueil passe au-dessus des histoires */}
-        {/* sur grand écran, le bandeau est fusionné avec le wallet dans la colonne droite */}
-        {/* salutation compacte : une ligne, discrète (remplace le grand bandeau) */}
-        <p className="ck-eyebrow ck-eyebrow-feed" lang={isAr ? "fr" : "ar"} dir={isAr ? "ltr" : "rtl"}>{isAr ? greet() : greetAr()}</p>
-        <div className="ck-hello">
-          <span className="ck-hello-t">
-            {isAr ? "مرحبا" : greet()}, <b>{user.name.split(" ")[0]}</b>
-            <span className="ck-wave" aria-hidden="true"><Emo e="👋" /></span>
-          </span>
-          <span className="ck-hello-d">
-            {new Date().toLocaleDateString(isAr ? "ar-DZ" : "fr-FR", { weekday: "long", day: "numeric", month: "long" })}
-          </span>
-          <Link to="/portefeuille" className="ck-hello-pts xl:hidden">{(user.points ?? 0).toLocaleString("fr-FR")} pts</Link>
-        </div>
-
-        {/* Recherche au-dessus des histoires (masquée sur tablette, où la barre du haut a déjà la sienne) */}
-        <form
-          className="uw-srch ck-fsrch md:hidden lg:flex"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (q.trim()) navigate(`/explorer?q=${encodeURIComponent(q.trim())}`);
-          }}
-        >
-          <Search size={18} />
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={isAr ? "ابحث في شاكاين؟" : "Rechercher dans chakayen?"} aria-label="Rechercher" />
-        </form>
-
-        {/* Top Header & Stories Bar (Matching User's Screenshot) */}
-        <div className="feed-head gasra-card-glass rounded-3xl p-4 sm:p-5 shadow-sm">
-          {/* Stories Horizontal Reel with cycling animated gradient rings */}
-          <div className="feed-stories flex items-center gap-4 overflow-x-auto pb-2 scrollbar-none">
+        {/* Histoires : posées librement sur le fond (sans carte), fine séparation dessous.
+            Sur ordinateur, le bouton de recherche se place au bout de la rangée. */}
+        <div className="ck-stories">
+          <div className="ck-st-top">
+          <div className="ck-st-row scrollbar-none">
             {/* Structure UniverWin : le live ELLAMA devient une histoire « LIVE » dans la rangée */}
             {(
               <button type="button" onClick={() => setEllamaOpen(true)} className="gasra-story uw-live-story flex flex-col items-center gap-1.5 shrink-0 group order-1" title="ELLAMA">
                 <span className="relative">
-                  <span className="w-14 h-14 sm:w-16 sm:h-16 rounded-full story-ring-animated story-ring-glow p-[3px] flex items-center justify-center">
+                  <span className="ck-st-av rounded-full story-ring-animated story-ring-glow p-[3px] flex items-center justify-center">
                     <span className="uw-live-av w-full h-full rounded-full flex items-center justify-center text-[11px] font-black tracking-[0.12em]">ELLAMA</span>
                   </span>
                   <span className="uw-live-badge">Live</span>
                 </span>
-                <span className="text-[11px] font-semibold text-gasra-text truncate max-w-[70px] text-center">{isAr ? "مباشر" : "En direct"}</span>
+                <span className="ck-st-name">{isAr ? "مباشر" : "En direct"}</span>
               </button>
             )}
             {(user.isNew ? STORIES.filter((st) => st.isAdd) : STORIES).map((story) => (
@@ -122,7 +93,7 @@ export const ScreenFeed: React.FC = () => {
               >
                 <div className="relative">
                   <div
-                    className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full transition-transform duration-200 group-hover:scale-105 flex items-center justify-center ${
+                    className={`ck-st-av rounded-full transition-transform duration-200 group-hover:scale-105 flex items-center justify-center ${
                       story.isAdd
                         ? "border-2 border-dashed border-gasra-accent bg-gasra-accent/10 hover:bg-gasra-accent/20"
                         : story.hasUnseen
@@ -132,7 +103,7 @@ export const ScreenFeed: React.FC = () => {
                   >
                     {story.isAdd ? (
                       <div className="w-full h-full rounded-full flex items-center justify-center text-gasra-accent icon-animated-gradient">
-                        <Plus size={22} />
+                        <Plus size={26} />
                       </div>
                     ) : (
                       <div className="w-full h-full rounded-full p-0.5 bg-gasra-surface overflow-hidden">
@@ -153,7 +124,7 @@ export const ScreenFeed: React.FC = () => {
                   )}
                 </div>
 
-                <span className="text-[11px] font-semibold text-gasra-text truncate max-w-[70px] text-center">
+                <span className="ck-st-name">
                   {story.name}
                 </span>
               </div>
@@ -164,6 +135,9 @@ export const ScreenFeed: React.FC = () => {
               </Link>
             )}
           </div>
+          <SearchButton className="ck-sbtn-desk hidden lg:inline-flex" />
+          </div>
+          <span className="ck-st-sep" aria-hidden="true" />
         </div>
 
         {/* Zone de publication juste sous les histoires */}
@@ -189,7 +163,7 @@ export const ScreenFeed: React.FC = () => {
                 onClick={() => setActivePrimaryFilter(item.id as typeof activePrimaryFilter)}
               >
                 {activePrimaryFilter === item.id && (
-                  <motion.span layoutId="ln-tab-pill" className="ln-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
+                  <motion.span layoutId="ln-tab-pill" className="ln-pill ck-emb" transition={{ type: "spring", stiffness: 420, damping: 34 }} />
                 )}
                 <span className="ln-tl">{isAr ? item.labelAr : item.labelFr}</span>
               </button>
@@ -299,6 +273,7 @@ export const ScreenFeed: React.FC = () => {
                     const mine = votes[post.id];
                     const voted = mine !== undefined;
                     const total = post.poll.options.reduce((n, o, k) => n + o.votes + (mine === k ? 1 : 0), 0);
+                    const best = Math.max(...post.poll.options.map((o, k) => o.votes + (mine === k ? 1 : 0)));
                     return (
                       <div className="ln-poll">
                         {post.poll.options.map((o, k) => {
@@ -308,7 +283,7 @@ export const ScreenFeed: React.FC = () => {
                             <button
                               key={k}
                               type="button"
-                              className={`ln-opt ${voted ? "is-done" : ""} ${mine === k ? "is-mine" : ""}`}
+                              className={`ln-opt ${voted ? "is-done" : ""} ${mine === k ? "is-mine" : ""} ${voted && v === best ? "is-win" : ""}`}
                               onClick={() => !voted && setVotes((x) => ({ ...x, [post.id]: k }))}
                               disabled={voted}
                             >

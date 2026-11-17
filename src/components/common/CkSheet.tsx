@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { CkHalo } from "./CkHalo";
 import { X } from "lucide-react";
 import { usePresence } from "../../hooks/usePresence";
 
@@ -27,8 +28,9 @@ export const CkSheet: React.FC<{
   }, [open, onClose]);
   if (!pres.mounted) return null;
   return (
-    <div data-anim={pres.state} className="ck-sheet-ov" onClick={onClose} role="dialog" aria-modal="true" aria-label={title || label}>
-      <aside className={"ck-sheet" + (bare ? " is-bare" : "")} onClick={(e) => e.stopPropagation()}>
+    <div data-anim={pres.state} className="ck-sheet-ov ck-hov" onClick={onClose} role="dialog" aria-modal="true" aria-label={title || label}>
+      <CkHalo state={pres.state} />
+      <aside data-float className={"ck-sheet" + (bare ? " is-bare" : "")} onClick={(e) => e.stopPropagation()}>
         <button type="button" onClick={onClose} className="ck-sheet-x" aria-label="Fermer"><X size={18} /></button>
         {title && (
           <header className="ck-sheet-h">

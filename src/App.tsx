@@ -16,6 +16,7 @@ import { ScreenFeed } from "./components/screens/ScreenFeed";
 import { ScreenMissions } from "./components/screens/ScreenMissions";
 import { ScreenPostDetail } from "./components/screens/ScreenPostDetail";
 import { PublishStudio } from "./components/common/PublishStudio";
+import { SearchOverlay } from "./components/common/SearchOverlay";
 import { openPublish } from "./lib/publishStore";
 
 /** Ancienne adresse /creer : ouvre le studio de publication par-dessus le fil. */
@@ -115,6 +116,7 @@ const UWLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       {/* ordinateur : seul le menu latéral (plus de dock en bas ni d'îlot en haut) */}
       <SpecialMissionsTab />
       <PublishStudio />
+      <SearchOverlay />
       {/* pas de pastille « Comparer » flottante ni d'onglet Missions latéral dans ce template :
           « Comparer » est dans l'îlot en haut (ordinateur) ou le menu ☰ (téléphone) */}
       <div className="lg:hidden">
