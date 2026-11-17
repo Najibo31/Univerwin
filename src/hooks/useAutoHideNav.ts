@@ -1,38 +1,34 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation } from "@/lib/router-compat";
 
 /**
- * Masque la barre de navigation quand on descend le fil d'actualité.
- * - réapparaît instantanément dès qu'on remonte
+ * Masque les barres de navigation (téléphone) quand on fait défiler vers le bas, sur toutes les pages.
+ * - réapparaît dès qu'on remonte (ou qu'on revient tout en haut)
  * - réapparaît aussi après `idleMs` sans défilement (6 s par défaut)
- * - sur toutes les pages (sauf Messages)
+ * Les défilements horizontaux (histoires, puces, carrousels) sont ignorés.
  */
 export function useAutoHideNav(idleMs = 6000): boolean {
   const location = useLocation();
-  const onFeed = !location.pathname.startsWith("/messages"); // toutes les pages sauf la messagerie
   const [hidden, setHidden] = useState(false);
-  const lastY = useRef(0);
+  const lastY = useRef(new WeakMap<object, number>());
   const idleTimer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
     setHidden(false);
-    if (!onFeed) return;
-
-    const readY = (e: Event) => {
-      const t = e.target as HTMLElement | Document;
-      if (t && t !== document && (t as HTMLElement).scrollTop !== undefined) {
-        return (t as HTMLElement).scrollTop;
-      }
-      return window.scrollY || document.documentElement.scrollTop;
-    };
+    lastY.current = new WeakMap();
 
     const onScroll = (e: Event) => {
-      const y = readY(e);
-      const delta = y - lastY.current;
-      lastY.current = y;
+      const isDoc = e.target === document || e.target === document.documentElement || e.target === document.body;
+      const key: object = isDoc ? document : (e.target as object);
+      const y = isDoc ? window.scrollY || document.documentElement.scrollTop : (e.target as HTMLElement).scrollTop ?? 0;
+      const prev = lastY.current.get(key);
+      lastY.current.set(key, y);
+      if (prev === undefined) return;
+      const delta = y - prev;
+      if (delta === 0) return; // défilement horizontal : on ne touche à rien
 
-      if (y < 40 || delta < -2) {
-        setHidden(false); // on remonte (ou tout en haut) → retour immédiat
+      if ((isDoc && y < 40) || delta < -2) {
+        setHidden(false); // on remonte → retour immédiat
       } else if (delta > 4) {
         setHidden(true); // on descend
       }
@@ -41,13 +37,13 @@ export function useAutoHideNav(idleMs = 6000): boolean {
       idleTimer.current = window.setTimeout(() => setHidden(false), idleMs);
     };
 
-    lastY.current = window.scrollY;
+    lastY.current.set(document, window.scrollY);
     document.addEventListener("scroll", onScroll, { passive: true, capture: true });
     return () => {
-      document.removeEventListener("scroll", onScroll, { capture: true } as any);
+      document.removeEventListener("scroll", onScroll, { capture: true });
       window.clearTimeout(idleTimer.current);
     };
-  }, [onFeed, idleMs]);
+  }, [location.pathname, idleMs]);
 
-  return onFeed && hidden;
+  return hidden;
 }
