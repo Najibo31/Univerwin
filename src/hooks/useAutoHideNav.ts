@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation } from "@/lib/router-compat";
+import { useLocation } from "react-router-dom";
 
 /**
  * Masque les barres de navigation (téléphone) quand on fait défiler vers le bas, sur toutes les pages.
