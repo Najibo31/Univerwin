@@ -2357,13 +2357,15 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 .ck-st-sep { display: none !important; }
 /* anneau « non vu » : l'accent chaud domine, la couleur principale n'est qu'un reflet */
 :root[data-shell="uw"][data-theme] .ck-stories .story-ring-animated.story-ring-glow {
+  /* l'orange reste présent mais n'occupe plus qu'un tiers : la couleur principale et une teinte froide le cassent */
   background: conic-gradient(from var(--ck-a),
     var(--p-gold) 0deg,
-    color-mix(in srgb, var(--p-gold) 65%, var(--ck-warm)) 70deg,
-    var(--p-gold) 140deg,
-    color-mix(in srgb, var(--p-gold) 55%, var(--p-btn)) 210deg,
-    color-mix(in srgb, var(--p-btn) 70%, var(--p-gold)) 250deg,
-    var(--p-gold) 300deg 360deg) !important;
+    color-mix(in srgb, var(--p-gold) 55%, var(--ck-warm)) 60deg,
+    var(--p-btn) 130deg,
+    var(--ck-r2) 200deg,
+    color-mix(in srgb, var(--ck-r2) 50%, var(--p-btn)) 250deg,
+    color-mix(in srgb, var(--p-gold) 70%, var(--p-btn)) 310deg,
+    var(--p-gold) 360deg) !important;
   padding: 3px !important;
 }
 /* anneau « déjà vu » : discret, mais toujours dans la teinte chaude */
@@ -2532,7 +2534,8 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 }
 
 /* ---------- Onglets du fil : toujours collés en haut (téléphone) ---------- */
-/* (18/11) sur téléphone, la barre des filtres ne suit plus le défilement : elle reste à sa place dans le fil */
+/* (18/11) la barre des filtres ne suit plus le défilement (téléphone ET ordinateur) : elle reste à sa place dans le fil */
+:root[data-shell] .ln-bar, html[data-top] .ln-bar { position: relative !important; top: auto !important; z-index: 2; background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 @media (max-width: 1023px) {
   .ln-bar { position: relative !important; top: auto !important; z-index: 2; background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   .ln-pill.ck-emb { overflow: visible; }
@@ -2715,3 +2718,13 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
   .ln-card:not(.is-live)::after { opacity: 0; transition: opacity 0.6s ease; }
 }
 @media (prefers-reduced-motion: reduce) { .ln-card.is-live::after { animation: none !important; opacity: 0 !important; } }
+
+/* ---------- Séparation en haut des histoires, portée par la barre du haut (téléphone, fil) ----------
+   Le fil est collé sous la barre : il s'efface quand la barre se cache au défilement
+   et revient avec elle, pour la détacher du contenu qui passe dessous. */
+.ck-mtop.has-sep::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--p-gold) 55%, transparent) 22%, color-mix(in srgb, var(--p-btn) 45%, transparent) 62%, transparent);
+  opacity: 0.9; transition: opacity 0.25s ease;
+}
+.ck-mtop.has-sep.is-hidden::after { opacity: 0; transition-duration: 0.12s; }
