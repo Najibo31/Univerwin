@@ -1704,7 +1704,7 @@ body:has(.ck-modal) .sm-dock, body:has(.ck-drawer) .sm-dock { display: none; }
 @media (hover: hover) { :root[data-shell="uw"] :is(.ln-ghost, .ln-filter, .ln-go:not(.is-on)):hover { box-shadow: 0 0 0 0.5px var(--ck-g1), 0 0 10px -4px var(--ck-g1); } }
 
 /* 5 — effet verre léger (30 % de transparence) + liseré de lumière en haut */
-:root { --ck-block: 70%; }
+:root { --ck-block: 55%; }
 :root[data-shell="uw"][data-layout][data-theme] :is(.ln-card, .uw-box:not(.uw-walm), .uw-comp, .ln-tabs, .ck-fsrch, .ln-filter) {
   background: color-mix(in srgb, var(--p-surface) var(--ck-block), transparent) !important;
   -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
