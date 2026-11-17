@@ -2353,12 +2353,8 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 :root[data-shell="uw"] .ck-stories .gasra-story > span.ck-st-name,
 .ck-st-name { display: block; font-size: 12px; font-weight: 500; color: var(--p-ink2); max-width: 82px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
 .ck-stories .uw-live-av { font-size: 12px !important; }
-/* fine séparation : un fil qui part de l'accent chaud et se fond dans la couleur principale */
-.ck-st-sep {
-  display: block; height: 1px; margin: 0 8px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--p-gold) 55%, transparent) 22%, color-mix(in srgb, var(--p-gold) 30%, color-mix(in srgb, var(--p-btn) 40%, transparent)) 60%, transparent);
-  opacity: 0.85;
-}
+/* (séparation sous les histoires retirée le 18/11) */
+.ck-st-sep { display: none !important; }
 /* anneau « non vu » : l'accent chaud domine, la couleur principale n'est qu'un reflet */
 :root[data-shell="uw"][data-theme] .ck-stories .story-ring-animated.story-ring-glow {
   background: conic-gradient(from var(--ck-a),
@@ -2647,3 +2643,61 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   opacity: 0.85;
 }
+
+/* ---------- Téléphone / tablette : aucune barre de défilement visible (18/11) ----------
+   Les rangées qui défilent de gauche à droite (histoires, filtres, onglets…) gardent le geste,
+   mais la barre grise dessous disparaît, sur tout le site. */
+@media (max-width: 1023px) {
+  :root[data-shell="uw"] *, :root[data-shell="uw"] { scrollbar-width: none !important; }
+  :root[data-shell="uw"] *::-webkit-scrollbar, :root[data-shell="uw"]::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+}
+
+/* ---------- Explorer : un peu plus de couleur (18/11) ----------
+   Chaque catégorie a sa teinte (--cc) : pastille de l'icône, puce de filtre, point du radar.
+   Teintes réglées pour le clair et le sombre ; les réductions passent à l'accent chaud. */
+[data-cat] { --cc: var(--p-gold); }
+[data-cat="restaurants"] { --cc: #D9622E; }
+[data-cat="fastfood"]    { --cc: #D2453A; }
+[data-cat="cafes"]       { --cc: #B07415; }
+[data-cat="vetements"]   { --cc: #A8458A; }
+[data-cat="tech"]        { --cc: #2C6CC9; }
+[data-cat="beaute"]      { --cc: #C04277; }
+[data-cat="sport"]       { --cc: #23905A; }
+.dark [data-cat="restaurants"] { --cc: #F4895E; }
+.dark [data-cat="fastfood"]    { --cc: #FF7B6E; }
+.dark [data-cat="cafes"]       { --cc: #F2B85B; }
+.dark [data-cat="vetements"]   { --cc: #E58BC4; }
+.dark [data-cat="tech"]        { --cc: #7FB2F5; }
+.dark [data-cat="beaute"]      { --cc: #F28DB8; }
+.dark [data-cat="sport"]       { --cc: #5FD39A; }
+/* pastille de l'icône : fond teinté + icône colorée */
+:root[data-shell="uw"] [data-cat] > .ex-ic {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--cc) 24%, transparent), color-mix(in srgb, var(--cc) 10%, transparent)) !important;
+  color: var(--cc) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cc) 22%, transparent);
+}
+:root[data-shell="uw"] [data-cat] > .ex-ic :is(svg, .ck-emo) { color: var(--cc) !important; stroke: currentColor; }
+/* ligne active / survolée : un fin liseré de la teinte de la catégorie */
+:root[data-shell="uw"] .explore-item[data-cat] { position: relative; }
+:root[data-shell="uw"] .explore-item[data-cat].is-active { border-color: color-mix(in srgb, var(--cc) 45%, transparent) !important; background: color-mix(in srgb, var(--cc) 6%, var(--p-surface)) !important; }
+/* réductions : accent chaud */
+:root[data-shell="uw"][data-layout][data-theme] .explore-item .ex-deal { background: var(--p-gold) !important; color: #FFFFFF !important; }
+:root[data-shell="uw"][data-layout][data-ck-pal="alger"].dark .explore-item .ex-deal { color: #2B1401 !important; }
+/* puces de catégories : icône colorée ; la puce choisie prend la teinte */
+:root[data-shell="uw"] .ex-chip:not(.is-on) .ck-emo, :root[data-shell="uw"] .ex-chip:not(.is-on) svg { color: var(--cc); }
+:root[data-shell="uw"] .ex-chip.is-on { background: var(--cc) !important; color: #FFFFFF !important; }
+.dark :root[data-shell="uw"] .ex-chip.is-on, :root[data-shell="uw"].dark .ex-chip.is-on { color: #0A1214 !important; }
+:root[data-shell="uw"] .ex-chip.is-on :is(svg, .ck-emo) { color: inherit !important; }
+/* tendances : le « # » et le compteur prennent l'accent chaud */
+:root[data-shell="uw"] .ex-trend { background: color-mix(in srgb, var(--p-gold) 12%, transparent) !important; color: color-mix(in srgb, var(--p-gold) 80%, var(--p-ink)) !important; }
+/* radar : points teintés par catégorie, balayage légèrement chaud */
+:root[data-shell="uw"] .radar-blip[data-cat] .radar-blip-dot {
+  background: color-mix(in srgb, var(--cc) 20%, var(--p-surface)) !important;
+  color: var(--cc) !important;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--cc) 55%, transparent), 0 3px 8px rgba(0, 0, 0, 0.18) !important;
+}
+:root[data-shell="uw"] .radar-blip[data-cat] .radar-blip-dot :is(svg, .ck-emo) { color: var(--cc) !important; }
+:root[data-shell="uw"] .radar-blip[data-cat].is-active .radar-blip-dot { background: var(--cc) !important; color: #FFFFFF !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--cc) 30%, transparent) !important; }
+:root[data-shell="uw"] .radar-blip[data-cat].is-active .radar-blip-dot :is(svg, .ck-emo) { color: #FFFFFF !important; }
+:root[data-shell="uw"] .radar-blip-deal { background: var(--p-gold) !important; color: #FFFFFF !important; }
+:root[data-shell="uw"] .radar-sweep { background: conic-gradient(from 0deg, color-mix(in srgb, var(--p-gold) 26%, transparent) 0deg, color-mix(in srgb, var(--p-btn) 10%, transparent) 40deg, transparent 75deg, transparent 360deg) !important; }

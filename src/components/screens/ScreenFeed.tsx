@@ -62,6 +62,19 @@ export const ScreenFeed: React.FC = () => {
 
   const displayPosts = filteredPosts.length > 0 ? filteredPosts : posts;
 
+  /* Téléphone : la publication qui passe au milieu de l'écran reçoit, une fois, le même liseré
+     que le survol à la souris sur ordinateur (plus discret), puis il s'efface quand elle sort. */
+  React.useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    if (!window.matchMedia("(hover: none), (max-width: 1023px)").matches) return;
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle("is-live", e.isIntersecting)),
+      { rootMargin: "-38% 0px -42% 0px", threshold: 0 }
+    );
+    document.querySelectorAll(".ln-line .ln-card").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [activePrimaryFilter, activeSubFilter, displayPosts.length]);
+
   return (
     <div className="w-full flex flex-col lg:flex-row gap-6 p-3 sm:p-5">
       {/* Center Feed Column */}

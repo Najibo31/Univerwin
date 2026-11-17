@@ -157,6 +157,7 @@ const HoumaRadar: React.FC<{
               key={p.id}
               onClick={() => onSelect(p.id)}
               title={p.name}
+              data-cat={p.category}
               className={`radar-blip absolute -translate-x-1/2 -translate-y-1/2 ${active ? "is-active" : ""}`}
               style={{ left: `${x}%`, top: `${y}%`, ["--blip-delay" as any]: `${(p.bearing / 360) * SWEEP_S}s` }}
               initial={{ scale: 0, opacity: 0 }}
@@ -253,7 +254,7 @@ export const ScreenExploreMap: React.FC = () => {
               <button
                 key={t.tag}
                 onClick={() => setQuery("")}
-                className="shrink-0 px-3 py-1 rounded-full bg-gasra-accent/12 text-gasra-accent text-[11px] font-semibold whitespace-nowrap hover:bg-gasra-accent/20 transition-colors"
+                className="ex-trend shrink-0 px-3 py-1 rounded-full bg-gasra-accent/12 text-gasra-accent text-[11px] font-semibold whitespace-nowrap hover:bg-gasra-accent/20 transition-colors"
               >
                 {t.tag} <span className="text-gasra-text-muted font-medium">({t.n})</span>
               </button>
@@ -297,7 +298,8 @@ export const ScreenExploreMap: React.FC = () => {
             <button
               key={c.id}
               onClick={() => setCat(c.id)}
-              className={`shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
+              data-cat={c.id}
+              className={`ex-chip ${active ? "is-on" : ""} shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
                 active ? "bg-gasra-accent text-gasra-on-accent" : "bg-gasra-surface text-gasra-text-secondary hover:text-gasra-text"
               }`}
             >
@@ -358,8 +360,9 @@ export const ScreenExploreMap: React.FC = () => {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.2 }}
                 className="flex items-center gap-3 p-3 rounded-2xl bg-gasra-surface-subtle"
+                data-cat={selected.category}
               >
-                <span className="w-10 h-10 shrink-0 rounded-xl bg-gasra-accent/12 flex items-center justify-center text-lg">
+                <span className="ex-ic w-10 h-10 shrink-0 rounded-xl bg-gasra-accent/12 flex items-center justify-center text-lg">
                   <Emo e={selected.emoji} />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -397,18 +400,19 @@ export const ScreenExploreMap: React.FC = () => {
                   transition={{ duration: 0.25, delay: i * 0.02 }}
                   onClick={() => setSelectedId(p.id)}
                   onMouseEnter={() => setSelectedId(p.id)}
+                  data-cat={p.category}
                   className={`explore-item group flex items-center gap-4 p-4 rounded-2xl border border-gasra-surface-border bg-gasra-surface cursor-pointer transition-colors ${
                     active ? "is-active" : ""
                   }`}
                 >
-                  <span className="w-12 h-12 shrink-0 rounded-xl bg-gasra-accent/12 flex items-center justify-center text-xl">
+                  <span className="ex-ic w-12 h-12 shrink-0 rounded-xl bg-gasra-accent/12 flex items-center justify-center text-xl">
                     <Emo e={p.emoji} />
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
                       <span className="text-sm sm:text-base font-bold text-gasra-text truncate">{p.name}</span>
                       {p.deal && (
-                        <span className="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-gasra-accent text-gasra-on-accent">
+                        <span className="ex-deal shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-gasra-accent text-gasra-on-accent">
                           {p.deal}
                         </span>
                       )}

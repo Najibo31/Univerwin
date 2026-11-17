@@ -37,7 +37,7 @@ export const BottomNav: React.FC = () => {
           const label = isAr ? item.labelAr : item.labelFr;
           if (item.id === "creer") {
             return (
-              <button type="button" key={item.id} onClick={() => openPublish()} className="bn-plus" aria-label={isAr ? "نشر" : "Publier"} aria-haspopup="dialog">
+              <button type="button" key={item.id} onClick={() => openPublish()} className="bn-plus ck-emb ck-emb-all" aria-label={isAr ? "نشر" : "Publier"} aria-haspopup="dialog">
                 <Plus size={24} strokeWidth={2.4} />
               </button>
             );
