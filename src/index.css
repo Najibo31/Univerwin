@@ -1,0 +1,490 @@
+@import "tailwindcss";
+/* =====================================================================
+   GASRA — « ZELLIGE & TERRE CUITE »
+   Une identité chaude et locale, lisible en plein soleil :
+   fond sable, encre bleu nuit pour le texte, et une couleur = un rôle.
+     · Terre cuite  → agir (Prendre le bon, Poster, M'inscrire)
+     · Bleu zellige → l'identité (stories, liens, icônes, sélection)
+     · Safran       → l'argent (DA, portefeuille, gains)
+     · Olive        → ce qui est validé, le niveau
+   Signature : l'étoile à huit branches du zellige (cadre des stories,
+   états vides, filigrane du fond) — plus de verre, plus de néon,
+   plus de dégradés animés.
+   ===================================================================== */
+@theme {
+  --color-gasra-bg: var(--gasra-bg);
+  --color-gasra-surface: var(--gasra-surface);
+  --color-gasra-surface-subtle: var(--gasra-surface-subtle);
+  --color-gasra-surface-border: var(--gasra-surface-border);
+  --color-gasra-petrole: var(--gasra-petrole);
+  --color-gasra-cyan: var(--gasra-accent);
+  --color-gasra-cyan-dark: var(--gasra-accent-dim);
+  --color-gasra-cyan-soft: color-mix(in srgb, var(--gasra-accent) 12%, transparent);
+  --color-gasra-accent: var(--gasra-accent);
+  --color-gasra-on-accent: var(--gasra-on-accent);
+  --color-gasra-terre: var(--gasra-terre);
+  --color-gasra-zellige: var(--gasra-zellige);
+  --color-gasra-safran: var(--gasra-safran);
+  --color-gasra-olive: var(--gasra-olive);
+  --color-gasra-text: var(--gasra-text);
+  --color-gasra-text-secondary: var(--gasra-text-secondary);
+  --color-gasra-text-muted: var(--gasra-text-muted);
+  /* Typographie */
+  --font-sans: "IBM Plex Sans Arabic", "IBM Plex Sans", "Noto Sans Tifinagh", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Markazi Text", "IBM Plex Sans Arabic", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+/* ---------- Jour : sable et soleil ---------- */
+:root {
+  --font-ui: "IBM Plex Sans Arabic", "IBM Plex Sans", "Noto Sans Tifinagh", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-titles: "Markazi Text", "IBM Plex Sans Arabic", Georgia, serif;
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --z-sable: #F5EDE0;
+  --z-chaux: #FFFAF2;
+  --z-argile: #EFE4D3;
+  --z-joint: #E2D3BC;
+  --z-encre: #1B2A41;
+
+  --gasra-terre: #C4552D;
+  --gasra-terre-dim: #A8451F;
+  --gasra-zellige: #1F5E8C;
+  --gasra-safran: #E0A526;
+  --gasra-safran-ink: #8A5E00;   /* safran lisible en texte sur fond clair */
+  --gasra-olive: #6B7A35;
+
+  --gasra-bg: transparent;
+  --gasra-base: var(--z-sable);
+  --gasra-surface: var(--z-chaux);
+  --gasra-surface-solid: var(--z-chaux);
+  --gasra-surface-subtle: var(--z-argile);
+  --gasra-surface-border: var(--z-joint);
+  --gasra-petrole: var(--z-encre);
+  --gasra-text: var(--z-encre);
+  --gasra-text-secondary: #4B5466;
+  --gasra-text-muted: #857C70;
+  /* L'accent « identité » = bleu zellige (liens, icônes, sélection) */
+  --gasra-accent: var(--gasra-zellige);
+  --gasra-accent-dim: #184B70;
+  --gasra-on-accent: #FFFAF2;
+  /* L'accent « action » = terre cuite */
+  --gasra-action: var(--gasra-terre);
+  --gasra-action-hover: var(--gasra-terre-dim);
+  --gasra-on-action: #FFFAF2;
+        --gasra-field-fill: #FFFAF2;
+  --gasra-hairline: rgba(27, 42, 65, 0.10);
+  --gasra-hairline-strong: rgba(27, 42, 65, 0.18);
+  --gasra-shadow: 0 1px 2px rgba(91, 60, 25, 0.06), 0 8px 24px -12px rgba(91, 60, 25, 0.18);
+    --gasra-star: polygon(50% 0%, 64.65% 14.64%, 85.36% 14.64%, 85.36% 35.35%, 100% 50%, 85.36% 64.65%, 85.36% 85.36%, 64.65% 85.36%, 50% 100%, 35.35% 85.36%, 14.64% 85.36%, 14.64% 64.65%, 0% 50%, 14.64% 35.35%, 14.64% 14.64%, 35.35% 14.64%);
+  color-scheme: light;
+}
+/* ---------- Nuit : mêmes couleurs, un peu éclaircies ---------- */
+[data-theme="dark"], .dark, :root.dark {
+  --gasra-terre: #E0784F;
+  --gasra-terre-dim: #EB8D67;
+  --gasra-zellige: #5FA3D1;
+  --gasra-safran: #F0C15A;
+  --gasra-safran-ink: #F0C15A;
+  --gasra-olive: #A3B565;
+
+  --gasra-base: #1A1714;
+  --gasra-surface: #24201B;
+  --gasra-surface-solid: #24201B;
+  --gasra-surface-subtle: #2D2822;
+  --gasra-surface-border: #3A332B;
+  --gasra-petrole: #1A1714;
+  --gasra-text: #F5EDE0;
+  --gasra-text-secondary: #C9BFAF;
+  --gasra-text-muted: #948A7C;
+  --gasra-accent: var(--gasra-zellige);
+  --gasra-accent-dim: #7DB6DC;
+  --gasra-on-accent: #1A1714;
+  --gasra-action: var(--gasra-terre);
+  --gasra-action-hover: var(--gasra-terre-dim);
+  --gasra-on-action: #1A1714;
+    --gasra-field-fill: #1F1B17;
+  --gasra-hairline: rgba(245, 237, 224, 0.08);
+  --gasra-hairline-strong: rgba(245, 237, 224, 0.15);
+  --gasra-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 28px -14px rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+}
+html, body {
+  font-family: var(--font-ui);
+  background-color: var(--gasra-base);
+  color: var(--gasra-text);
+  min-height: 100vh;
+  transition: color 0.2s ease, background-color 0.3s ease;
+  /* clip (et non hidden) : coupe le débordement horizontal sans casser position: sticky */
+  overflow-x: clip;
+}
+#root { min-height: 100vh; background-color: transparent; }
+::selection { background: color-mix(in srgb, var(--gasra-zellige) 25%, transparent); color: var(--gasra-text); }
+:focus-visible { outline: 2px solid var(--gasra-zellige); outline-offset: 2px; }
+[lang="ar"], [dir="rtl"] { letter-spacing: 0 !important; }
+/* ---------- Utilitaires de base ---------- */
+.bg-gasra-bg { background-color: var(--gasra-bg) !important; }
+.bg-gasra-surface { background-color: var(--gasra-surface) !important; }
+.bg-gasra-surface-subtle { background-color: var(--gasra-surface-subtle) !important; }
+.border-gasra-surface-border { border-color: var(--gasra-surface-border) !important; }
+.text-gasra-text { color: var(--gasra-text) !important; }
+.text-gasra-text-secondary { color: var(--gasra-text-secondary) !important; }
+.text-gasra-text-muted { color: var(--gasra-text-muted) !important; }
+/* ---------- Agir = terre cuite ---------- */
+.btn-gasra-primary,
+[class~="bg-gasra-accent"],
+[class~="hover:bg-gasra-accent"]:hover {
+  background: var(--gasra-action) !important;
+  color: var(--gasra-on-action) !important;
+  border-color: transparent !important;
+}
+.btn-gasra-primary {
+  font-weight: 600 !important;
+  box-shadow: 0 2px 0 var(--gasra-terre-dim);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.dark :is(.btn-gasra-primary, .btn-gasra-animated) { box-shadow: 0 2px 0 #A8451F; }
+.btn-gasra-primary:hover,
+[class~="bg-gasra-accent"]:hover { background: var(--gasra-action-hover) !important; }
+.btn-gasra-primary:active { transform: translateY(1px); box-shadow: none; }
+:is(.btn-gasra-primary, .btn-gasra-animated, [class~="bg-gasra-accent"]) *,
+[class~="hover:bg-gasra-accent"]:hover * { color: var(--gasra-on-action); }
+.btn-gasra-secondary {
+  background-color: var(--gasra-surface) !important;
+  color: var(--gasra-text) !important;
+  border: 1px solid var(--gasra-surface-border) !important;
+  transition: all 0.2s ease;
+}
+.btn-gasra-secondary:hover { border-color: var(--gasra-zellige) !important; color: var(--gasra-zellige) !important; }
+/* Sélection (puces / filtres actifs) = encre pleine */
+.rounded-full[class~="bg-gasra-accent"] {
+  background: var(--gasra-text) !important;
+  color: var(--gasra-base) !important;
+  box-shadow: none !important;
+}
+:is(.rounded-full[class~="bg-gasra-accent"], .gasra-chip-active) svg.lucide,
+:is(.rounded-full[class~="bg-gasra-accent"], .gasra-chip-active) * { color: var(--gasra-base) !important; }
+/* Icônes = bleu zellige ; sur un aplat d'action, couleur du texte de l'aplat */
+svg.lucide { color: var(--gasra-zellige) !important; }
+:is(.btn-gasra-primary, .btn-gasra-animated, [class~="bg-gasra-accent"]) svg.lucide,
+[class~="hover:bg-gasra-accent"]:hover svg.lucide { color: var(--gasra-on-action) !important; }
+/* ---------- Surfaces : carreaux mats, plus de verre ---------- */
+.gasra-card-glass {
+  background: var(--gasra-surface) !important;
+  border: 1px solid var(--gasra-surface-border);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.gasra-card-glass:is(.rounded-3xl, .rounded-l-3xl, .rounded-r-3xl, .dock-shell) { box-shadow: var(--gasra-shadow) !important; }
+.gasra-card-glass:not(.rounded-3xl, .rounded-l-3xl, .rounded-r-3xl, .dock-shell, .rounded-full) { box-shadow: none !important; }
+.gasra-card-glass .shadow-xs, .gasra-card-glass .shadow-sm, .gasra-card-glass .shadow-md,
+.gasra-card-glass .shadow-lg, .gasra-card-glass .shadow-xl, .gasra-card-glass .shadow-2xl { box-shadow: none !important; }
+[class*="backdrop-blur"] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+:is(input, textarea, select)[class~="border"] { border-color: var(--gasra-surface-border) !important; }
+:is(input, textarea, select):focus { outline: none; border-color: var(--gasra-zellige) !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--gasra-zellige) 18%, transparent); }
+/* Placeholder : petit motif zellige */
+.bg-hatched {
+  background-color: var(--gasra-surface-subtle);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M16.0 4.0L19.5 7.5L24.5 7.5L24.5 12.5L28.0 16.0L24.5 19.5L24.5 24.5L19.5 24.5L16.0 28.0L12.5 24.5L7.5 24.5L7.5 19.5L4.0 16.0L7.5 12.5L7.5 7.5L12.5 7.5Z' fill='none' stroke='%23A0784699' stroke-width='1'/></svg>");
+  background-size: 32px 32px;
+}
+.dark :is(.bg-hatched, .gasra-zellige-fill) {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M16.0 4.0L19.5 7.5L24.5 7.5L24.5 12.5L28.0 16.0L24.5 19.5L24.5 24.5L19.5 24.5L16.0 28.0L12.5 24.5L7.5 24.5L7.5 19.5L4.0 16.0L7.5 12.5L7.5 7.5L12.5 7.5Z' fill='none' stroke='%23F5EDE022' stroke-width='1'/></svg>");
+}
+/* ---------- Signature : l'étoile à huit branches ---------- */
+/* Cadre des stories et des avatars de profil : l'avatar rond est posé sur une étoile */
+.story-ring-animated {
+  background: var(--gasra-surface-border) !important;
+  clip-path: var(--gasra-star);
+  border-radius: 0 !important;
+  padding: 0 !important;
+  animation: none !important;
+  display: inline-flex;
+}
+/* L'avatar rond est réduit à 76 % au centre de l'étoile (indépendant du conteneur) */
+.story-ring-animated > * { transform: scale(0.76); }
+.story-ring-animated.story-ring-glow { background: var(--gasra-zellige) !important; box-shadow: none; }
+.story-ring-animated > * { border-radius: 9999px !important; }
+.story-ring-glow { box-shadow: none; }
+.icon-animated-gradient { animation: none !important; }
+/* Barre du haut transparente */
+.gasra-topbar { background: transparent !important; border: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gasra-surface-border); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gasra-text-muted); }
+/* ===== ELLAMA (live) ===== */
+.ellama-cta { background: var(--gasra-action); color: var(--gasra-on-action); box-shadow: 0 2px 0 var(--gasra-terre-dim); }
+.ellama-wordmark { color: var(--gasra-terre); background: none; -webkit-background-clip: initial; background-clip: initial; }
+.ellama-stage { background: radial-gradient(70% 60% at 30% 20%, rgba(196, 85, 45, 0.35), transparent 70%), #1A1714; }
+:is(.ellama-cta, .ellama-stage, .bg-red-500) svg.lucide { color: #FFFAF2 !important; filter: none; }
+/* ===== Menu latéral replié ===== */
+.sidebar-rail .rail-item svg.lucide { opacity: 0.45; filter: none; transition: opacity 0.25s ease; }
+.sidebar-rail:hover .rail-item svg.lucide { opacity: 0.85; }
+.sidebar-rail .rail-item:hover svg.lucide, .sidebar-rail .rail-active svg.lucide { opacity: 1; }
+.sidebar-rail .rail-active::before { content: ""; position: absolute; left: -4px; top: 25%; bottom: 25%; width: 3px; border-radius: 9999px; background: var(--gasra-terre); }
+.sidebar-rail .rail-item > span.absolute.rounded-full { opacity: 0.5; transform: scale(0.75); }
+.sidebar-shell-collapsed { background: var(--gasra-surface) !important; box-shadow: none !important; }
+/* ===== Barre du bas (téléphone) ===== */
+@property --notch-x { syntax: "<length-percentage>"; inherits: false; initial-value: 50%; }
+/* ===== Épure typographique ===== */
+.font-black { font-weight: 700 !important; }
+.font-extrabold { font-weight: 700 !important; }
+.font-bold { font-weight: 600 !important; }
+.font-semibold { font-weight: 500 !important; }
+h1, h2, h3 { letter-spacing: -0.015em; }
+/* ===== Explorer : Radar de la Houma ===== */
+.radar {
+  border-radius: 9999px;
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--gasra-zellige) 8%, transparent) 0%, transparent 62%), var(--gasra-surface-subtle);
+  box-shadow: inset 0 0 0 1px var(--gasra-surface-border);
+  overflow: hidden;
+}
+.radar-ring { border: 1px dashed var(--gasra-hairline-strong); }
+.radar-ring-label { color: var(--gasra-text-muted); background: var(--gasra-surface); }
+.radar-axis { background: var(--gasra-hairline); }
+.radar-sweep {
+  background: conic-gradient(from 0deg, color-mix(in srgb, var(--gasra-zellige) 28%, transparent) 0deg, transparent 70deg, transparent 360deg);
+  animation: radarSpin linear infinite;
+  -webkit-mask: radial-gradient(circle, #000 0 70%, transparent 71%);
+  mask: radial-gradient(circle, #000 0 70%, transparent 71%);
+}
+@keyframes radarSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.radar-pulse { left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border: 1.5px solid var(--gasra-zellige); animation: radarPulse 3s ease-out infinite; opacity: 0; }
+@keyframes radarPulse { 0% { transform: scale(1); opacity: 0.7; } 100% { transform: scale(18); opacity: 0; } }
+.radar-me { background: var(--gasra-terre); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gasra-terre) 25%, transparent); }
+.radar-link { stroke: var(--gasra-zellige); stroke-width: 0.5; stroke-dasharray: 1.2 1.2; }
+.radar-blip-dot { background: var(--gasra-surface); box-shadow: 0 0 0 1.5px var(--gasra-surface-border), 0 3px 8px rgba(91, 60, 25, 0.2); animation: blipFlash 6s linear infinite; animation-delay: var(--blip-delay, 0s); }
+@keyframes blipFlash {
+  0% { box-shadow: 0 0 0 2px var(--gasra-zellige), 0 3px 8px rgba(91, 60, 25, 0.2); }
+  12%, 100% { box-shadow: 0 0 0 1.5px var(--gasra-surface-border), 0 3px 8px rgba(91, 60, 25, 0.2); }
+}
+.radar-blip.is-active .radar-blip-dot { animation: none; background: var(--gasra-zellige); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gasra-zellige) 30%, transparent); }
+.radar-blip-deal { background: var(--gasra-safran); color: #1B2A41; }
+.radar-blip { z-index: 2; }
+.radar-blip.is-active { z-index: 3; }
+/* Plan classique */
+.plan-map .leaflet-tile-pane { filter: sepia(0.3) saturate(0.7); }
+.dark .plan-map .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.8) saturate(0.4) sepia(0.2); }
+.gasra-plan-pin-dot { width: 34px; height: 34px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: 15px; background: var(--gasra-surface); box-shadow: 0 0 0 2px var(--gasra-zellige), 0 4px 12px rgba(91, 60, 25, 0.25); }
+.gasra-plan-pin-dot.is-active { background: var(--gasra-zellige); box-shadow: 0 0 0 4px color-mix(in srgb, var(--gasra-zellige) 30%, transparent); }
+/* Onglets & liste */
+.explore-tab-pill { background: var(--gasra-surface-subtle); box-shadow: inset 0 0 0 1px var(--gasra-surface-border); }
+.explore-item:hover { background: var(--gasra-surface-subtle); }
+.explore-item.is-active { border-color: color-mix(in srgb, var(--gasra-zellige) 45%, transparent) !important; background: var(--gasra-surface-subtle); }
+/* ===== Page Poster ===== */
+.create-tile { transition: background 0.2s ease, border-color 0.2s ease; }
+.create-tile:hover { background: var(--gasra-surface-subtle); border-color: color-mix(in srgb, var(--gasra-zellige) 30%, transparent) !important; }
+.create-tile-icon svg.lucide { color: #FFFAF2 !important; filter: none; }
+.gains-sim { background: color-mix(in srgb, var(--gasra-safran) 12%, var(--gasra-surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gasra-safran) 40%, transparent); }
+.gains-range { accent-color: var(--gasra-terre); }
+/* ===== Marketplace ===== */
+.market-row { transition: background 0.2s ease, border-color 0.2s ease; }
+.market-row:hover { background: var(--gasra-surface-subtle); border-color: color-mix(in srgb, var(--gasra-zellige) 30%, transparent) !important; }
+.compare-best { background: color-mix(in srgb, var(--gasra-olive) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gasra-olive) 40%, transparent); }
+/* ===== Amis / Pages / Messages ===== */
+.friend-card, .page-card { transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease; }
+.friend-card:hover, .page-card:hover { border-color: color-mix(in srgb, var(--gasra-zellige) 30%, transparent) !important; }
+.page-card:hover { transform: translateY(-2px); }
+.page-cover-pattern {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 32 32'><path d='M16.0 4.0L19.5 7.5L24.5 7.5L24.5 12.5L28.0 16.0L24.5 19.5L24.5 24.5L19.5 24.5L16.0 28.0L12.5 24.5L7.5 24.5L7.5 19.5L4.0 16.0L7.5 12.5L7.5 7.5L12.5 7.5Z' fill='none' stroke='%23FFFFFF55' stroke-width='1'/></svg>");
+  background-size: 40px 40px;
+  opacity: 0.7;
+}
+.page-logo { box-shadow: 0 0 0 4px var(--gasra-surface), 0 6px 16px rgba(91, 60, 25, 0.2); background: var(--gasra-surface); }
+.pages-hero { background: var(--gasra-surface) !important; }
+.msg-row:hover { background: var(--gasra-surface-subtle); }
+.msg-row.is-active { background: color-mix(in srgb, var(--gasra-zellige) 10%, transparent); }
+.msg-avatar { background: color-mix(in srgb, var(--gasra-zellige) 15%, var(--gasra-surface)); color: var(--gasra-zellige); }
+.msg-mine { background: var(--gasra-zellige); color: var(--gasra-on-accent); }
+.msg-theirs { background: var(--gasra-surface-subtle); color: var(--gasra-text); }
+/* ===== Paiements = safran (l'argent) ===== */
+.wallet-hero {
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 32 32'><path d='M16.0 4.0L19.5 7.5L24.5 7.5L24.5 12.5L28.0 16.0L24.5 19.5L24.5 24.5L19.5 24.5L16.0 28.0L12.5 24.5L7.5 24.5L7.5 19.5L4.0 16.0L7.5 12.5L7.5 7.5L12.5 7.5Z' fill='none' stroke='%231B2A4122' stroke-width='1'/></svg>") 0 0 / 56px 56px,
+    #E0A526;
+  color: #1B2A41;
+  box-shadow: 0 2px 0 #B8841A, 0 14px 30px -14px rgba(138, 94, 0, 0.5);
+}
+.wallet-hero svg.lucide { color: #1B2A41 !important; filter: none; }
+.wallet-hero-orb { display: none; }
+.wallet-hero-btn { background: rgba(255, 250, 242, 0.45); color: #1B2A41; transition: background 0.2s ease; }
+.wallet-hero-btn:hover { background: rgba(255, 250, 242, 0.7); }
+.wallet-quick { transition: background 0.2s ease, border-color 0.2s ease; }
+.wallet-quick:hover { background: var(--gasra-surface-subtle); border-color: color-mix(in srgb, var(--gasra-zellige) 30%, transparent) !important; }
+.tx-in { background: color-mix(in srgb, var(--gasra-olive) 15%, transparent); }
+.tx-in svg.lucide { color: var(--gasra-olive) !important; }
+.tx-out { background: var(--gasra-surface-subtle); }
+.gasra-money { color: var(--gasra-safran-ink) !important; }
+/* ===== Profil ===== */
+.profile-avatar { background: color-mix(in srgb, var(--gasra-zellige) 14%, var(--gasra-surface)); color: var(--gasra-zellige); }
+.influence-bar { background: var(--gasra-olive); }
+.journey-step { background: var(--gasra-surface-subtle); color: var(--gasra-text-muted); }
+.journey-step svg.lucide { color: currentColor !important; }
+.journey-step.done { color: var(--gasra-olive); }
+.journey-step.current { background: color-mix(in srgb, var(--gasra-zellige) 10%, transparent); color: var(--gasra-text); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gasra-zellige) 40%, transparent); }
+.journey-step.current svg.lucide { color: var(--gasra-zellige) !important; }
+.profile-action { transition: background 0.2s ease; }
+.profile-action:hover { background: var(--gasra-surface-subtle); }
+.profile-logout svg.lucide { color: var(--gasra-terre) !important; }
+/* ===== Détail d'une Page ===== */
+.page-act { color: var(--gasra-text-muted); transition: background 0.2s ease, color 0.2s ease; }
+.page-act svg.lucide { color: currentColor !important; }
+.page-act:hover { background: var(--gasra-surface-subtle); color: var(--gasra-text); }
+.page-act.is-liked { color: var(--gasra-terre); }
+.page-act.is-liked svg.lucide { fill: var(--gasra-terre); }
+.page-act.is-saved { color: var(--gasra-zellige); }
+.page-act.is-saved svg.lucide { fill: currentColor; }
+/* ===== Missions ===== */
+.mission-stat svg.lucide { color: currentColor !important; }
+.mission-band { background: color-mix(in srgb, var(--mc) 14%, transparent); color: var(--mc); }
+.mission-band svg.lucide { color: var(--mc) !important; }
+.mission-icon { background: color-mix(in srgb, var(--mc) 14%, transparent); }
+.mission-card { transition: border-color 0.2s ease; }
+.mission-card:hover { border-color: color-mix(in srgb, var(--mc) 45%, transparent) !important; }
+.mission-reward.reduction { color: var(--gasra-terre); }
+.mission-reward.points { color: var(--gasra-olive); }
+.mission-reward.cash { color: var(--gasra-safran-ink); }
+.mission-reward svg.lucide { color: currentColor !important; }
+/* ===== Connexion ===== */
+.login-gradient-text { color: var(--gasra-terre); background: none; -webkit-background-clip: initial; background-clip: initial; }
+.login-demo { transition: background 0.2s ease, border-color 0.2s ease; }
+.login-demo:hover { background: var(--gasra-surface-subtle); border-color: color-mix(in srgb, var(--gasra-zellige) 35%, transparent) !important; }
+/* ===== Abonnements ===== */
+.plan-icon { background: color-mix(in srgb, var(--pc) 14%, transparent); }
+.plan-icon svg.lucide { color: var(--pc) !important; }
+.plan-card.is-active { border-color: color-mix(in srgb, var(--gasra-zellige) 45%, transparent); background: color-mix(in srgb, var(--gasra-zellige) 6%, var(--gasra-surface)); }
+.plan-check { color: var(--gasra-olive) !important; }
+/* ===== Profil : réseaux / bienvenue ===== */
+.social-icon { background: color-mix(in srgb, var(--sc) 15%, transparent); }
+.social-icon svg.lucide { color: var(--sc) !important; }
+.welcome-step { transition: background 0.2s ease, border-color 0.2s ease; }
+.welcome-step:hover { background: var(--gasra-surface-subtle); border-color: color-mix(in srgb, var(--gasra-zellige) 30%, transparent) !important; }
+.welcome-step.is-done svg.lucide { color: var(--gasra-olive) !important; }
+@media (prefers-reduced-motion: reduce) {
+  .radar-sweep, .radar-pulse, .radar-blip-dot { animation: none !important; }
+}
+/* Pastille portefeuille (barre du haut) = safran */
+.gasra-wallet-pill { background: color-mix(in srgb, var(--gasra-safran) 22%, var(--gasra-surface)); border-color: color-mix(in srgb, var(--gasra-safran) 60%, transparent); color: var(--gasra-safran-ink); }
+.gasra-wallet-pill svg.lucide { color: var(--gasra-safran-ink) !important; }
+.gasra-wallet-pill:hover { background: var(--gasra-safran); color: #1B2A41; }
+.gasra-wallet-pill:hover svg.lucide { color: #1B2A41 !important; }
+/* ===== Menu latéral (ordinateur) ===== */
+.sidebar-nav-item svg.lucide { color: var(--gasra-text-secondary) !important; transition: color 0.2s ease, transform 0.2s ease; }
+.sidebar-nav-item:hover { color: var(--gasra-zellige); background: color-mix(in srgb, var(--gasra-zellige) 8%, transparent); }
+.sidebar-nav-item:hover svg.lucide { color: var(--gasra-zellige) !important; }
+.sidebar-item-active { background: color-mix(in srgb, var(--gasra-zellige) 12%, transparent); color: var(--gasra-zellige) !important; box-shadow: inset 3px 0 0 var(--gasra-zellige); }
+[dir="rtl"] .sidebar-item-active { box-shadow: inset -3px 0 0 var(--gasra-zellige); }
+.sidebar-item-active svg.lucide, .sidebar-rail .rail-active svg.lucide { color: var(--gasra-zellige) !important; opacity: 1; }
+.sidebar-badge { background: color-mix(in srgb, var(--gasra-terre) 14%, transparent); color: var(--gasra-terre); }
+.sidebar-badge-dot { background: var(--gasra-terre); box-shadow: 0 0 0 2px var(--gasra-surface); }
+.sidebar-rail .sidebar-item-active { box-shadow: none; }
+/* =====================================================================
+   REDESIGN — typographie & composants
+   · Titres : Markazi Text (serif de lecture arabe + latin, ton « journal de quartier »)
+   · Interface : IBM Plex Sans Arabic (lisible sur petits écrans, latin et arabe d'une même famille)
+   · Montants : IBM Plex Mono, chiffres alignés
+   ===================================================================== */
+/* ---------- Texte ---------- */
+html, body { font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+@media (min-width: 1024px) {
+  html, body { font-size: 15.5px; }
+}
+h1, h2,
+:is(h3, p, span, div)[class~="text-2xl"], :is(h3, p, span, div)[class~="text-3xl"], :is(h3, p, span, div)[class~="text-4xl"], :is(h3, p, span, div)[class~="text-5xl"] {
+  font-family: var(--font-titles);
+  font-weight: 600 !important;
+  letter-spacing: -0.005em !important;
+  line-height: 1.12;
+  /* Markazi a un petit œil : on l'aligne visuellement sur la fonte d'interface */
+  font-size-adjust: 0.52;
+}
+h1 { font-weight: 700 !important; }
+/* Les petits h2 d'interface (en-têtes de cartes) restent en sans */
+h2:is([class~="text-sm"], [class~="text-xs"]), h2[class~="text-base"] {
+  font-family: var(--font-ui); font-size-adjust: none; letter-spacing: 0 !important;
+}
+/* Gros chiffres (soldes, statistiques) : jamais en serif */
+:is(.font-mono, [class~="font-mono"])[class] { font-family: var(--font-mono) !important; font-size-adjust: none; letter-spacing: -0.01em !important; }
+.font-mono { font-variant-numeric: tabular-nums; }
+h3 { font-family: var(--font-ui); letter-spacing: 0 !important; }
+/* Rubriques (h3 en capitales) : petite étoile en guise de puce, tracking mesuré */
+h3[class~="uppercase"] {
+  font-size: 11px !important;
+  letter-spacing: 0.09em !important;
+  font-weight: 600 !important;
+  color: var(--gasra-text-muted) !important;
+}
+h3[class~="uppercase"]::before {
+  content: "";
+  display: inline-block; vertical-align: 0.05em;
+  width: 8px; height: 8px; flex: none;
+  background: var(--gasra-terre);
+  clip-path: var(--gasra-star);
+  margin-inline-end: 2px;
+}
+h3[class~="uppercase"] svg.lucide { display: none; }
+p { text-wrap: pretty; }
+h1, h2 { text-wrap: balance; }
+/* Arabe : un peu plus d'interligne, jamais d'espacement de lettres */
+[dir="rtl"] body, [lang="ar"] { line-height: 1.75; }
+[dir="rtl"] :is(h1, h2) { line-height: 1.3; }
+/* ---------- Formes ---------- */
+.rounded-3xl { border-radius: var(--radius-card) !important; }
+.rounded-2xl { border-radius: 14px !important; }
+.rounded-xl { border-radius: var(--radius-control) !important; }
+/* Cartes : papier épais, filet fin, ombre courte */
+.gasra-card-glass:is(.rounded-3xl, .rounded-l-3xl, .rounded-r-3xl) {
+  border: 1px solid var(--gasra-surface-border) !important;
+  box-shadow: 0 1px 0 rgba(91, 60, 25, 0.04), 0 12px 32px -22px rgba(91, 60, 25, 0.35) !important;
+}
+.dark .gasra-card-glass:is(.rounded-3xl, .rounded-l-3xl, .rounded-r-3xl) {
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 16px 36px -24px rgba(0, 0, 0, 0.8) !important;
+}
+/* Filet sous les en-têtes de carte qui ont une bordure basse */
+.gasra-card-glass [class~="border-b"] { border-color: var(--gasra-hairline) !important; }
+/* ---------- Barre du haut : bande de sable pleine ---------- */
+/* Barre du haut : entièrement transparente (pas de fond, pas de filet, pas de flou) */
+.gasra-topbar {
+  background: transparent !important;
+  border: 0 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.gasra-topbar input {
+  background: var(--gasra-surface) !important;
+  border-radius: 999px !important;
+  border-color: var(--gasra-surface-border) !important;
+}
+/* ---------- Boutons ---------- */
+.btn-gasra-primary {
+  border-radius: var(--radius-control);
+  letter-spacing: 0.005em;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.14) !important;
+}
+.btn-gasra-primary:hover { transform: none; }
+.btn-gasra-primary:active { transform: translateY(1px); box-shadow: none !important; }
+.btn-gasra-secondary { border-radius: var(--radius-control); }
+/* Puces / filtres : contour net, actif = encre */
+.rounded-full[class~="border"]:not(img) { border-color: var(--gasra-surface-border) !important; }
+.rounded-full[class~="bg-gasra-accent"] { border-color: transparent !important; }
+/* Champs */
+:is(input, textarea, select):not([type="range"], [type="checkbox"], [type="radio"]) {
+  font-family: var(--font-ui);
+  background-color: var(--gasra-field-fill);
+}
+::placeholder { color: var(--gasra-text-muted); opacity: 1; }
+/* ---------- Badges & étiquettes ---------- */
+.rounded-full[class~="text-[10px]"], .rounded-full[class~="text-[11px]"] { letter-spacing: 0.01em; }
+/* ---------- Menu latéral : libellé de section ---------- */
+aside .uppercase { letter-spacing: 0.12em !important; font-weight: 600 !important; font-size: 10.5px !important; }
+.sidebar-nav-item { border-radius: var(--radius-control) !important; font-weight: 500 !important; }
+.sidebar-item-active { font-weight: 600 !important; }
+/* ---------- Connexion : titre éditorial ---------- */
+.login-gradient-text { font-weight: 700; }
+/* Petits éléments logés dans un titre (pastilles, badges) : fonte d'interface */
+:is(h1, h2) :is([class~="text-xs"], [class~="text-sm"], [class*="text-[1"], [class*="text-[9"], .rounded-full, button) {
+  font-family: var(--font-ui); font-size-adjust: none; letter-spacing: 0 !important; font-weight: 600 !important;
+}
+/* Téléphone : seule la pastille active, un tap = style suivant */
+/* Tiroir du menu ☰ (téléphone) : fond plein (avant, fond transparent : le texte se lisait sur la page) */
+.gasra-drawer-panel { background: var(--gasra-base) !important; }

@@ -1,0 +1,224 @@
+import React from "react";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { AppProvider, useApp } from "./context/AppContext";
+import { TopNavbar } from "./components/common/TopNavbar";
+import { BottomNav } from "./components/common/BottomNav";
+import { GasraBackground } from "./components/common/GasraBackground";
+import { UWSidebar } from "./components/univerwin/UWSidebar";
+import { UWRightColumn } from "./components/univerwin/UWRightColumn";
+import { useWalletTilt } from "./hooks/useWalletTilt";
+import { useAutoHideNav } from "./hooks/useAutoHideNav";
+import { SpecialMissionsTab } from "./components/common/SpecialMissionsTab";
+
+// Screen Components
+import { ScreenOnboarding } from "./components/screens/ScreenOnboarding";
+import { ScreenFeed } from "./components/screens/ScreenFeed";
+import { ScreenMissions } from "./components/screens/ScreenMissions";
+import { ScreenPostDetail } from "./components/screens/ScreenPostDetail";
+import { PublishStudio } from "./components/common/PublishStudio";
+import { openPublish } from "./lib/publishStore";
+
+/** Ancienne adresse /creer : ouvre le studio de publication par-dessus le fil. */
+const CreateRedirect: React.FC = () => {
+  React.useEffect(() => { openPublish(); }, []);
+  return <Navigate to="/" replace />;
+};
+import { ScreenProfile } from "./components/screens/ScreenProfile";
+import { ScreenExploreMap } from "./components/screens/ScreenExploreMap";
+import { ScreenBusiness } from "./components/screens/ScreenBusiness";
+import { ScreenGroupsList } from "./components/screens/ScreenGroupsList";
+import { ScreenGroupDetail } from "./components/screens/ScreenGroupDetail";
+import { ScreenMarketplace } from "./components/screens/ScreenMarketplace";
+import { ScreenCity } from "./components/screens/ScreenCity";
+import { ScreenMessages } from "./components/screens/ScreenMessages";
+import { ScreenFriends } from "./components/screens/ScreenFriends";
+import { ScreenPages } from "./components/screens/ScreenPages";
+import { ScreenLogin } from "./components/screens/ScreenLogin";
+import { ScreenSubscriptions } from "./components/screens/ScreenSubscriptions";
+import { ScreenShopManage } from "./components/screens/ScreenShopManage";
+import { ScreenInfluencer } from "./components/screens/ScreenInfluencer";
+import { ScreenEditProfile } from "./components/screens/ScreenEditProfile";
+import { getSessionId } from "./data/accounts";
+import { ScreenPageDetail } from "./components/screens/ScreenPageDetail";
+import { ScreenNotifications } from "./components/screens/ScreenNotifications";
+import { ScreenSettings } from "./components/screens/ScreenSettings";
+import { ScreenWallet } from "./components/screens/ScreenWallet";
+import { ScreenOrders } from "./components/screens/ScreenOrders";
+import { ScreenWebLanding } from "./components/screens/ScreenWebLanding";
+
+
+/**
+ * Structure UniverWin (style Patrimoine) : menu gauche · fil central (640 px) · colonne droite.
+ * Pas de barre du haut ni de dock sur ordinateur (tout est dans le menu gauche) ;
+ * sur téléphone, barre du haut + barre de navigation en bas comme avant.
+ */
+/** Barre du haut (téléphone) : reste collée en haut, se cache quand on descend. */
+const MobileTop: React.FC = () => {
+  const hidden = useAutoHideNav();
+  // indique au reste de la page si la barre du haut est visible (pour les onglets collants)
+  React.useEffect(() => {
+    document.documentElement.setAttribute("data-top", hidden ? "hidden" : "shown");
+  }, [hidden]);
+  return <div className={`lg:hidden ck-mtop ${hidden ? "is-hidden" : ""}`}><TopNavbar /></div>;
+};
+
+/** Accroche au-dessus du titre de chaque page : en arabe quand le site est en français, et inversement. */
+const PAGE_EYEBROW: [string, string, string][] = [
+  ["/explorer", "اكتشف مدينتك", "Explorer"],
+  ["/marketplace", "السوق الوطنية", "Marketplace"],
+  ["/missions", "مهام الحومة", "Missions"],
+  ["/messages", "الرسائل", "Messages"],
+  ["/notifications", "الإشعارات", "Notifications"],
+  ["/portefeuille", "محفظتي", "Portefeuille"],
+  ["/commandes", "طلباتي", "Mes commandes"],
+  ["/parametres", "الإعدادات", "Paramètres"],
+  ["/amis", "الأصدقاء", "Amis"],
+  ["/groupes", "المجتمعات", "Communautés"],
+  ["/pages", "الصفحات", "Pages"],
+  ["/ville", "مدينتي المتصلة", "Ma ville"],
+  ["/creer", "انشر", "Publier"],
+  ["/abonnements", "الاشتراكات", "Abonnements"],
+];
+const PageEyebrow: React.FC = () => {
+  const location = useLocation();
+  const { language } = useApp();
+  const hit = PAGE_EYEBROW.find(([p]) => location.pathname === p);
+  if (!hit) return null;
+  const isAr = language === "ar";
+  return (
+    <p className="ck-eyebrow" lang={isAr ? "fr" : "ar"} dir={isAr ? "ltr" : "rtl"}>
+      {isAr ? hit[2] : hit[1]}
+    </p>
+  );
+};
+
+const UWLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const location = useLocation();
+  const noRightCol = location.pathname.startsWith("/messages");
+  useWalletTilt(true);
+  return (
+    <div className="uw-app relative min-h-screen text-gasra-text">
+      <GasraBackground />
+      {/* filtre « dessin à la main » appliqué aux icônes (trait légèrement irrégulier) */}
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
+        <filter id="ck-sketch" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="7" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="1.7" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
+      <MobileTop />
+      <div className={`uw-sapp ${noRightCol ? "no-rcol" : ""}`}>
+        <UWSidebar className="hidden lg:flex" />
+        <main className="uw-center"><div key={location.pathname} className="ck-page"><PageEyebrow />{children}</div></main>
+        {!noRightCol && <UWRightColumn className="hidden xl:flex" />}
+      </div>
+      {/* ordinateur : seul le menu latéral (plus de dock en bas ni d'îlot en haut) */}
+      <SpecialMissionsTab />
+      <PublishStudio />
+      {/* pas de pastille « Comparer » flottante ni d'onglet Missions latéral dans ce template :
+          « Comparer » est dans l'îlot en haut (ordinateur) ou le menu ☰ (téléphone) */}
+      <div className="lg:hidden">
+        <BottomNav />
+      </div>
+    </div>
+  );
+};
+
+const AppLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <UWLayout>{children}</UWLayout>
+);
+
+export default function App() {
+  // Première arrivée (pas de session) → page de connexion
+  const signedIn = !!getSessionId();
+  return (
+    <BrowserRouter>
+      <AppProvider>
+        {!signedIn ? (
+          <ScreenLogin />
+        ) : (
+        <AppLayout>
+          <Routes>
+            {/* Primary Feed */}
+            <Route path="/" element={<ScreenFeed />} />
+            <Route path="/feed" element={<Navigate to="/" replace />} />
+            <Route path="/screen/feed" element={<Navigate to="/" replace />} />
+            <Route path="/web-feed" element={<Navigate to="/" replace />} />
+
+            {/* Onboarding & Connexion */}
+            <Route path="/onboarding" element={<ScreenOnboarding />} />
+            <Route path="/connexion" element={<Navigate to="/onboarding" replace />} />
+            <Route path="/screen/onboarding" element={<Navigate to="/onboarding" replace />} />
+
+            {/* Post Detail & Comments */}
+            <Route path="/post/:id" element={<ScreenPostDetail />} />
+
+            {/* Create Post */}
+            <Route path="/creer" element={<CreateRedirect />} />
+            <Route path="/screen/creer" element={<Navigate to="/creer" replace />} />
+
+            {/* Profile (own and other personas) */}
+            <Route path="/profil" element={<ScreenProfile />} />
+            <Route path="/profil/modifier" element={<ScreenEditProfile />} />
+            <Route path="/abonnements" element={<ScreenSubscriptions />} />
+            <Route path="/boutique/gestion" element={<ScreenShopManage />} />
+            <Route path="/influenceur" element={<ScreenInfluencer />} />
+            <Route path="/profil/:userId" element={<ScreenProfile />} />
+            <Route path="/screen/profil" element={<Navigate to="/profil" replace />} />
+            <Route path="/amis" element={<ScreenFriends />} />
+
+            {/* Explore, Map & Missions */}
+            <Route path="/explorer" element={<ScreenExploreMap />} />
+            <Route path="/recherche" element={<Navigate to="/explorer" replace />} />
+            <Route path="/screen/explorer" element={<Navigate to="/explorer" replace />} />
+            <Route path="/missions" element={<ScreenMissions />} />
+
+            {/* Business / Commerce / Pages */}
+            <Route path="/commerce" element={<ScreenBusiness />} />
+            <Route path="/commerce/:id" element={<ScreenBusiness />} />
+            <Route path="/screen/commerce" element={<Navigate to="/commerce" replace />} />
+            <Route path="/pages" element={<ScreenPages />} />
+            <Route path="/pages/:id" element={<ScreenPageDetail />} />
+
+            {/* Groups & Community */}
+            <Route path="/groupes" element={<ScreenGroupsList />} />
+            <Route path="/groupe/:id" element={<ScreenGroupDetail />} />
+            <Route path="/communaute" element={<Navigate to="/groupes" replace />} />
+
+            {/* Marketplace */}
+            <Route path="/marketplace" element={<ScreenMarketplace />} />
+            <Route path="/marketplace/:id" element={<ScreenMarketplace />} />
+
+            {/* City / Ma ville */}
+            <Route path="/ville" element={<ScreenCity />} />
+
+            {/* Messaging */}
+            <Route path="/messages" element={<ScreenMessages />} />
+            <Route path="/messages/:id" element={<ScreenMessages />} />
+
+            {/* Notifications */}
+            <Route path="/notifications" element={<ScreenNotifications />} />
+
+            {/* Settings */}
+            <Route path="/parametres" element={<ScreenSettings />} />
+
+            {/* Wallet / Portefeuille / Paiements */}
+            <Route path="/portefeuille" element={<ScreenWallet />} />
+            <Route path="/screen/portefeuille" element={<Navigate to="/portefeuille" replace />} />
+            <Route path="/paiements" element={<Navigate to="/portefeuille" replace />} />
+            <Route path="/commandes" element={<ScreenOrders />} />
+
+            {/* Landing & Web */}
+            <Route path="/web" element={<ScreenWebLanding />} />
+            <Route path="/accueil" element={<ScreenWebLanding />} />
+            <Route path="/screen/web-landing" element={<ScreenWebLanding />} />
+
+            {/* Fallback to Feed */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </AppLayout>
+        )}
+      </AppProvider>
+    </BrowserRouter>
+  );
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+  <head>
+    <!-- Applique le thème avant le premier affichage (évite le flash clair → sombre) -->
+    <script>
+      (function () {
+        var t = "light", s = "patrimoine", p = "f", l = "blocs";
+        try { t = localStorage.getItem("gasra.theme") || "light"; p = localStorage.getItem("gasra.palette") || "uw"; if (p === "uw") p = (t === "dark" ? "a" : "e"); l = localStorage.getItem("gasra.layout") === "flux" ? "flux" : "blocs"; } catch (e) {}
+        var d = document.documentElement;
+        d.setAttribute("data-theme", t);
+        d.setAttribute("data-style", s);
+        d.setAttribute("data-pal", p);
+        d.setAttribute("data-shell", "uw");
+        d.setAttribute("data-layout", l);
+        if (t === "dark") d.classList.add("dark");
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Gasra (قصرة) — De ton quartier, à ton pays</title>
+    <meta name="description" content="Plateforme sociale algérienne : transforme le temps passé sur son téléphone en revenu local avec les Bons du quartier et la réputation par wilaya." />
+    <meta name="theme-color" content="#F5EDE0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1A1714" media="(prefers-color-scheme: dark)" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Gasra" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Gasra (قصرة) — De ton quartier, à ton pays" />
+    <meta property="og:description" content="Plateforme sociale algérienne : transforme le temps passé sur son téléphone en revenu local. من حومتك، لبلادك." />
+    <meta property="og:image" content="/icon.svg" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gasra (قصرة) — De ton quartier, à ton pays" />
+    <meta name="twitter:description" content="Plateforme sociale algérienne : transforme le temps passé sur son téléphone en revenu local. من حومتك، لبلادك." />
+
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    
+    <!-- Typographie : Markazi Text (titres, arabe + latin), IBM Plex Sans Arabic (interface, arabe + latin), IBM Plex Mono (montants), Noto Sans Tifinagh -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Markazi+Text:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Tifinagh&family=Manrope:wght@300;400;500;600;700&family=Doto:wght@500;700;900&family=Readex+Pro:wght@400;500;600;700&family=El+Messiri:wght@500;600;700&family=Reem+Kufi:wght@500;600;700&family=Amiri:wght@700&family=Alexandria:wght@500;600;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS for maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  </head>
+  <body class="bg-gasra-bg text-gasra-text antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

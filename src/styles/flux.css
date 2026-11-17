@@ -1,0 +1,158 @@
+/* =====================================================================
+   MISE EN PAGE « SANS BLOCS » (exploration) — <html data-layout="flux">
+   Bouton « Comparer » en bas à gauche (LayoutCompare.tsx) pour basculer
+   avec la mise en page actuelle en blocs.
+
+   Idée : on retire les cartes (fond, verre, ombre, cadre). Le contenu flotte
+   directement sur l'arrière-plan. Ce qui reste des « bords qui reflètent la
+   couleur », ce sont des FILETS DE LUMIÈRE : une fine ligne en haut de chaque
+   grande section (et le long du menu) qui n'a pas de couleur propre — elle laisse
+   passer la couleur du fond en la rendant lumineuse, donc la couleur glisse dessus.
+   Tous les autres blocs (encarts, tuiles, listes encadrées) disparaissent aussi.
+   Un voile très léger sur le fond garde le texte lisible.
+   Fonctionne avec les quatre styles ; prend tout son sens sur Verre, Orbe et
+   Patrimoine, dont le fond est coloré et animé.
+   ===================================================================== */
+/* ---------- Fond plus clair + voile de lecture très léger ---------- */
+:root[data-layout="flux"] #root::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -5;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 60% at 50% 35%, color-mix(in srgb, var(--gasra-base) 10%, transparent), color-mix(in srgb, var(--gasra-base) 26%, transparent));
+}
+:root[data-layout="flux"]:not(.dark) #root::before {
+  background:
+    radial-gradient(70% 60% at 50% 35%, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.38));
+}
+/* les fonds animés eux-mêmes sont éclaircis */
+:root[data-layout="flux"].dark .gasra-paint-bg canvas { filter: blur(5.5px) brightness(1.08); }
+:root[data-layout="flux"]:not(.dark) .gasra-paint-bg canvas { filter: blur(5.5px) brightness(1.06); }
+:root[data-layout="flux"].dark :is(main, aside) { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5); }
+:root[data-layout="flux"]:not(.dark) :is(main, aside) { text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6); }
+/* ---------- Plus aucun bloc, nulle part ----------
+   Toutes les surfaces (sections, encarts, tuiles, listes encadrées, cadres à
+   bordure) perdent fond, verre, ombre et cadre. Restent visibles : les boutons,
+   pastilles et champs (éléments cliquables), le dock et la barre du bas, les
+   fenêtres flottantes (menus déroulants, modales), les choix de style, et la
+   carte bancaire du portefeuille (c'est un objet, pas un conteneur). */
+:root[data-layout="flux"] :is(
+    .gasra-card-glass, .bg-gasra-surface, .bg-gasra-surface-subtle,
+    [class*="rounded-"][class~="border"],
+    .market-row, .friend-card, .page-card, .mission-card, .plan-card, .wallet-quick,
+    .create-tile, .welcome-step, .explore-item, .login-demo, .profile-action,
+    .journey-step, .compare-best, .gains-sim, .pages-hero, .msg-row
+  ):not(
+    .rounded-full, .btn-gasra-primary, .btn-gasra-secondary, .btn-gasra-animated,
+    .dock-shell, .liquid-bar, .wallet-hero, .style-choice, .pal-choice,
+    input, textarea, select, img, .story-ring-animated, .bg-hatched,
+    .wallet-hero *, .layout-compare *, .fixed, .absolute, .fixed *, .absolute *
+  ) {
+  background: transparent !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+  border-color: transparent !important;
+  transform: none !important;
+}
+:root[data-layout="flux"] :is(.gasra-card-glass, .bg-gasra-surface, .bg-gasra-surface-subtle):not(.rounded-full, .dock-shell, .fixed, .absolute, .fixed *, .absolute *)::after,
+:root[data-layout="flux"] :is(.gasra-card-glass, .bg-gasra-surface, .bg-gasra-surface-subtle):not(.rounded-full, .dock-shell, .fixed, .absolute, .fixed *, .absolute *)::before {
+  display: none !important;
+}
+/* les éléments cliquables sans cadre gardent un léger retour au survol */
+:root[data-layout="flux"].dark :is(a, button):is(.bg-gasra-surface, .bg-gasra-surface-subtle, [class~="border"], .market-row, .friend-card, .page-card, .wallet-quick, .create-tile, .welcome-step, .explore-item, .login-demo, .profile-action, .msg-row):not(.rounded-full, [class*="btn-gasra"], .style-choice, .pal-choice, .fixed, .absolute, .fixed *, .absolute *):hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+:root[data-layout="flux"]:not(.dark) :is(a, button):is(.bg-gasra-surface, .bg-gasra-surface-subtle, [class~="border"], .market-row, .friend-card, .page-card, .wallet-quick, .create-tile, .welcome-step, .explore-item, .login-demo, .profile-action, .msg-row):not(.rounded-full, [class*="btn-gasra"], .style-choice, .pal-choice, .fixed, .absolute, .fixed *, .absolute *):hover {
+  background: rgba(255, 255, 255, 0.4) !important;
+}
+/* ---------- Filets de lumière (grandes sections uniquement) ----------
+   Fine ligne en haut de chaque grande section : elle montre le fond derrière elle avec
+   sa vraie couleur (juste un peu plus lumineuse), donc la couleur glisse dessus. */
+:root[data-layout="flux"] :is(.gasra-card-glass, .bg-gasra-surface):is(.rounded-3xl, .rounded-l-3xl, .rounded-r-3xl):not(.fixed, .absolute, .fixed *, .absolute *) {
+  position: relative;
+  border-radius: 0 !important;
+}
+:root[data-layout="flux"] :is(.gasra-card-glass, .bg-gasra-surface):is(.rounded-3xl, .rounded-l-3xl, .rounded-r-3xl):not(.wallet-hero, .fixed, .absolute, .fixed *, .absolute *)::before {
+  content: "";
+  display: block !important;
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  padding: 0;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 2;
+  /* la couleur qui traverse le filet reste celle du fond : on l'éclaire seulement un peu
+     (même teinte, même saturation), sans la resaturer ni la blanchir */
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.04));
+  -webkit-backdrop-filter: blur(1px) brightness(1.55);
+  backdrop-filter: blur(1px) brightness(1.55);
+  box-shadow: 0 0 18px 2px rgba(255, 255, 255, 0.16), 0 0 4px rgba(255, 255, 255, 0.25);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+:root[data-layout="flux"]:not(.dark) :is(.gasra-card-glass, .bg-gasra-surface):is(.rounded-3xl, .rounded-l-3xl, .rounded-r-3xl):not(.wallet-hero, .fixed, .absolute, .fixed *, .absolute *)::before {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0.1));
+  -webkit-backdrop-filter: blur(1px) brightness(0.9);
+  backdrop-filter: blur(1px) brightness(0.9);
+  box-shadow: 0 0 14px 1px rgba(255, 255, 255, 0.6);
+}
+/* Le menu latéral : un filet vertical sur son bord intérieur */
+:root[data-layout="flux"] aside:is(.gasra-card-glass, .bg-gasra-surface)::before {
+  inset: 6% 0 6% auto !important;
+  width: 3px;
+  height: auto !important;
+  -webkit-mask: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent) !important;
+  mask: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent) !important;
+}
+[dir="rtl"]:root[data-layout="flux"] aside:is(.gasra-card-glass, .bg-gasra-surface)::before { inset: 6% auto 6% 0 !important; }
+/* =====================================================================
+   BOUTON « COMPARER » (LayoutCompare.tsx)
+   ===================================================================== */
+.layout-compare {
+  position: fixed;
+  left: 20px;
+  bottom: 24px;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(17, 18, 20, 0.82);
+  color: #FFFFFF;
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+  text-shadow: none;
+}
+.layout-compare > span { padding: 0 8px 0 10px; opacity: 0.7; white-space: nowrap; }
+.layout-compare button {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #FFFFFF;
+  transition: background-color 0.2s, color 0.2s;
+}
+.layout-compare button:hover { background: rgba(255, 255, 255, 0.1); }
+.layout-compare button[aria-pressed="true"] { background: #FFFFFF; color: #111214; }
+.layout-compare kbd {
+  margin-left: 4px;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-family: inherit;
+  background: rgba(255, 255, 255, 0.12);
+  opacity: 0.8;
+}
+@media (max-width: 1023px) {
+  .layout-compare { left: 10px; bottom: 92px; font-size: 11px; }
+  .layout-compare > span, .layout-compare kbd { display: none; }
+  .layout-compare button { min-height: 30px; padding: 0 11px; }
+}
