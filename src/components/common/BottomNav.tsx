@@ -1,22 +1,21 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Home, Compass, Search, ShoppingBag, MessageCircle, User } from "lucide-react";
+import { Home, Compass, Search, ShoppingBag, User } from "lucide-react";
 import { useApp } from "../../context/AppContext";
 import { openSearch } from "./SearchOverlay";
 import { useNavBadges } from "../../hooks/useNavBadges";
 import { useAutoHideNav } from "../../hooks/useAutoHideNav";
 
 /** Rubriques de la barre du bas — elles sont retirées du menu hamburger pour ne pas les doubler. */
-export const BOTTOM_NAV_IDS = ["feed", "explorer", "recherche", "marketplace", "messages", "profil"];
+export const BOTTOM_NAV_IDS = ["feed", "explorer", "recherche", "marketplace", "profil"];
 
-/* (19/11) Accueil · Explorer · [Recherche] · Market · Messages · Profil
+/* (19/11) Accueil · Explorer · Recherche · Market · Profil (Messages est en haut, à côté des notifications)
    La recherche (au centre) regroupe aussi Amis, Communautés et Pages. Publier est en haut à gauche. */
 const NAV_ITEMS = [
   { id: "feed", path: "/", labelFr: "Accueil", labelAr: "الرئيسية", icon: Home },
   { id: "explorer", path: "/explorer", labelFr: "Explorer", labelAr: "استكشاف", icon: Compass },
   { id: "recherche", path: "", labelFr: "Recherche", labelAr: "بحث", icon: Search },
   { id: "marketplace", path: "/marketplace", labelFr: "Market", labelAr: "السوق", icon: ShoppingBag },
-  { id: "messages", path: "/messages", labelFr: "Messages", labelAr: "الرسائل", icon: MessageCircle },
   { id: "profil", path: "/profil", labelFr: "Profil", labelAr: "حسابي", icon: User },
 ];
 

@@ -2938,3 +2938,11 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 /* (19/11) barre du bas : la recherche ressemble aux autres boutons (icône + libellé, sans pastille orange) */
 .bn-item.bn-search-it { background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
 :root[data-shell="uw"].dark .uw-nb:not(.is-active):hover { transform: translateY(-1px) !important; }
+
+/* (19/11) en-tête : [Publier]  chakayen?  [Messages][Notifications] — colonnes latérales égales pour garder le nom centré */
+.ck-head { grid-template-columns: 1fr auto 1fr !important; }
+.ck-head > .ck-head-pub { justify-self: start; }
+.ck-head-r { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: 8px; }
+.ck-head-r .ck-head-bell { justify-self: auto; }
+.ck-head-msg { color: var(--p-ink); }
+.ck-head-msg.is-on { background: color-mix(in srgb, var(--p-btn) 20%, transparent); color: var(--p-btn); }
