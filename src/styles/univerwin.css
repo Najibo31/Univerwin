@@ -217,7 +217,7 @@
   background: var(--p-surface);
   box-shadow: 0 14px 26px rgba(0, 0, 0, 0.32), inset 0 1px 0 color-mix(in srgb, var(--p-orn) 45%, transparent), 0 0 0 1px color-mix(in srgb, var(--p-orn) 22%, transparent);
 }
-.dark .uw-nb:hover .uw-i { transform: translateZ(22px) scale(1.16); filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.45)); color: var(--p-orn); }
+.dark .uw-nb:hover .uw-i { transform: translateY(-1px); filter: none; color: var(--p-orn); }
 /* verre dépoli + reflet qui balaie (clair) */
 :root:not(.dark) .uw-nb { overflow: hidden; }
 :root:not(.dark) .uw-nb:not(.is-active):hover {
@@ -226,7 +226,7 @@
   backdrop-filter: blur(10px) saturate(1.4);
   box-shadow: 0 10px 24px rgba(40, 25, 90, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 0 0 1px color-mix(in srgb, var(--p-btn) 12%, transparent);
 }
-:root:not(.dark) .uw-nb:hover .uw-i { color: var(--p-btn); filter: drop-shadow(0 6px 8px color-mix(in srgb, var(--p-btn) 35%, transparent)); }
+:root:not(.dark) .uw-nb:hover .uw-i { color: var(--p-btn); filter: none; }
 :root:not(.dark) .uw-nb::after {
   content: "";
   position: absolute;
@@ -1381,16 +1381,20 @@ body:has(.ck-modal) .sm-dock, body:has(.ck-drawer) .sm-dock { display: none; }
 @keyframes ckWave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-8deg); } }
 .ck-wave { display: inline-block; margin-inline-start: 6px; transform-origin: 70% 80%; animation: ckWave 2.8s ease-in-out 0.6s 2; }
 /* =====================================================================
-   ICÔNES « DESSINÉES À LA MAIN » (trait de feutre un peu irrégulier)
+   ICÔNES : TRAIT NET (19/11)
+   L'ancien filtre « dessiné à la main » (#ck-sketch) déformait le trait et rendait
+   les icônes floues / crénelées : supprimé partout. Trait régulier, rendu précis.
    ===================================================================== */
 :root[data-shell="uw"] svg.lucide {
-  filter: url(#ck-sketch);
-  stroke-width: 2.2;
+  filter: none;
+  stroke-width: 2;
   stroke-linecap: round; stroke-linejoin: round;
+  shape-rendering: geometricPrecision;
   overflow: visible;
+  flex-shrink: 0;
 }
-/* petites icônes : trait un peu plus épais pour garder l'effet feutre */
-:root[data-shell="uw"] svg.lucide[width="12"], :root[data-shell="uw"] svg.lucide[width="13"], :root[data-shell="uw"] svg.lucide[width="14"] { stroke-width: 2.5; }
+/* petites icônes : à peine plus épaisses pour rester lisibles */
+:root[data-shell="uw"] svg.lucide[width="12"], :root[data-shell="uw"] svg.lucide[width="13"], :root[data-shell="uw"] svg.lucide[width="14"] { stroke-width: 2.2; }
 /* =====================================================================
    PLUS VIVANT, SANS NOUVELLES COULEURS
    ===================================================================== */
@@ -2923,3 +2927,14 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
   /* ligne de temps : un fil plus fin et plus doux */
   :root[data-shell="uw"] .ln-stop::before { opacity: 0.55; }
 }
+
+/* (19/11) icônes nettes : pas de rendu 3D ni de « gigue » qui flouterait le trait */
+:root[data-shell="uw"] .uw-nb, :root[data-shell="uw"] .uw-nb .uw-i { transform-style: flat !important; }
+:root[data-shell="uw"] .uw-nb:hover .uw-i { transform: translateY(-1px) !important; }
+:root[data-shell="uw"] :is(a, button):hover > svg.lucide,
+:root[data-shell="uw"] :is(a, button):hover > .uw-i > svg.lucide { animation: none !important; }
+:root[data-shell="uw"] .sidebar-nav-item:hover svg.lucide { filter: none !important; }
+
+/* (19/11) barre du bas : la recherche ressemble aux autres boutons (icône + libellé, sans pastille orange) */
+.bn-item.bn-search-it { background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
+:root[data-shell="uw"].dark .uw-nb:not(.is-active):hover { transform: translateY(-1px) !important; }

@@ -102,13 +102,6 @@ const UWLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return (
     <div className="uw-app relative min-h-screen text-gasra-text">
       <GasraBackground />
-      {/* filtre « dessin à la main » appliqué aux icônes (trait légèrement irrégulier) */}
-      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true" focusable="false">
-        <filter id="ck-sketch" x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="7" result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="1.7" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
       <MobileTop />
       <div className={`uw-sapp ${noRightCol ? "no-rcol" : ""}`}>
         <UWSidebar className="hidden lg:flex" />

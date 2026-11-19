@@ -10,7 +10,7 @@ import {
 
 /**
  * Remplace les émojis utilisés comme icônes par des icônes au trait
- * (rendues « dessinées au feutre » par le filtre #ck-sketch, voir univerwin.css).
+ * (trait net, comme toutes les icônes du site).
  * Taille : 1em, donc l'icône suit la taille du texte autour.
  */
 const MAP: Record<string, LucideIcon> = {

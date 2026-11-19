@@ -42,8 +42,9 @@ export const BottomNav: React.FC = () => {
           const label = isAr ? item.labelAr : item.labelFr;
           if (item.id === "recherche") {
             return (
-              <button type="button" key={item.id} onClick={() => openSearch()} className="bn-plus bn-search ck-emb ck-emb-all" aria-label={label} aria-haspopup="dialog">
-                <Search size={22} strokeWidth={2.4} />
+              <button type="button" key={item.id} onClick={() => openSearch()} className="bn-item bn-search-it" aria-label={label} aria-haspopup="dialog">
+                <span className="bn-ic"><Search size={21} strokeWidth={2} /></span>
+                <span>{label}</span>
               </button>
             );
           }
@@ -51,7 +52,7 @@ export const BottomNav: React.FC = () => {
           return (
             <Link key={item.id} to={item.path} className={`bn-item ${active ? "is-active" : ""}`} aria-current={active ? "page" : undefined}>
               <span className="bn-ic">
-                <Icon size={21} strokeWidth={active ? 2.4 : 2} />
+                <Icon size={21} strokeWidth={active ? 2.3 : 2} />
                 {item.id === "messages" && badges.messages ? <i className="bn-badge">{badges.messages}</i> : null}
               </span>
               <span>{label}</span>
