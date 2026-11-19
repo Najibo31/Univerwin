@@ -4,16 +4,6 @@ import { getAccount, saveAccount, logout } from "../data/accounts";
 
 export type Language = "fr" | "ar";
 export type Theme = "light" | "dark";
-/** Style visuel : version UniverWin — uniquement le style « patrimoine » */
-export type UiStyle = "patrimoine";
-/** Palettes du style « patrimoine » (UniverWin) : A velours et fil d'or, B argent et émaux,
- *  C zellige de Tlemcen, D ocre du Tassili, E casbah d'Alger, F UniverWin (violet, défaut) */
-export type HeritagePalette = "uw" | "a" | "b" | "c" | "d" | "e" | "f";
-/** « uw » (défaut) = maquette UniverWin : Velours et fil d'or (A) en sombre, Casbah d'Alger (E) en clair */
-/** Mise en page : « blocs » (cartes en verre, actuel) ou « flux » (exploration : sans blocs,
- *  le contenu flotte sur le fond, séparé par des filets de lumière qui reflètent le fond) */
-export type LayoutMode = "blocs" | "flux";
-export type DeviceMode = "mobile-frame" | "responsive";
 
 export interface UserProfile {
   accountId?: string;
@@ -59,16 +49,8 @@ interface AppContextType {
   setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
   theme: Theme;
-  uiStyle: UiStyle;
-  setUiStyle: (s: UiStyle) => void;
-  heritagePalette: HeritagePalette;
-  setHeritagePalette: (p: HeritagePalette) => void;
-  layoutMode: LayoutMode;
-  setLayoutMode: (m: LayoutMode) => void;
   setTheme: (t: Theme) => void;
   toggleTheme: () => void;
-  deviceMode: DeviceMode;
-  setDeviceMode: (m: DeviceMode) => void;
   currentWilaya: string;
   setCurrentWilaya: (w: string) => void;
   currentQuartier: string;
@@ -151,25 +133,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return "dark";
     }
   });
-  // Version UniverWin : un seul style, « patrimoine »
-  const uiStyle: UiStyle = "patrimoine";
-  const setUiStyle = (_s: UiStyle) => {};
-  const [heritagePalette, setHeritagePalette] = useState<HeritagePalette>(() => {
-    try {
-      const p = localStorage.getItem("gasra.palette");
-      return p === "a" || p === "b" || p === "c" || p === "d" || p === "e" || p === "f" ? p : "uw";
-    } catch {
-      return "uw";
-    }
-  });
-  const [layoutMode, setLayoutMode] = useState<LayoutMode>(() => {
-    try {
-      return localStorage.getItem("gasra.layout") === "flux" ? "flux" : "blocs";
-    } catch {
-      return "blocs";
-    }
-  });
-  const [deviceMode, setDeviceMode] = useState<DeviceMode>("responsive");
   const [currentWilaya, setCurrentWilaya] = useState<string>("16 - Alger");
   const [currentQuartier, setCurrentQuartier] = useState<string>(() => {
     const acc = getAccount();
@@ -220,7 +183,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [language, dir]);
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
+    // Une seule palette : « Nuit d'Alger » (sombre) / « Alger la Blanche » (clair).
+    // Les attributs data-style / data-shell / data-ck-pal portent les styles de base.
+    const d = document.documentElement;
+    d.setAttribute("data-style", "patrimoine");
+    d.setAttribute("data-shell", "uw");
+    d.setAttribute("data-ck-pal", "alger");
+    d.setAttribute("data-theme", theme);
     try {
       localStorage.setItem("gasra.theme", theme);
     } catch {}
@@ -231,33 +200,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, [theme]);
 
-  useEffect(() => {
-    document.documentElement.setAttribute("data-style", uiStyle);
-    try {
-      localStorage.setItem("gasra.style", uiStyle);
-    } catch {}
-  }, [uiStyle]);
 
-  useEffect(() => {
-    // « uw » : la palette suit le mode (Velours et fil d'or en sombre, Casbah d'Alger en clair)
-    const effective = heritagePalette === "uw" ? (theme === "dark" ? "a" : "e") : heritagePalette;
-    document.documentElement.setAttribute("data-pal", effective);
-    try {
-      localStorage.setItem("gasra.palette", heritagePalette);
-    } catch {}
-  }, [heritagePalette, theme]);
 
-  // Structure UniverWin (menu gauche, fil central, colonne droite) : active dans le style Patrimoine
-  useEffect(() => {
-    document.documentElement.setAttribute("data-shell", "uw");
-  }, [uiStyle]);
 
-  useEffect(() => {
-    document.documentElement.setAttribute("data-layout", layoutMode);
-    try {
-      localStorage.setItem("gasra.layout", layoutMode);
-    } catch {}
-  }, [layoutMode]);
 
   const addPost = (p: Post) => setPosts((prev) => [p, ...prev]);
 
@@ -394,16 +339,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setLanguage,
         toggleLanguage,
         theme,
-        uiStyle,
-        setUiStyle,
-        heritagePalette,
-        setHeritagePalette,
-        layoutMode,
-        setLayoutMode,
         setTheme,
         toggleTheme,
-        deviceMode,
-        setDeviceMode,
         currentWilaya,
         setCurrentWilaya,
         currentQuartier,

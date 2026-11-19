@@ -30,7 +30,8 @@ import { ScreenBusiness } from "./components/screens/ScreenBusiness";
 import { ScreenGroupsList } from "./components/screens/ScreenGroupsList";
 import { ScreenGroupDetail } from "./components/screens/ScreenGroupDetail";
 import { ScreenMarketplace } from "./components/screens/ScreenMarketplace";
-import { ScreenCity } from "./components/screens/ScreenCity";
+import { ScreenSmartCity } from "./components/screens/ScreenSmartCity";
+import { ScreenLeaderboard } from "./components/screens/ScreenLeaderboard";
 import { ScreenMessages } from "./components/screens/ScreenMessages";
 import { ScreenFriends } from "./components/screens/ScreenFriends";
 import { ScreenPages } from "./components/screens/ScreenPages";
@@ -77,8 +78,9 @@ const PAGE_EYEBROW: [string, string, string][] = [
   ["/parametres", "الإعدادات", "Paramètres"],
   ["/amis", "الأصدقاء", "Amis"],
   ["/groupes", "المجتمعات", "Communautés"],
-  ["/pages", "الصفحات", "Pages"],
-  ["/ville", "مدينتي المتصلة", "Ma ville"],
+  ["/annuaire", "الدليل", "Annuaire"],
+  ["/smart-city", "المدينة الذكية", "Smart City"],
+  ["/classement", "الترتيب", "Classement"],
   ["/creer", "انشر", "Publier"],
   ["/abonnements", "الاشتراكات", "Abonnements"],
 ];
@@ -174,7 +176,8 @@ export default function App() {
             <Route path="/commerce" element={<ScreenBusiness />} />
             <Route path="/commerce/:id" element={<ScreenBusiness />} />
             <Route path="/screen/commerce" element={<Navigate to="/commerce" replace />} />
-            <Route path="/pages" element={<ScreenPages />} />
+            <Route path="/annuaire" element={<ScreenPages />} />
+            <Route path="/pages" element={<Navigate to="/annuaire" replace />} />
             <Route path="/pages/:id" element={<ScreenPageDetail />} />
 
             {/* Groups & Community */}
@@ -187,7 +190,9 @@ export default function App() {
             <Route path="/marketplace/:id" element={<ScreenMarketplace />} />
 
             {/* City / Ma ville */}
-            <Route path="/ville" element={<ScreenCity />} />
+            <Route path="/smart-city" element={<ScreenSmartCity />} />
+            <Route path="/ville" element={<Navigate to="/smart-city" replace />} />
+            <Route path="/classement" element={<ScreenLeaderboard />} />
 
             {/* Messaging */}
             <Route path="/messages" element={<ScreenMessages />} />

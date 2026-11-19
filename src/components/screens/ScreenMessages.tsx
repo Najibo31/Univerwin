@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { MessageCircle, Send, ArrowLeft, CheckCheck, Phone, Search, SquarePen, Sparkles, UserPlus, Clock, Users, ShieldCheck, Lock, PhoneOff, Mic, MicOff, Volume2 } from "lucide-react";
+import { MessageCircle, Send, ArrowLeft, CheckCheck, Phone, Video, Search, SquarePen, Sparkles, UserPlus, Clock, Users, ShieldCheck, Lock, PhoneOff, Mic, MicOff, Volume2, Plus, Smile, Image as ImageIcon } from "lucide-react";
 import { useApp } from "../../context/AppContext";
 import { MOCK_CONVERSATIONS, Conversation } from "../../data/mockData";
 import { PEOPLE } from "../../data/people";
@@ -73,8 +73,21 @@ export const ScreenMessages: React.FC = () => {
     return () => window.clearInterval(t);
   }, [call]);
   const endRef = useRef<HTMLDivElement>(null);
+  const taRef = useRef<HTMLTextAreaElement>(null);
 
   const active = convs.find((c) => c.id === activeId) || null;
+  // Téléphone : la conversation ouverte prend tout l'écran (on masque en-tête, barre du bas, boutons flottants)
+  useEffect(() => {
+    document.body.classList.toggle("ck-chat-open", !!active);
+    return () => document.body.classList.remove("ck-chat-open");
+  }, [!!active]); // eslint-disable-line react-hooks/exhaustive-deps
+  // la zone de saisie grandit avec le texte (jusqu'à 5 lignes)
+  useEffect(() => {
+    const t = taRef.current;
+    if (!t) return;
+    t.style.height = "auto";
+    t.style.height = `${Math.min(t.scrollHeight, 120)}px`;
+  }, [input]);
   const list = convs.filter((c) => c.box === box && (!q.trim() || c.participantName.toLowerCase().includes(q.trim().toLowerCase())));
   const unread = (b: Box) => convs.filter((c) => c.box === b).reduce((n, c) => n + c.unreadCount, 0);
 
@@ -113,6 +126,7 @@ export const ScreenMessages: React.FC = () => {
   };
 
   const suggestions = PEOPLE.filter((p) => !social$.friends.includes(p.id)).slice(0, 6);
+  const online = PEOPLE.filter((p) => p.online).slice(0, 10);
   const personFor = (c: Conv) => PEOPLE.find((p) => p.id === c.participantId);
 
   const Avatar = ({ c, size = 44 }: { c: Conv; size?: number }) => {
@@ -126,10 +140,10 @@ export const ScreenMessages: React.FC = () => {
   };
 
   return (
-    <div className="w-full p-3 sm:p-5">
-      <div className="gasra-card-glass rounded-3xl overflow-hidden grid lg:grid-cols-[360px_minmax(0,1fr)] min-h-[calc(100vh-11rem)]">
+    <div className="msg-page w-full p-3 sm:p-5">
+      <div className="msg-shell gasra-card-glass rounded-3xl overflow-hidden grid lg:grid-cols-[360px_minmax(0,1fr)] min-h-[calc(100vh-11rem)]">
         {/* ---------------- Colonne gauche ---------------- */}
-        <aside className={`${active ? "hidden lg:flex" : "flex"} flex-col border-e border-gasra-surface-border min-w-0`}>
+        <aside className={`msg-list ${active ? "hidden lg:flex" : "flex"} flex-col border-e border-gasra-surface-border min-w-0`}>
           <div className="p-4 space-y-3">
             <div className="flex items-center justify-between">
               <h1 className="text-2xl font-black text-gasra-text tracking-tight">Messages</h1>
@@ -156,13 +170,25 @@ export const ScreenMessages: React.FC = () => {
             </div>
           </div>
 
+          {/* En ligne maintenant : on démarre une conversation d'un geste */}
+          {online.length > 0 && box === "principal" && !q.trim() && (
+            <div className="msg-online">
+              {online.map((p) => (
+                <button key={p.id} type="button" onClick={() => startWith(p.id)} className="msg-on-it" title={p.name}>
+                  <span className="msg-avwrap"><PersonAvatar p={p} size={52} /><i className="msg-dot" aria-hidden /></span>
+                  <small>{p.name.split(" ")[0]}</small>
+                </button>
+              ))}
+            </div>
+          )}
+
           <div className="flex-1 overflow-y-auto px-2 pb-2">
             {list.length ? (
               list.map((c) => {
                 const sel = c.id === activeId;
                 return (
                   <button key={c.id} onClick={() => open(c.id)} className={`msg-row w-full text-start flex items-center gap-3 p-3 rounded-2xl transition-colors ${sel ? "is-active" : ""}`}>
-                    <Avatar c={c} />
+                    <span className="msg-avwrap"><Avatar c={c} size={50} />{personFor(c)?.online && <i className="msg-dot" aria-hidden />}</span>
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center justify-between gap-2">
                         <span className={`truncate text-sm ${c.unreadCount ? "font-bold text-gasra-text" : "font-semibold text-gasra-text"}`}>{c.participantName}</span>
@@ -213,10 +239,10 @@ export const ScreenMessages: React.FC = () => {
         </aside>
 
         {/* ---------------- Colonne droite ---------------- */}
-        <section className={`${active ? "flex" : "hidden lg:flex"} flex-col min-w-0`}>
+        <section className={`msg-chat ${active ? "flex is-open" : "hidden lg:flex"} flex-col min-w-0`}>
           {active ? (
             <>
-              <header className="flex items-center gap-3 p-4 border-b border-gasra-surface-border">
+              <header className="msg-chead flex items-center gap-3 p-4 border-b border-gasra-surface-border">
                 <button onClick={() => setActiveId(null)} className="lg:hidden p-1.5 rounded-xl hover:bg-gasra-surface-subtle" aria-label="Retour">
                   <ArrowLeft size={18} />
                 </button>
@@ -229,6 +255,9 @@ export const ScreenMessages: React.FC = () => {
                 <button onClick={() => setCall(true)} className="msg-callbtn" aria-label={isAr ? "اتصال صوتي" : "Appel vocal"}>
                   <Phone size={17} />
                 </button>
+                <button onClick={() => setCall(true)} className="msg-callbtn msg-vid lg:hidden" aria-label={isAr ? "مكالمة فيديو" : "Appel vidéo"}>
+                  <Video size={18} />
+                </button>
               </header>
 
               {active.box === "demandes" && (
@@ -237,7 +266,7 @@ export const ScreenMessages: React.FC = () => {
                 </div>
               )}
 
-              <div className="flex-1 overflow-y-auto p-4 space-y-2.5">
+              <div className="msg-scroll flex-1 overflow-y-auto p-4 space-y-2.5">
                 <p className="msg-e2e-note"><Lock size={12} /> {isAr ? "الرسائل مشفرة من طرف إلى طرف. لا أحد غيركما يمكنه قراءتها." : "Messages chiffrés de bout en bout. Personne d'autre que vous deux ne peut les lire."}</p>
                 <AnimatePresence initial={false}>
                   {active.messages.map((m, i) => (
@@ -245,13 +274,21 @@ export const ScreenMessages: React.FC = () => {
                     {(i === 0 || dayOf(active.messages[i - 1].time) !== dayOf(m.time)) && (
                       <div className="msg-day" role="separator"><span>{dayOf(m.time) === "auj" ? (isAr ? "اليوم" : "Aujourd'hui") : dayOf(m.time) === "hier" ? (isAr ? "أمس" : "Hier") : m.time.split(" ")[0]}</span></div>
                     )}
-                    <motion.div initial={{ opacity: 0, y: 8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} className={`flex flex-col ${m.isMine ? "items-end" : "items-start"}`}>
-                      <div className={`max-w-[78%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${m.isMine ? "msg-mine rounded-br-md" : "msg-theirs rounded-bl-md"}`}>{m.text}</div>
-                      <span className="text-[10px] text-gasra-text-muted mt-1 px-1 flex items-center gap-1">
-                        {hourOf(m.time)}
-                        {m.isMine && <CheckCheck size={12} />}
-                      </span>
-                    </motion.div>
+                    {(() => {
+                      const nx = active.messages[i + 1];
+                      const last = !nx || nx.isMine !== m.isMine;
+                      return (
+                        <motion.div initial={{ opacity: 0, y: 8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} className={`msg-b flex flex-col ${m.isMine ? "items-end is-mine" : "items-start"} ${last ? "is-last" : "is-run"}`}>
+                          <div className={`max-w-[78%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${m.isMine ? "msg-mine rounded-br-md" : "msg-theirs rounded-bl-md"}`}>{m.text}</div>
+                          {last && (
+                            <span className="msg-time text-[10px] text-gasra-text-muted mt-1 px-1 flex items-center gap-1">
+                              {hourOf(m.time)}
+                              {m.isMine && <CheckCheck size={13} className="msg-read" />}
+                            </span>
+                          )}
+                        </motion.div>
+                      );
+                    })()}
                     </React.Fragment>
                   ))}
                 </AnimatePresence>
@@ -270,7 +307,7 @@ export const ScreenMessages: React.FC = () => {
                 <div ref={endRef} />
               </div>
 
-              <div className="px-4 pb-2 flex gap-1.5 overflow-x-auto scrollbar-none">
+              <div className="msg-quick px-4 pb-2 flex gap-1.5 overflow-x-auto scrollbar-none">
                 {QUICK_REPLIES.map((r) => (
                   <button key={r} onClick={() => send(r)} className="shrink-0 px-3 py-1.5 rounded-full bg-gasra-surface-subtle text-xs text-gasra-text-secondary hover:text-gasra-text transition-colors">
                     {r}
@@ -282,12 +319,27 @@ export const ScreenMessages: React.FC = () => {
                   e.preventDefault();
                   send(input);
                 }}
-                className="flex items-center gap-2 p-4 pt-2"
+                className="msg-composer flex items-end gap-2 p-4 pt-2"
               >
-                <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={isAr ? "اكتب رسالة..." : "Écrire un message..."} className="flex-1 px-4 py-3 rounded-2xl bg-gasra-surface border border-gasra-surface-border text-sm text-gasra-text placeholder:text-gasra-text-muted outline-none focus:ring-2 focus:ring-gasra-accent/30" />
-                <button type="submit" disabled={!input.trim()} className="p-3 rounded-2xl btn-gasra-primary disabled:opacity-40 transition-opacity" aria-label="Envoyer">
-                  <Send size={17} />
-                </button>
+                <button type="button" className="msg-cb msg-plus" aria-label={isAr ? "إرفاق" : "Joindre"}><Plus size={20} /></button>
+                <div className="msg-field">
+                  <textarea
+                    ref={taRef}
+                    rows={1}
+                    value={input}
+                    onChange={(e) => setInput(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input); } }}
+                    placeholder={isAr ? "اكتب رسالة..." : "Message…"}
+                    aria-label={isAr ? "اكتب رسالة" : "Écrire un message"}
+                  />
+                  <button type="button" className="msg-fi" aria-label="Emoji"><Smile size={19} /></button>
+                  {!input.trim() && <button type="button" className="msg-fi" aria-label={isAr ? "صورة" : "Photo"}><ImageIcon size={19} /></button>}
+                </div>
+                {input.trim() ? (
+                  <button type="submit" className="msg-cb msg-send" aria-label={isAr ? "إرسال" : "Envoyer"}><Send size={18} /></button>
+                ) : (
+                  <button type="button" className="msg-cb msg-mic" aria-label={isAr ? "رسالة صوتية" : "Message vocal"}><Mic size={19} /></button>
+                )}
               </form>
             </>
           ) : (

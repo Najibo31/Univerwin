@@ -1,9 +1,8 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ChevronsLeft, ChevronsRight, PenLine, Sun, Moon, LayoutGrid, Rows3, Settings, Palette } from "lucide-react";
-import { useCkPalette } from "../../lib/ckPalette";
+import { ChevronsLeft, ChevronsRight, PenLine, Sun, Moon, Settings, Trophy, Building2 } from "lucide-react";
 import { useApp } from "../../context/AppContext";
-import { SIDEBAR_ITEMS } from "../common/Sidebar";
+import { SIDEBAR_ITEMS } from "../common/navItems";
 import { useNavBadges } from "../../hooks/useNavBadges";
 import { openPublish } from "../../lib/publishStore";
 import { Wordmark } from "../common/Wordmark";
@@ -12,11 +11,12 @@ import { Wordmark } from "../common/Wordmark";
  * Menu gauche (ordinateur) — seul élément de navigation sur ordinateur :
  * plus de dock en bas ni d'îlot en haut. Il tient toujours dans la hauteur de l'écran
  * (les rubriques défilent dans leur zone si l'écran est très bas).
- * Groupes : principal · social · personnel, bouton Poster, réglages compacts, carte profil.
+ * Groupes : principal · social (dont l'Annuaire) · personnel, bouton Publier,
+ * rangée du bas : thème, langue, Classement (trophée), Smart City, paramètres ; carte profil.
  */
 const GROUPS: string[][] = [
   ["feed", "explorer", "marketplace", "missions"],
-  ["communauté", "amis", "pages"],
+  ["communauté", "amis", "annuaire"],
   ["messages", "notifications", "paiements"],
 ];
 const LABELS_FR: Record<string, string> = { feed: "Accueil", "communauté": "Communautés" };
@@ -25,24 +25,12 @@ export const UWSidebar: React.FC<{ className?: string }> = ({ className = "" }) 
   const location = useLocation();
   const {
     language, setLanguage, user, sidebarCollapsed, toggleSidebarCollapsed,
-    theme, toggleTheme, layoutMode, setLayoutMode,
+    theme, toggleTheme,
   } = useApp();
   const isAr = language === "ar";
   const badges = useNavBadges();
   const collapsed = sidebarCollapsed;
   const dark = theme === "dark";
-  const flux = layoutMode === "flux";
-  const [pal, setPal] = useCkPalette();
-
-  React.useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const el = e.target as HTMLElement | null;
-      if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
-      if (e.key.toLowerCase() === "c" && !e.ctrlKey && !e.metaKey && !e.altKey) setLayoutMode(flux ? "blocs" : "flux");
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [flux, setLayoutMode]);
 
   const isActive = (path: string) =>
     path === "/" ? location.pathname === "/" || location.pathname === "/feed" : location.pathname.startsWith(path);
@@ -110,18 +98,8 @@ export const UWSidebar: React.FC<{ className?: string }> = ({ className = "" }) 
         <button type="button" className="ck-lang" onClick={() => setLanguage(isAr ? "fr" : "ar")} title={isAr ? "Français" : "العربية"} aria-label="Changer de langue">
           {isAr ? "FR" : "ع"}
         </button>
-        <button type="button" onClick={() => setLayoutMode(flux ? "blocs" : "flux")} title={flux ? "Blocs (touche C)" : "Sans blocs (touche C)"} aria-label="Blocs ou sans blocs">
-          {flux ? <Rows3 size={15} /> : <LayoutGrid size={15} />}
-        </button>
-        <button
-          type="button"
-          onClick={() => setPal(pal === "alger" ? "lagune" : "alger")}
-          title={pal === "alger" ? "Palette : Nuit d'Alger (changer pour Lagune)" : "Palette : Lagune (changer pour Nuit d'Alger)"}
-          aria-label="Changer de palette"
-          className={pal === "alger" ? "is-on" : ""}
-        >
-          <Palette size={15} />
-        </button>
+        <Link to="/classement" className={isActive("/classement") ? "is-on" : ""} title={isAr ? "الترتيب" : "Classement citoyen"} aria-label={isAr ? "الترتيب" : "Classement"}><Trophy size={15} className="ck-trophy" /></Link>
+        <Link to="/smart-city" className={isActive("/smart-city") || isActive("/ville") ? "is-on" : ""} title="Smart City" aria-label="Smart City"><Building2 size={15} /></Link>
         <Link to="/parametres" title="Paramètres" aria-label="Paramètres"><Settings size={15} /></Link>
       </div>
 

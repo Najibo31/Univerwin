@@ -1,16 +1,15 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Home, Compass, Search, ShoppingBag, User } from "lucide-react";
+import { Home, Compass, Search, ShoppingBag, User, BookUser } from "lucide-react";
 import { useApp } from "../../context/AppContext";
 import { openSearch } from "./SearchOverlay";
 import { useNavBadges } from "../../hooks/useNavBadges";
 import { useAutoHideNav } from "../../hooks/useAutoHideNav";
 
-/** Rubriques de la barre du bas — elles sont retirées du menu hamburger pour ne pas les doubler. */
-export const BOTTOM_NAV_IDS = ["feed", "explorer", "recherche", "marketplace", "profil"];
-
-/* (19/11) Accueil · Explorer · Recherche · Market · Profil (Messages est en haut, à côté des notifications)
-   La recherche (au centre) regroupe aussi Amis, Communautés et Pages. Publier est en haut à gauche. */
+/* Accueil · Explorer · Recherche · Market · Profil (Messages est en haut, à côté des notifications).
+   La recherche regroupe Amis et Communautés. Publier est en haut à gauche.
+   L'Annuaire a son bouton flottant juste au-dessus de la barre (à gauche) ;
+   Classement et Smart City sont dans le panneau des missions (bouton latéral). */
 const NAV_ITEMS = [
   { id: "feed", path: "/", labelFr: "Accueil", labelAr: "الرئيسية", icon: Home },
   { id: "explorer", path: "/explorer", labelFr: "Explorer", labelAr: "استكشاف", icon: Compass },
@@ -33,7 +32,19 @@ export const BottomNav: React.FC = () => {
   const isActive = (path: string) =>
     path === "/" ? location.pathname === "/" || location.pathname === "/feed" : location.pathname.startsWith(path);
 
+  const onAnnuaire = location.pathname.startsWith("/annuaire") || location.pathname.startsWith("/pages");
   return (
+    <>
+    {/* Annuaire : bouton flottant au-dessus du menu (suit la barre quand elle se cache) */}
+    <Link
+      to="/annuaire"
+      className={`ck-fab ck-emb ${hidden ? "is-hidden" : ""} ${onAnnuaire ? "is-on" : ""}`}
+      aria-label={isAr ? "الدليل : الصفحات الرسمية" : "Annuaire des pages officielles"}
+      title={isAr ? "الدليل" : "Annuaire"}
+    >
+      <BookUser size={20} strokeWidth={2.1} />
+      <span>{isAr ? "الدليل" : "Annuaire"}</span>
+    </Link>
     <nav className={`bn-wrap ${hidden ? "is-hidden" : ""}`} aria-label={isAr ? "التنقل" : "Navigation"}>
       <div className="bn-bar">
         {NAV_ITEMS.map((item) => {
@@ -60,5 +71,6 @@ export const BottomNav: React.FC = () => {
         })}
       </div>
     </nav>
+    </>
   );
 };

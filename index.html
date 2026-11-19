@@ -4,21 +4,18 @@
     <!-- Applique le thème avant le premier affichage (évite le flash clair → sombre) -->
     <script>
       (function () {
-        var t = "dark", s = "patrimoine", p = "f", l = "blocs";
+        // Une seule palette : « Nuit d'Alger » (sombre, par défaut) / « Alger la Blanche » (clair).
+        var t = "dark";
         try {
-          // démarrage sur « Nuit d'Alger » (palette bleue, mode nuit) — appliqué une fois, ensuite le choix de l'utilisateur est gardé
-          if (!localStorage.getItem("ck.defaults.v2")) { localStorage.setItem("gasra.theme", "dark"); localStorage.setItem("ck.palette", "alger"); localStorage.setItem("ck.defaults.v2", "1"); }
+          if (!localStorage.getItem("ck.defaults.v2")) { localStorage.setItem("gasra.theme", "dark"); localStorage.setItem("ck.defaults.v2", "1"); }
+          t = localStorage.getItem("gasra.theme") === "light" ? "light" : "dark";
         } catch (e) {}
-        try { t = localStorage.getItem("gasra.theme") || "dark"; p = localStorage.getItem("gasra.palette") || "uw"; if (p === "uw") p = (t === "dark" ? "a" : "e"); l = localStorage.getItem("gasra.layout") === "flux" ? "flux" : "blocs"; } catch (e) {}
         var d = document.documentElement;
         d.setAttribute("data-theme", t);
-        d.setAttribute("data-style", s);
-        d.setAttribute("data-pal", p);
+        d.setAttribute("data-style", "patrimoine");
         d.setAttribute("data-shell", "uw");
-        d.setAttribute("data-layout", l);
+        d.setAttribute("data-ck-pal", "alger");
         if (t === "dark") d.classList.add("dark");
-        var cp = "alger"; try { cp = localStorage.getItem("ck.palette") || "alger"; } catch (e) {}
-        if (cp !== "lagune") d.setAttribute("data-ck-pal", "alger");
       })();
     </script>
     <meta charset="UTF-8" />

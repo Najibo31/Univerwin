@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
-import { Search, X, ArrowRight, Users, UsersRound, Landmark, ChevronRight } from "lucide-react";
+import { Search, X, ArrowRight, Users, UsersRound, ChevronRight } from "lucide-react";
 import { useApp } from "../../context/AppContext";
 import { usePresence } from "../../hooks/usePresence";
 import { CkHalo } from "./CkHalo";
 import { PEOPLE } from "../../data/people";
 import { COMMUNITIES } from "../../data/communities";
-import { PAGES } from "../screens/ScreenPages";
+import { INSTITUTIONS } from "../screens/ScreenPages";
 
 /** Ouvre la fenêtre de recherche depuis n'importe où (barre du bas, bouton, raccourci ⌘K / Ctrl K). */
 const EVT = "ck-search-open";
@@ -30,9 +30,9 @@ const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,
 const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(".0", "")}k` : `${n}`);
 
 /**
- * Recherche (19/11) : elle englobe aussi Amis, Communautés et Pages.
- * Vide → trois portes d'entrée + un aperçu de chacune ; en tapant → résultats filtrés
- * dans les trois, et « chercher partout » envoie vers Explorer.
+ * Recherche : elle englobe Amis et Communautés (portes d'entrée + aperçu).
+ * En tapant → résultats filtrés, y compris les pages officielles (qui ont leur propre
+ * page, l'Annuaire), et « chercher partout » envoie vers Explorer.
  */
 export const SearchOverlay: React.FC = () => {
   const { language } = useApp();
@@ -61,7 +61,7 @@ export const SearchOverlay: React.FC = () => {
     return {
       people: PEOPLE.filter((p) => has(p.name, p.wilaya, p.bio)),
       groups: COMMUNITIES.filter((c) => has(c.name, c.nameAr, c.place)),
-      pages: PAGES.filter((p) => has(p.name, p.place)),
+      pages: INSTITUTIONS.filter((p) => has(p.name, p.place)),
     };
   }, [t]);
 
@@ -99,11 +99,6 @@ export const SearchOverlay: React.FC = () => {
                 <span className="ck-hub-ic"><UsersRound size={20} /></span>
                 <b>{isAr ? "المجتمعات" : "Communautés"}</b>
                 <small>{COMMUNITIES.length} {isAr ? "مجموعة" : "groupes"}</small>
-              </Link>
-              <Link to="/pages" onClick={close} className="ck-hub-t k-pages">
-                <span className="ck-hub-ic"><Landmark size={20} /></span>
-                <b>{isAr ? "الصفحات" : "Pages"}</b>
-                <small>{PAGES.length} {isAr ? "رسمية" : "officielles"}</small>
               </Link>
             </div>
           )}
@@ -146,9 +141,10 @@ export const SearchOverlay: React.FC = () => {
           )}
 
           {/* Pages */}
-          {res.pages.length > 0 && (
+          {/* Pages officielles : seulement quand on tape (elles ont leur propre page, l'Annuaire) */}
+          {!!t && res.pages.length > 0 && (
             <section className="ck-sres">
-              <header><span>{isAr ? "الصفحات" : "Pages"}</span><Link to="/pages" onClick={close}>{isAr ? "الكل" : "Tout voir"} <ChevronRight size={14} className="ck-flip" /></Link></header>
+              <header><span>{isAr ? "مؤسسات رسمية" : "Institutions officielles"}</span><Link to="/annuaire" onClick={close}>{isAr ? "الدليل" : "Annuaire"} <ChevronRight size={14} className="ck-flip" /></Link></header>
               {res.pages.slice(0, t ? 4 : 3).map((p) => (
                 <Link key={p.id} to={p.link || `/pages/${p.id}`} onClick={close} className="ck-srow">
                   <span className="ck-sav is-sq" style={{ background: `linear-gradient(135deg, ${p.cover[0]}, ${p.cover[1]})` }}>{p.emoji}</span>

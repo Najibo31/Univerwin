@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { CkHalo } from "./CkHalo";
 import { Link } from "react-router-dom";
-import { Sparkles, X, Clock, Users, ChevronRight, Wallet } from "lucide-react";
+import { Sparkles, X, Clock, Users, ChevronRight, Wallet, Target, Trophy, Building2 } from "lucide-react";
 import { useApp } from "../../context/AppContext";
 import { usePresence } from "../../hooks/usePresence";
 import { Emo } from "./Emo";
@@ -108,11 +108,17 @@ export const SpecialMissionsTab: React.FC = () => {
           </header>
           <SpecialMissionsTeaser />
           <SpecialMissionsList onGo={() => setOpen(false)} />
+          {/* Raccourcis : missions, classement citoyen (trophée), Smart City, portefeuille */}
           <div className="sm-foot">
             <Link to="/missions" className="sm-all" onClick={() => setOpen(false)}>
-              {isAr ? "كل المهام" : "Toutes les missions"}
+              <Target size={15} /> {isAr ? "كل المهام" : "Toutes les missions"}
             </Link>
-            {/* (19/11) le portefeuille est accessible depuis les missions */}
+            <Link to="/classement" className="sm-all sm-trophy" onClick={() => setOpen(false)}>
+              <Trophy size={15} className="ck-trophy" /> {isAr ? "الترتيب" : "Classement"}
+            </Link>
+            <Link to="/smart-city" className="sm-all sm-city" onClick={() => setOpen(false)}>
+              <Building2 size={15} /> Smart City
+            </Link>
             <Link to="/portefeuille" className="sm-all sm-wallet" onClick={() => setOpen(false)}>
               <Wallet size={15} /> {isAr ? "المحفظة" : "Portefeuille"}
             </Link>

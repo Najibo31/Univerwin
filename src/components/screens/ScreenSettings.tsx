@@ -12,10 +12,8 @@ import {
 import { useApp } from "../../context/AppContext";
 import { ALGERIAN_WILAYAS } from "../../data/wilayas";
 import { PWAInstallButton } from "../common/PWAInstallButton";
-import { useCkPalette, CK_PALETTES } from "../../lib/ckPalette";
 
 export const ScreenSettings: React.FC = () => {
-  const [ckPal, setCkPal] = useCkPalette();
   const {
     language,
     setLanguage,
@@ -74,20 +72,6 @@ export const ScreenSettings: React.FC = () => {
               <Moon size={20} className={theme === "dark" ? "text-[#F5EDE0]" : ""} />
               <span>{isAr ? "الوضع الليلي (قصرة)" : "Mode Sombre"}</span>
             </button>
-          </div>
-        </div>
-
-        {/* PALETTE DE COULEURS */}
-        <div className="p-4 rounded-3xl bg-gasra-surface border border-gasra-surface-border shadow-xs space-y-3">
-          <h3 className="font-bold text-xs uppercase tracking-wider text-gasra-text-secondary">{isAr ? "لوحة الألوان" : "Palette de couleurs"}</h3>
-          <div className="ck-palpick">
-            {CK_PALETTES.map((p) => (
-              <button key={p.id} type="button" aria-pressed={ckPal === p.id} onClick={() => setCkPal(p.id)}>
-                <span className="ck-sw">{p.sw.map((c) => <i key={c} style={{ background: c }} />)}</span>
-                <b>{isAr ? p.ar : p.fr}</b>
-                <small>{p.sub}</small>
-              </button>
-            ))}
           </div>
         </div>
 

@@ -85,14 +85,11 @@
   transform: rotate(45deg);
 }
 /* ---------- Boutons, puces, argent ---------- */
-:root[data-style="patrimoine"] :is(.btn-gasra-primary, .btn-gasra-animated, [class~="bg-gasra-accent"]),
-:root[data-style="patrimoine"] [class~="hover:bg-gasra-accent"]:hover { color: var(--p-onbtn) !important; }
-:root[data-style="patrimoine"] :is(.btn-gasra-primary, .btn-gasra-animated, [class~="bg-gasra-accent"]) :is(*, svg.lucide),
-:root[data-style="patrimoine"] [class~="hover:bg-gasra-accent"]:hover :is(*, svg.lucide) { color: var(--p-onbtn) !important; }
-:root[data-style="patrimoine"] :is(.btn-gasra-primary, .btn-gasra-animated, [class~="bg-gasra-accent"]):not(.rounded-full[class~="bg-gasra-accent"], .gasra-chip-active) {
+:root[data-style="patrimoine"] :is(.btn-gasra-primary, [class~="bg-gasra-accent"]) { color: var(--p-onbtn) !important; }
+:root[data-style="patrimoine"] :is(.btn-gasra-primary, [class~="bg-gasra-accent"]) :is(*, svg.lucide) { color: var(--p-onbtn) !important; }
+:root[data-style="patrimoine"] :is(.btn-gasra-primary, [class~="bg-gasra-accent"]):not(.rounded-full[class~="bg-gasra-accent"], .gasra-chip-active) {
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -2px 6px rgba(0, 0, 0, 0.18), 0 12px 26px -14px color-mix(in srgb, var(--p-btn) 70%, transparent) !important;
 }
-:root[data-style="patrimoine"] .gasra-wallet-pill svg.lucide { color: var(--p-gold) !important; }
 /* Stories : anneau de fil d'or */
 :root[data-style="patrimoine"] .story-ring-animated.story-ring-glow {
   background: conic-gradient(from 200deg, var(--p-orn), color-mix(in srgb, var(--p-orn) 55%, #fff), var(--p-orn)) !important;
@@ -104,8 +101,6 @@
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-orn) 45%, transparent), 0 24px 48px -26px rgba(0, 0, 0, 0.6) !important;
 }
 :root[data-style="patrimoine"] .wallet-hero svg.lucide { color: var(--p-orn) !important; }
-:root[data-style="patrimoine"] .wallet-hero-btn { background: rgba(255, 255, 255, 0.10); color: #FFFFFF; }
-:root[data-style="patrimoine"] .gains-sim { background: color-mix(in srgb, var(--p-orn) 12%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-orn) 40%, transparent); }
 :root[data-style="patrimoine"] .login-gradient-text { background: linear-gradient(90deg, var(--p-gold), var(--p-orn)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 :root[data-style="patrimoine"]:not(.dark) .login-gradient-text { background: linear-gradient(90deg, var(--p-btn), var(--p-gold)); -webkit-background-clip: text; background-clip: text; }
 :root[data-style="patrimoine"] .ellama-cta svg.lucide { color: var(--p-bad) !important; }
@@ -113,36 +108,7 @@
 /* =====================================================================
    FOND « PEINTURE À L'HUILE » (PaintBackground.tsx, WebGL)
    ===================================================================== */
-.gasra-paint-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -10;
-  pointer-events: none;
-  overflow: hidden;
-  background: var(--p-bg);
-}
-.gasra-paint-bg canvas {
-  position: absolute;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
-  display: block;
-  /* estompe : la couleur reste, les formes se fondent */
-  filter: blur(5.5px); /* léger flou ; plus de resaturation : couleurs exactes */
-}
 /* secours sans WebGL : nappes de velours fixes */
-.paint-fallback {
-  position: absolute;
-  inset: 0;
-  display: none;
-  background:
-    radial-gradient(60% 50% at 20% 15%, var(--p-lg2) 0%, transparent 70%),
-    radial-gradient(50% 45% at 85% 20%, var(--p-lg3) 0%, transparent 70%),
-    radial-gradient(55% 50% at 60% 90%, var(--p-lg1) 0%, transparent 70%),
-    var(--velvet);
-  filter: blur(40px);
-}
-.paint-fallback.is-visible { display: block; }
 /* =====================================================================
    VERRE PLUS TRANSPARENT, BORDURES PLUS VIVES (la peinture glisse dessus)
    ===================================================================== */
@@ -165,53 +131,11 @@
    EFFETS (guide UniverWin « pages, fil d'actualité et effets »)
    ===================================================================== */
 @keyframes patPopr { 40% { transform: scale(1.32); } }
-@keyframes patSheen { from { background-position: 160% 0, 0 0; } to { background-position: -60% 0, 0 0; } }
 @keyframes patGlint { 0%, 55% { transform: skewX(-20deg) translateX(-160%); } 100% { transform: skewX(-20deg) translateX(420%); } }
 /* --- Menu gauche : relief 3D au survol (sombre) --- */
 :root[data-style="patrimoine"] aside nav { perspective: 800px; }
-:root[data-style="patrimoine"] .sidebar-nav-item {
-  transform-style: preserve-3d;
-  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s, background-color 0.2s, color 0.2s;
-}
-:root[data-style="patrimoine"] .sidebar-nav-item svg.lucide { transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.28s, color 0.2s; }
-:root[data-style="patrimoine"].dark .sidebar-nav-item:not(.sidebar-item-active):hover {
-  transform: translateZ(18px) rotateX(8deg) translateY(-2px);
-  background: var(--gasra-surface) !important;
-  color: var(--gasra-text);
-  box-shadow: 0 14px 26px rgba(0, 0, 0, 0.32), inset 0 1px 0 color-mix(in srgb, var(--p-orn) 45%, transparent), 0 0 0 1px color-mix(in srgb, var(--p-orn) 22%, transparent);
-}
-:root[data-style="patrimoine"].dark .sidebar-nav-item:hover svg.lucide {
-  transform: scale(1.16);
-  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.45));
-  color: var(--p-orn) !important;
-}
 /* --- Menu gauche : verre dépoli + reflet qui balaie (clair) --- */
-:root[data-style="patrimoine"]:not(.dark) .sidebar-nav-item:not(.sidebar-item-active):hover {
-  background:
-    linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%) no-repeat,
-    linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.15)) !important;
-  background-size: 250% 100%, 100% 100% !important;
-  animation: patSheen 0.8s ease-out both;
-  -webkit-backdrop-filter: blur(10px) saturate(1.4);
-  backdrop-filter: blur(10px) saturate(1.4);
-  box-shadow: 0 10px 24px color-mix(in srgb, var(--p-btn) 12%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
-}
-:root[data-style="patrimoine"]:not(.dark) .sidebar-nav-item:hover svg.lucide {
-  color: var(--p-btn) !important;
-  filter: drop-shadow(0 6px 8px color-mix(in srgb, var(--p-btn) 35%, transparent));
-}
 /* entrée active : losange d'ornement à gauche */
-:root[data-style="patrimoine"] aside:not(.sidebar-rail) .sidebar-item-active::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: -10px;
-  top: 50%;
-  width: 7px;
-  height: 7px;
-  margin-top: -3.5px;
-  background: var(--p-orn);
-  transform: rotate(45deg);
-}
 /* --- Stories : relief 3D, halo d'ornement, prénom qui descend --- */
 :root[data-style="patrimoine"] .gasra-story { perspective: 900px; }
 :root[data-style="patrimoine"] .gasra-story .story-ring-animated { transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.32s; }
@@ -226,9 +150,9 @@
 :root[data-style="patrimoine"] .gasra-story:hover > span { transform: translateY(5px); color: var(--p-orn) !important; }
 :root[data-style="patrimoine"]:not(.dark) .gasra-story:hover > span { color: var(--p-btn) !important; }
 /* --- Boutons : montent de 2 px, retombent au clic ; icônes qui rebondissent --- */
-:root[data-style="patrimoine"] :is(.btn-gasra-primary, .btn-gasra-animated) { transition: transform 0.2s, box-shadow 0.2s, filter 0.2s; }
-:root[data-style="patrimoine"] :is(.btn-gasra-primary, .btn-gasra-animated):hover { transform: translateY(-2px); }
-:root[data-style="patrimoine"] :is(.btn-gasra-primary, .btn-gasra-animated):active { transform: translateY(0); }
+:root[data-style="patrimoine"] :is(.btn-gasra-primary) { transition: transform 0.2s, box-shadow 0.2s, filter 0.2s; }
+:root[data-style="patrimoine"] :is(.btn-gasra-primary):hover { transform: translateY(-2px); }
+:root[data-style="patrimoine"] :is(.btn-gasra-primary):active { transform: translateY(0); }
 :root[data-style="patrimoine"] button:active > svg.lucide { animation: patPopr 0.35s cubic-bezier(0.2, 0.8, 0.2, 1); }
 /* --- Portefeuille : relief 3D qui suit la souris, spot lumineux, reflet qui traverse --- */
 :root[data-style="patrimoine"] .wallet-hero {
@@ -265,8 +189,8 @@
   animation: patGlint 4.5s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  :root[data-style="patrimoine"] :is(.sidebar-nav-item, .gasra-story .story-ring-animated, .gasra-story > span, .gasra-side-card, .btn-gasra-primary, .wallet-hero),
-  :root[data-style="patrimoine"] :is(.sidebar-nav-item, .gasra-story, .gasra-side-card, .btn-gasra-primary):hover :is(*, svg.lucide) {
+  :root[data-style="patrimoine"] :is( .gasra-story .story-ring-animated, .gasra-story > span, .btn-gasra-primary, .wallet-hero),
+  :root[data-style="patrimoine"] :is( .gasra-story, .btn-gasra-primary):hover :is(*, svg.lucide) {
     transform: none !important;
     animation: none !important;
   }

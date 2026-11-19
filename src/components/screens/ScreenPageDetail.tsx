@@ -126,7 +126,7 @@ export const ScreenPageDetail: React.FC = () => {
 
   return (
     <div className="w-full p-3 sm:p-5 space-y-4">
-      <button onClick={() => navigate("/pages")} className="flex items-center gap-1.5 text-sm text-gasra-text-secondary hover:text-gasra-text">
+      <button onClick={() => navigate("/annuaire")} className="flex items-center gap-1.5 text-sm text-gasra-text-secondary hover:text-gasra-text">
         <ArrowLeft size={16} /> {isAr ? "كل الصفحات" : "Toutes les pages"}
       </button>
 

@@ -7,7 +7,7 @@
    système de verre avec sa propre palette et son propre fond (voir orbe.css).
    Le style « Zellige » (défaut) n'est pas touché.
    ===================================================================== */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) {
+:root[data-style="patrimoine"] {
   --font-ui: "Manrope", "IBM Plex Sans Arabic", "Noto Sans Tifinagh", system-ui, sans-serif;
   --font-titles: "Manrope", "IBM Plex Sans Arabic", system-ui, sans-serif;
   --font-pixel: "Doto", "IBM Plex Mono", monospace;
@@ -17,7 +17,7 @@
   --radius-control: 999px;
 }
 /* ---------- Sombre ---------- */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]).dark {
+:root[data-style="patrimoine"].dark {
   --gasra-base: #141414;
   --gasra-surface: rgba(255, 255, 255, 0.065);
   --gasra-surface-solid: #1A1E19;
@@ -47,7 +47,7 @@
   --v-pill-on-text: #141A12;
 }
 /* ---------- Clair : brume verte sur blanc cassé ---------- */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]):not(.dark) {
+:root[data-style="patrimoine"]:not(.dark) {
   --gasra-base: #F1F0EC;
   --gasra-surface: rgba(255, 255, 255, 0.56);
   --gasra-surface-solid: #F8FAF5;
@@ -77,150 +77,116 @@
   --v-pill-on-text: #FFFFFF;
 }
 /* ---------- Typographie ---------- */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) :is(h1, h2, h3, [class~="text-2xl"], [class~="text-3xl"], [class~="text-4xl"], [class~="text-5xl"]) {
+:root[data-style="patrimoine"] :is(h1, h2, h3, [class~="text-2xl"], [class~="text-3xl"], [class~="text-4xl"], [class~="text-5xl"]) {
   font-family: var(--font-ui);
   font-size-adjust: none;
   letter-spacing: -0.02em !important;
   font-weight: 600 !important;
 }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) :is(.font-mono, [class~="font-mono"])[class] {
+:root[data-style="patrimoine"] :is(.font-mono, [class~="font-mono"])[class] {
   font-family: var(--font-ui) !important;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em !important;
 }
 /* Grands chiffres : fins, comme sur un cadran */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) :is([class~="text-2xl"], [class~="text-3xl"], [class~="text-4xl"])[class~="font-mono"] {
+:root[data-style="patrimoine"] :is([class~="text-2xl"], [class~="text-3xl"], [class~="text-4xl"])[class~="font-mono"] {
   font-weight: 300 !important;
   letter-spacing: -0.03em !important;
 }
 /* Rubriques : police matrice de points */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) h3[class~="uppercase"] {
+:root[data-style="patrimoine"] h3[class~="uppercase"] {
   font-family: var(--font-pixel) !important;
   font-size: 13px !important;
   font-weight: 700 !important;
   letter-spacing: 0.08em !important;
   color: var(--gasra-text-secondary) !important;
 }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) h3[class~="uppercase"]::before { display: none; }
+:root[data-style="patrimoine"] h3[class~="uppercase"]::before { display: none; }
 /* ---------- Formes ---------- */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .rounded-3xl { border-radius: 28px !important; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .rounded-2xl { border-radius: 20px !important; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .rounded-xl { border-radius: 14px !important; }
+:root[data-style="patrimoine"] .rounded-3xl { border-radius: 28px !important; }
+:root[data-style="patrimoine"] .rounded-2xl { border-radius: 20px !important; }
+:root[data-style="patrimoine"] .rounded-xl { border-radius: 14px !important; }
 /* ---------- Verre dépoli ---------- */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) :is(.gasra-card-glass, .bg-gasra-surface),
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .gasra-card-glass:is(.rounded-3xl, .rounded-l-3xl, .rounded-r-3xl, .dock-shell) {
+:root[data-style="patrimoine"] :is(.gasra-card-glass, .bg-gasra-surface),
+:root[data-style="patrimoine"] .gasra-card-glass:is(.rounded-3xl) {
   background: var(--gasra-surface) !important;
   -webkit-backdrop-filter: blur(26px) saturate(1.35) !important;
   backdrop-filter: blur(26px) saturate(1.35) !important;
   border: 1px solid var(--gasra-surface-border) !important;
   box-shadow: var(--v-card-shadow) !important;
 }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .gasra-card-glass:not(.rounded-3xl, .rounded-l-3xl, .rounded-r-3xl, .dock-shell, .rounded-full) { box-shadow: none !important; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .bg-gasra-surface-subtle { background-color: var(--gasra-surface-subtle) !important; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) [class*="backdrop-blur"] { -webkit-backdrop-filter: blur(18px) !important; backdrop-filter: blur(18px) !important; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .border-gasra-surface-border { border-color: var(--gasra-hairline) !important; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) :is(.bg-hatched, .gasra-zellige-fill) { background-image: none !important; background-color: var(--gasra-surface-subtle) !important; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .page-cover-pattern { background-image: none; }
+:root[data-style="patrimoine"] .gasra-card-glass:not(.rounded-3xl, .rounded-l-3xl, .rounded-r-3xl, .dock-shell, .rounded-full) { box-shadow: none !important; }
+:root[data-style="patrimoine"] .bg-gasra-surface-subtle { background-color: var(--gasra-surface-subtle) !important; }
+:root[data-style="patrimoine"] [class*="backdrop-blur"] { -webkit-backdrop-filter: blur(18px) !important; backdrop-filter: blur(18px) !important; }
+:root[data-style="patrimoine"] .border-gasra-surface-border { border-color: var(--gasra-hairline) !important; }
+:root[data-style="patrimoine"] :is(.bg-hatched) { background-image: none !important; background-color: var(--gasra-surface-subtle) !important; }
+:root[data-style="patrimoine"] .page-cover-pattern { background-image: none; }
 /* ---------- Barre du haut ---------- */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .gasra-topbar {
-  background: transparent !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  border: 0 !important;
-}
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .gasra-topbar input {
-  background: var(--gasra-surface) !important;
-  border-color: var(--gasra-surface-border) !important;
-}
 /* ---------- Boutons : dégradé vert, une pointe de pêche ---------- */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) :is(.btn-gasra-primary, .btn-gasra-animated, [class~="bg-gasra-accent"]),
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) [class~="hover:bg-gasra-accent"]:hover {
+:root[data-style="patrimoine"] :is(.btn-gasra-primary, [class~="bg-gasra-accent"]) {
   background: var(--v-cta) !important;
   color: #141A12 !important;
   border-color: transparent !important;
   border-radius: 999px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 10px 24px -14px rgba(120, 170, 80, 0.7) !important;
 }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) :is(.btn-gasra-primary, .btn-gasra-animated, [class~="bg-gasra-accent"]):hover { filter: brightness(1.04); }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) :is(.btn-gasra-primary, .btn-gasra-animated, [class~="bg-gasra-accent"]) :is(*, svg.lucide),
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) [class~="hover:bg-gasra-accent"]:hover :is(*, svg.lucide) { color: #141A12 !important; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .btn-gasra-secondary {
+:root[data-style="patrimoine"] :is(.btn-gasra-primary, [class~="bg-gasra-accent"]):hover { filter: brightness(1.04); }
+:root[data-style="patrimoine"] :is(.btn-gasra-primary, [class~="bg-gasra-accent"]) :is(*, svg.lucide) { color: #141A12 !important; }
+:root[data-style="patrimoine"] .btn-gasra-secondary {
   background: var(--gasra-surface) !important;
   border: 1px solid var(--gasra-surface-border) !important;
   border-radius: 999px;
 }
 /* Sélection (filtres actifs) : pilule pleine blanche (sombre) / encre (clair) */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) :is(.rounded-full[class~="bg-gasra-accent"], .gasra-chip-active) {
+:root[data-style="patrimoine"] :is(.rounded-full[class~="bg-gasra-accent"]) {
   background: var(--v-pill-on) !important;
   color: var(--v-pill-on-text) !important;
   box-shadow: none !important;
 }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) :is(.rounded-full[class~="bg-gasra-accent"], .gasra-chip-active) :is(*, svg.lucide) { color: var(--v-pill-on-text) !important; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .rounded-full[class~="border"]:not(img) { border-color: var(--gasra-surface-border) !important; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) :is(input, textarea, select):not([type="range"], [type="checkbox"], [type="radio"]) {
+:root[data-style="patrimoine"] :is(.rounded-full[class~="bg-gasra-accent"]) :is(*, svg.lucide) { color: var(--v-pill-on-text) !important; }
+:root[data-style="patrimoine"] .rounded-full[class~="border"]:not(img) { border-color: var(--gasra-surface-border) !important; }
+:root[data-style="patrimoine"] :is(input, textarea, select):not([type="range"], [type="checkbox"], [type="radio"]) {
   background-color: var(--gasra-field-fill) !important;
   border-color: var(--gasra-surface-border) !important;
 }
 /* ---------- Stories : anneau rond en dégradé (pas d'étoile dans ce style) ---------- */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .story-ring-animated {
+:root[data-style="patrimoine"] .story-ring-animated {
   clip-path: none !important;
   border-radius: 9999px !important;
   padding: 2.5px !important;
   background: var(--gasra-hairline-strong) !important;
 }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .story-ring-animated.story-ring-glow {
+:root[data-style="patrimoine"] .story-ring-animated.story-ring-glow {
   background: conic-gradient(from 200deg, #ADD588, #DCEFC8, #ADD588 70%, #F8AF6D 84%, #ADD588) !important;
 }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .story-ring-animated > * { transform: none; }
+:root[data-style="patrimoine"] .story-ring-animated > * { transform: none; }
 /* ---------- Carte « signal » : dégradé pastel (portefeuille, gains) ---------- */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .wallet-hero {
+:root[data-style="patrimoine"] .wallet-hero {
   background: linear-gradient(120deg, #9FCB78 0%, #C6E2A8 45%, #E4EFCB 78%, #F7CFA0 100%) !important;
   color: #141A12;
   border-radius: 28px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 24px 48px -26px rgba(120, 170, 80, 0.6) !important;
 }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .wallet-hero-btn { background: rgba(20, 26, 18, 0.12); color: #141A12; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .wallet-hero-btn:hover { background: rgba(20, 26, 18, 0.2); }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .gains-sim {
-  background: linear-gradient(120deg, rgba(173, 213, 136, 0.28), rgba(248, 175, 109, 0.10));
-  box-shadow: inset 0 0 0 1px var(--gasra-surface-border);
-}
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .gasra-wallet-pill { background: var(--gasra-surface); border-color: var(--gasra-surface-border); color: var(--gasra-text); }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .gasra-wallet-pill svg.lucide { color: var(--gasra-zellige) !important; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .gasra-wallet-pill:hover { background: var(--v-cta); color: #141A12; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .gasra-wallet-pill:hover svg.lucide { color: #141A12 !important; }
 /* ---------- Menu latéral ---------- */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .sidebar-nav-item { border-radius: 999px !important; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .sidebar-nav-item:hover { background: var(--gasra-surface-subtle); color: var(--gasra-text); }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .sidebar-item-active {
-  background: var(--v-pill-on) !important;
-  color: var(--v-pill-on-text) !important;
-  box-shadow: none !important;
-}
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .sidebar-item-active svg.lucide { color: var(--v-pill-on-text) !important; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .sidebar-rail .rail-active::before { display: none; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .sidebar-rail .rail-active { background: var(--v-pill-on); }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .sidebar-rail .rail-active svg.lucide { color: var(--v-pill-on-text) !important; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .sidebar-shell-collapsed { background: var(--gasra-surface) !important; }
 /* ---------- Divers ---------- */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .ellama-cta { background: var(--gasra-surface); color: var(--gasra-text); box-shadow: inset 0 0 0 1px var(--gasra-surface-border); }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .ellama-cta svg.lucide { color: var(--v-orange) !important; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .login-gradient-text {
+:root[data-style="patrimoine"] .ellama-cta { background: var(--gasra-surface); color: var(--gasra-text); box-shadow: inset 0 0 0 1px var(--gasra-surface-border); }
+:root[data-style="patrimoine"] .ellama-cta svg.lucide { color: var(--v-orange) !important; }
+:root[data-style="patrimoine"] .login-gradient-text {
   background: linear-gradient(90deg, #ADD588, #CFE6B5 70%, #F8AF6D);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]):not(.dark) .login-gradient-text { background: linear-gradient(90deg, #4F7A2E, #6E9A4A 70%, #D9894A); -webkit-background-clip: text; background-clip: text; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .msg-mine { background: var(--v-cta); color: #141A12; }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) ::selection { background: rgba(173, 213, 136, 0.4); color: inherit; }
+:root[data-style="patrimoine"]:not(.dark) .login-gradient-text { background: linear-gradient(90deg, #4F7A2E, #6E9A4A 70%, #D9894A); -webkit-background-clip: text; background-clip: text; }
+:root[data-style="patrimoine"] .msg-mine { background: var(--v-cta); color: #141A12; }
+:root[data-style="patrimoine"] ::selection { background: rgba(173, 213, 136, 0.4); color: inherit; }
 /* =====================================================================
    VERRE LIQUIDE — recette de LiquidGlass (components/common/liquid-glass.css)
    appliquée à toutes les surfaces du style Verre : cartes, menu, dock,
    barre du bas, pastilles. Mêmes valeurs que le composant ; seules les
    différences d'intégration sont notées.
    ===================================================================== */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) {
+:root[data-style="patrimoine"] {
   --lg-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.045) 45%, rgba(30, 75, 150, 0.10));
   --lg-filter: blur(24px) saturate(190%) brightness(1.08);
   --lg-shadow: 0 12px 35px rgba(0, 0, 0, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.22), inset 0 -1px 1px rgba(255, 255, 255, 0.08);
@@ -228,7 +194,7 @@
   --lg-inner-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.20), inset 0 -8px 18px rgba(0, 0, 0, 0.04);
 }
 /* Clair : même recette, verre plus laiteux pour rester lisible sur fond pâle */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]):not(.dark) {
+:root[data-style="patrimoine"]:not(.dark) {
   --lg-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.34) 45%, rgba(30, 75, 150, 0.06));
   --lg-filter: blur(24px) saturate(170%) brightness(1.04);
   --lg-shadow: 0 12px 35px rgba(40, 40, 30, 0.10), inset 0 1px 1px rgba(255, 255, 255, 0.9), inset 0 -1px 1px rgba(255, 255, 255, 0.4);
@@ -236,8 +202,8 @@
   --lg-inner-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), inset 0 -8px 18px rgba(0, 0, 0, 0.03);
 }
 /* Le corps du verre */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) :is(.gasra-card-glass, .bg-gasra-surface),
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .gasra-card-glass:is(.rounded-3xl, .rounded-l-3xl, .rounded-r-3xl, .dock-shell) {
+:root[data-style="patrimoine"] :is(.gasra-card-glass, .bg-gasra-surface),
+:root[data-style="patrimoine"] .gasra-card-glass:is(.rounded-3xl) {
   background: var(--lg-bg) !important;
   -webkit-backdrop-filter: var(--lg-filter) !important;
   backdrop-filter: var(--lg-filter) !important;
@@ -246,23 +212,23 @@
   isolation: isolate;
 }
 /* Pas d'overflow:hidden ici (contrairement au composant) : il couperait les menus déroulants et les infobulles */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) :is(.gasra-card-glass, .bg-gasra-surface):not(.absolute, .fixed, .sticky) { position: relative; }
+:root[data-style="patrimoine"] :is(.gasra-card-glass, .bg-gasra-surface):not(.absolute, .fixed, .sticky) { position: relative; }
 /* Bord « à la iOS » : il n'a pas de couleur propre, il laisse voir le fond, éclairci et
    resaturé — il prend donc les couleurs de l'arrière-plan (olive, violet…) et suit leur
    déplacement. Technique : la carte elle-même montre le fond très vivement
    (--lg-filter), puis ::after, posé 1,5 px en retrait, assombrit l'intérieur ;
    seul le liseré de 1,5 px garde la couleur vive. ::before ajoute un reflet blanc en haut. */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) {
+:root[data-style="patrimoine"] {
   --lg-filter: blur(24px) saturate(240%) brightness(1.45);
   --lg-fill: rgba(16, 17, 16, 0.50);
   --lg-rim-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.08) 28%, rgba(255, 255, 255, 0) 55%, rgba(255, 255, 255, 0.16) 100%);
 }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]):not(.dark) {
+:root[data-style="patrimoine"]:not(.dark) {
   --lg-filter: blur(24px) saturate(260%) brightness(0.98);
   --lg-fill: rgba(255, 255, 255, 0.58);
   --lg-rim-sheen: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.25) 35%, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 0.55) 100%);
 }
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) :is(.gasra-card-glass, .bg-gasra-surface)::before {
+:root[data-style="patrimoine"] :is(.gasra-card-glass, .bg-gasra-surface)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -277,7 +243,7 @@
 }
 /* Lumière intérieure et profondeur — z-index -1 (dans le contexte isolé) : passe sous le contenu
    sans avoir à envelopper chaque carte dans un .liquid-glass__content */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) :is(.gasra-card-glass, .bg-gasra-surface)::after {
+:root[data-style="patrimoine"] :is(.gasra-card-glass, .bg-gasra-surface)::after {
   content: "";
   position: absolute;
   inset: 1.5px;
@@ -288,18 +254,18 @@
   box-shadow: var(--lg-inner-shadow);
 }
 /* Petites pastilles : même verre, sans ombre portée */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) .gasra-card-glass:not(.rounded-3xl, .rounded-l-3xl, .rounded-r-3xl, .dock-shell) {
+:root[data-style="patrimoine"] .gasra-card-glass:not(.rounded-3xl, .rounded-l-3xl, .rounded-r-3xl, .dock-shell) {
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), inset 0 -1px 1px rgba(255, 255, 255, 0.08) !important;
 }
 /* Pilules et boutons secondaires */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) :is(.btn-gasra-secondary, .ellama-cta, .gasra-wallet-pill, .dock-icon:not(.is-active)) {
+:root[data-style="patrimoine"] :is(.btn-gasra-secondary, .ellama-cta) {
   background: var(--lg-bg) !important;
   -webkit-backdrop-filter: blur(24px) saturate(190%) brightness(1.08);
   backdrop-filter: blur(24px) saturate(190%) brightness(1.08);
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22), inset 0 -1px 1px rgba(255, 255, 255, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.10) !important;
 }
 /* Boutons d'action : le dégradé vert reçoit lui aussi un reflet de verre */
-:root:is([data-style="verre"], [data-style="orbe"], [data-style="patrimoine"]) :is(.btn-gasra-primary, .btn-gasra-animated, [class~="bg-gasra-accent"]):not(.rounded-full[class~="bg-gasra-accent"], .gasra-chip-active) {
+:root[data-style="patrimoine"] :is(.btn-gasra-primary, [class~="bg-gasra-accent"]):not(.rounded-full[class~="bg-gasra-accent"], .gasra-chip-active) {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 55%), var(--v-cta) !important;
   box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.7), inset 0 -2px 6px rgba(20, 26, 18, 0.12), 0 12px 26px -14px rgba(120, 170, 80, 0.75) !important;
 }

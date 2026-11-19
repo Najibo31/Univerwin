@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "motion/react";
-import { LayoutGrid, Building2, Search, BadgeCheck, MapPin, UserPlus, Check, Shield, ShieldCheck } from "lucide-react";
+import { BookUser, Search, BadgeCheck, MapPin, UserPlus, Check, Shield, ShieldCheck } from "lucide-react";
 import { useApp } from "../../context/AppContext";
 import { Emo } from "../common/Emo";
 
@@ -37,8 +37,20 @@ export const PAGES: OfficialPage[] = [
   { id: "pg6", name: "Direction de la Santé — Wilaya d'Alger", type: "agence", place: "Alger", followers: 2470, posts: 27, createdAt: 5, emoji: "🏥", cover: ["#14B8A6", "#3B82F6"] },
   { id: "pg7", name: "Sandwicherie El Forno", type: "commerce", place: "Bab Ezzouar, Alger", followers: 640, posts: 15, createdAt: 9, emoji: "🍔", cover: ["#C4552D", "#E0A526"], link: "/commerce" },
   { id: "pg8", name: "Association Nass El Kheir", type: "association", place: "Oran", followers: 1350, posts: 41, createdAt: 7, emoji: "🤝", cover: ["#C4552D", "#1F5E8C"] },
-  { id: "pg9", name: "APC Oran", type: "commune", place: "Oran", followers: 4020, posts: 66, createdAt: 4, emoji: "🌊", cover: ["#5FA3D1", "#1F5E8C"] },
+  { id: "pg9", name: "APC Ville d'Oran", type: "commune", place: "Oran", followers: 4020, posts: 66, createdAt: 4, emoji: "🌊", cover: ["#5FA3D1", "#1F5E8C"] },
+  { id: "pg10", name: "Office National du Tourisme — Antenne Oran", type: "agence", place: "Oran", followers: 1210, posts: 24, createdAt: 10, emoji: "🏛️", cover: ["#E0A526", "#C4552D"] },
+  { id: "pg12", name: "Sûreté de Wilaya d'Oran", type: "agence", place: "Oran", followers: 3870, posts: 39, createdAt: 11, emoji: "🛡️", cover: ["#3B82F6", "#142C52"] },
+  { id: "pg13", name: "Wilaya d'Oran", type: "wilaya", place: "Oran", followers: 7420, posts: 98, createdAt: 12, emoji: "🗺️", cover: ["#22C55E", "#1F5E8C"] },
+  { id: "pg14", name: "Chambre de Commerce et d'Industrie de l'Oranie (CCIO)", type: "agence", place: "Oran", followers: 1080, posts: 21, createdAt: 13, emoji: "📈", cover: ["#6B7280", "#2C5DA8"] },
+  { id: "pg15", name: "Direction de la Santé — Wilaya d'Oran", type: "agence", place: "Oran", followers: 2190, posts: 30, createdAt: 14, emoji: "🏥", cover: ["#14B8A6", "#2C5DA8"] },
+  { id: "pg16", name: "Incubateur ANPT — Oran", type: "agence", place: "Es Sénia, Oran", followers: 860, posts: 17, createdAt: 15, emoji: "💡", cover: ["#7A4FC0", "#2C6CC9"] },
+  { id: "pg17", name: "Pépinière d'Entreprises d'Oran", type: "agence", place: "Bir El Djir, Oran", followers: 640, posts: 12, createdAt: 16, emoji: "🏢", cover: ["#23905A", "#1559A0"] },
 ];
+
+/** L'Annuaire ne liste QUE les institutions officielles de l'État (agences publiques,
+ *  communes, wilayas) — jamais les commerces ni les associations. */
+export const STATE_TYPES: PageType[] = ["agence", "commune", "wilaya"];
+export const INSTITUTIONS = PAGES.filter((p) => STATE_TYPES.includes(p.type));
 
 const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1).replace(".0", "")}k` : `${n}`);
 
@@ -53,17 +65,17 @@ export const ScreenPages: React.FC = () => {
   const [member, setMember] = useState<Record<string, boolean>>({});
 
   const list = useMemo(() => {
-    let l = PAGES.filter((p) => (type === "tous" || p.type === type) && (!q.trim() || `${p.name} ${p.place}`.toLowerCase().includes(q.trim().toLowerCase())));
+    let l = INSTITUTIONS.filter((p) => (type === "tous" || p.type === type) && (!q.trim() || `${p.name} ${p.place}`.toLowerCase().includes(q.trim().toLowerCase())));
     if (sort === "pop") l = [...l].sort((a, b) => b.followers - a.followers);
     if (sort === "recent") l = [...l].sort((a, b) => b.createdAt - a.createdAt);
     if (sort === "az") l = [...l].sort((a, b) => a.name.localeCompare(b.name));
     return l;
   }, [q, sort, type]);
 
-  const types = (["tous", "agence", "commune", "wilaya", "commerce", "association"] as const).map((t) => ({
+  const types = (["tous", "agence", "commune", "wilaya"] as const).map((t) => ({
     id: t,
     label: t === "tous" ? (isAr ? "الكل" : "Tous") : isAr ? TYPE_LABEL[t].ar : TYPE_LABEL[t].fr,
-    count: t === "tous" ? PAGES.length : PAGES.filter((p) => p.type === t).length,
+    count: t === "tous" ? INSTITUTIONS.length : INSTITUTIONS.filter((p) => p.type === t).length,
   }));
 
   const chip = (active: boolean) =>
@@ -74,15 +86,15 @@ export const ScreenPages: React.FC = () => {
       {/* Bandeau */}
       <div className="gasra-card-glass rounded-3xl p-5 sm:p-6 pages-hero">
         <div className="flex items-center gap-1.5 text-xs text-gasra-text-muted">
-          <LayoutGrid size={13} /> {isAr ? "الدليل" : "Annuaire"}
+          <ShieldCheck size={13} /> {isAr ? "مؤسسات الدولة" : "Institutions de l'État vérifiées"}
         </div>
         <h1 className="mt-2 text-2xl sm:text-3xl font-black text-gasra-text tracking-tight flex items-center gap-2">
-          <Building2 size={26} /> Pages
+          <BookUser size={26} /> {isAr ? "الدليل" : "Annuaire"}
         </h1>
         <p className="mt-1.5 text-sm text-gasra-text-secondary max-w-xl">
           {isAr
-            ? "كل الصفحات الرسمية على قصرة : مؤسسات، بلديات، ولايات، محلات وجمعيات."
-            : "Toutes les pages officielles sur Gasra : institutions, communes, wilayas, commerces et associations."}
+            ? "المؤسسات الرسمية للدولة فقط : الولايات، البلديات والوكالات العمومية. هنا تتصل مباشرة بالحساب الرسمي."
+            : "Uniquement les institutions officielles de l'État : wilayas, communes et agences publiques. Ici, tu es sûr de contacter la page officielle (les commerces n'y figurent pas)."}
         </p>
       </div>
 

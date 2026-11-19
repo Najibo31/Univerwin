@@ -49,7 +49,7 @@ export const TopNavbar: React.FC = () => {
       {/* Messages : ouvre directement la page (pas de fenêtre flottante) */}
       <Link to="/messages" className={`ck-head-btn ck-head-msg ${onMsg ? "is-on" : ""}`} aria-current={onMsg ? "page" : undefined} aria-label={isAr ? "الرسائل" : "Messages"} title={isAr ? "الرسائل" : "Messages"}>
         <MessageCircle size={19} strokeWidth={2.2} />
-        {badges.messages ? <span className="ck-head-dot">{badges.messages > 9 ? "9+" : badges.messages}</span> : null}
+        {badges.messages ? <span className="ck-head-dot">{Number(badges.messages) > 9 ? "9+" : badges.messages}</span> : null}
       </Link>
       <button
         type="button"

@@ -12,7 +12,7 @@ export const WelcomeCard: React.FC<{ name: string }> = ({ name }) => {
   const steps = [
     { done: !!(user.bio && (user.interests?.length || 0) > 0), label: "Complète ton profil et tes centres d'intérêt", to: "/profil/modifier", icon: UserPen, pts: 20 },
     { done: social.friends.length + social.sent.length > 0, label: "Ajoute tes premiers amis", to: "/amis", icon: Users, pts: 10 },
-    { done: false, label: "Suis les pages de ta commune", to: "/pages", icon: Building2, pts: 10 },
+    { done: false, label: "Suis les pages de ta commune", to: "/annuaire", icon: Building2, pts: 10 },
     { done: false, label: "Rejoins ta première mission", to: "/missions", icon: Target, pts: 50 },
     { done: false, label: "Ouvre ta boutique (optionnel)", to: "/marketplace", icon: Store, pts: 30 },
   ];
