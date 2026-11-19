@@ -95,12 +95,12 @@ export const ReactionsBar: React.FC<ReactionsBarProps> = ({
             {userReaction ? (
               <>
                 <ReactionIcon id={userReaction} size={15} />
-                <span>{isAr ? activeReactionObj?.labelAr : activeReactionObj?.labelFr}</span>
+                <span className="rx-lbl">{isAr ? activeReactionObj?.labelAr : activeReactionObj?.labelFr}</span>
               </>
             ) : (
               <>
                 <ReactionIcon id="ya3tik_saha" size={15} />
-                <span>{isAr ? defaultReaction.labelAr : defaultReaction.labelFr}</span>
+                <span className="rx-lbl">{isAr ? defaultReaction.labelAr : defaultReaction.labelFr}</span>
               </>
             )}
           </button>
@@ -144,7 +144,7 @@ export const ReactionsBar: React.FC<ReactionsBarProps> = ({
             title="Soutenir avec un pourboire de 50 à 200 DA"
           >
             <Emo e="☕" />
-            <span className="hidden sm:inline">{isAr ? "قهوة" : "9ahwa Tal3a"}</span>
+            <span className="rx-lbl hidden sm:inline">{isAr ? "قهوة" : "9ahwa Tal3a"}</span>
           </button>
         )}
       </div>

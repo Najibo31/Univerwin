@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { CkHalo } from "./CkHalo";
 import { Link } from "react-router-dom";
-import { Sparkles, X, Clock, Users, ChevronRight } from "lucide-react";
+import { Sparkles, X, Clock, Users, ChevronRight, Wallet } from "lucide-react";
 import { useApp } from "../../context/AppContext";
 import { usePresence } from "../../hooks/usePresence";
 import { Emo } from "./Emo";
@@ -108,9 +108,15 @@ export const SpecialMissionsTab: React.FC = () => {
           </header>
           <SpecialMissionsTeaser />
           <SpecialMissionsList onGo={() => setOpen(false)} />
-          <Link to="/missions" className="sm-all" onClick={() => setOpen(false)}>
-            {isAr ? "كل المهام" : "Toutes les missions"}
-          </Link>
+          <div className="sm-foot">
+            <Link to="/missions" className="sm-all" onClick={() => setOpen(false)}>
+              {isAr ? "كل المهام" : "Toutes les missions"}
+            </Link>
+            {/* (19/11) le portefeuille est accessible depuis les missions */}
+            <Link to="/portefeuille" className="sm-all sm-wallet" onClick={() => setOpen(false)}>
+              <Wallet size={15} /> {isAr ? "المحفظة" : "Portefeuille"}
+            </Link>
+          </div>
         </aside>
       )}
     </div>

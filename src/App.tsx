@@ -56,11 +56,13 @@ import { ScreenWebLanding } from "./components/screens/ScreenWebLanding";
 /** Barre du haut (téléphone) : reste collée en haut, se cache quand on descend. */
 const MobileTop: React.FC = () => {
   const hidden = useAutoHideNav();
+  const location = useLocation();
+  const onFeed = location.pathname === "/";
   // indique au reste de la page si la barre du haut est visible (pour les onglets collants)
   React.useEffect(() => {
     document.documentElement.setAttribute("data-top", hidden ? "hidden" : "shown");
   }, [hidden]);
-  return <div className={`lg:hidden ck-mtop ${hidden ? "is-hidden" : ""}`}><TopNavbar /></div>;
+  return <div className={`lg:hidden ck-mtop ${hidden ? "is-hidden" : ""} ${onFeed ? "has-sep" : ""}`}><TopNavbar /></div>;
 };
 
 /** Accroche au-dessus du titre de chaque page : en arabe quand le site est en français, et inversement. */

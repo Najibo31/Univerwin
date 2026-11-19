@@ -2462,15 +2462,22 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
    100 % autour de la fenêtre, puis s'estompe jusqu'à 50 % au bout de l'écran.
    Les rayons (--rx, --ry) et la zone pleine (--hs) sont calculés par CkHalo. */
 .ck-halo {
+  /* (19/11) plus de flou en dégradé : un voile de verre dépoli UNIFORME, et la fenêtre
+     « éclaire » le voile autour d'elle (une flaque de lumière aux couleurs de la palette) */
   position: fixed; inset: 0; z-index: -1; pointer-events: none;
   --hx: 50%; --hy: 50%; --rx: 60vmax; --ry: 60vmax; --hs: 40%;
-  background: color-mix(in srgb, var(--p-bg) 22%, transparent);
-  -webkit-backdrop-filter: blur(9px) saturate(1.12);
-  backdrop-filter: blur(9px) saturate(1.12);
-  -webkit-mask-image: radial-gradient(var(--rx) var(--ry) at var(--hx) var(--hy), #000 0%, #000 var(--hs), rgba(0, 0, 0, 0.82) calc(var(--hs) + (100% - var(--hs)) * 0.3), rgba(0, 0, 0, 0.62) calc(var(--hs) + (100% - var(--hs)) * 0.65), rgba(0, 0, 0, 0.5) 100%);
-  mask-image: radial-gradient(var(--rx) var(--ry) at var(--hx) var(--hy), #000 0%, #000 var(--hs), rgba(0, 0, 0, 0.82) calc(var(--hs) + (100% - var(--hs)) * 0.3), rgba(0, 0, 0, 0.62) calc(var(--hs) + (100% - var(--hs)) * 0.65), rgba(0, 0, 0, 0.5) 100%);
+  background:
+    radial-gradient(calc(var(--rx) * 0.55) calc(var(--ry) * 0.55) at var(--hx) var(--hy),
+      color-mix(in srgb, var(--p-btn) 16%, transparent) 0%,
+      color-mix(in srgb, var(--p-gold) 7%, transparent) 45%,
+      transparent 75%),
+    color-mix(in srgb, var(--p-bg) 46%, transparent);
+  -webkit-backdrop-filter: blur(6px) saturate(1.15);
+  backdrop-filter: blur(6px) saturate(1.15);
   animation: ckHaloIn 0.28s ease-out both;
 }
+/* la fenêtre elle-même se détache par un fin liseré de lumière */
+.ck-halo + [data-float], .ck-halo + * > [data-float] { box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-btn) 22%, transparent), 0 28px 70px -24px rgba(0, 0, 0, 0.55), 0 0 60px -20px color-mix(in srgb, var(--p-btn) 40%, transparent) !important; }
 .ck-halo[data-anim="closing"] { animation: ckHaloOut 0.2s ease-in both; }
 @keyframes ckHaloIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ckHaloOut { from { opacity: 1; } to { opacity: 0; } }
@@ -2577,6 +2584,8 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
     position: fixed; top: 0; left: 0; right: 0; bottom: auto;
     height: 100vh; height: 100lvh;
     background: var(--d-sky) !important;
+    /* (19/11) couleur du bas fondue dans la couleur de base : plus légère, plus épurée */
+    --d-soft: color-mix(in srgb, var(--d-near) 38%, var(--d-sky));
     transform: translate3d(0, 0, 0); will-change: transform;
     contain: strict;
   }
@@ -2586,13 +2595,13 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
     content: ""; position: absolute; left: -45%; right: -45%; bottom: -34%; height: 92%;
     border-radius: 50%;
     background: radial-gradient(closest-side,
-      var(--d-near) 0%,
-      color-mix(in srgb, var(--d-near) 92%, transparent) 30%,
-      color-mix(in srgb, var(--d-near) 74%, transparent) 50%,
-      color-mix(in srgb, var(--d-near) 50%, transparent) 64%,
-      color-mix(in srgb, var(--d-near) 28%, transparent) 76%,
-      color-mix(in srgb, var(--d-near) 12%, transparent) 86%,
-      color-mix(in srgb, var(--d-near) 4%, transparent) 94%,
+      var(--d-soft) 0%,
+      color-mix(in srgb, var(--d-soft) 92%, transparent) 30%,
+      color-mix(in srgb, var(--d-soft) 74%, transparent) 50%,
+      color-mix(in srgb, var(--d-soft) 50%, transparent) 64%,
+      color-mix(in srgb, var(--d-soft) 28%, transparent) 76%,
+      color-mix(in srgb, var(--d-soft) 12%, transparent) 86%,
+      color-mix(in srgb, var(--d-soft) 4%, transparent) 94%,
       transparent 100%);
   }
   /* la courbe elle-même : un arc lumineux qui part des bords, file vers le centre, s'efface */
@@ -2602,11 +2611,11 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
     background:
       radial-gradient(closest-side,
         transparent 58%,
-        color-mix(in srgb, var(--d-road) 18%, transparent) 70%,
-        color-mix(in srgb, var(--d-road) 46%, transparent) 82%,
-        color-mix(in srgb, var(--d-road) 22%, transparent) 91%,
+        color-mix(in srgb, var(--d-road) 6%, transparent) 70%,
+        color-mix(in srgb, var(--d-road) 16%, transparent) 82%,
+        color-mix(in srgb, var(--d-road) 8%, transparent) 91%,
         transparent 100%),
-      radial-gradient(28% 9% at 50% 7%, var(--d-glow), transparent 100%);
+      radial-gradient(28% 9% at 50% 7%, color-mix(in srgb, var(--d-glow) 45%, transparent), transparent 100%);
     /* plus l'arc s'enfonce (vers le haut de l'écran), plus il perd en opacité */
     -webkit-mask-image: linear-gradient(0deg, #000 0%, #000 30%, rgba(0, 0, 0, 0.55) 62%, rgba(0, 0, 0, 0.18) 84%, transparent 100%);
     mask-image: linear-gradient(0deg, #000 0%, #000 30%, rgba(0, 0, 0, 0.55) 62%, rgba(0, 0, 0, 0.18) 84%, transparent 100%);
@@ -2791,3 +2800,126 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 .pf-pfoot { display: flex; align-items: center; gap: 14px; padding-top: 8px; border-top: 1px solid var(--uw-line); font-size: 12px; color: var(--p-ink3); }
 .pf-pfoot span { display: inline-flex; align-items: center; gap: 4px; }
 .pf-pfoot .pf-tip { margin-inline-start: auto; color: var(--ck-warm); font-weight: 600; }
+
+
+/* =====================================================================
+   (19/11) TÉLÉPHONE — nouvel en-tête, nouvelle barre du bas, recherche « hub »
+   ===================================================================== */
+/* ---------- En-tête : [Publier]  chakayen?  [Notifications] ---------- */
+.ck-head {
+  position: relative; height: calc(58px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 12px 0;
+  display: grid; grid-template-columns: 44px 1fr 44px; align-items: center;
+  background: transparent; transition: background-color 0.25s ease, -webkit-backdrop-filter 0.25s ease, backdrop-filter 0.25s ease;
+}
+/* dès que le contenu passe dessous : voile à 50 % + flou, une barrière légère */
+.ck-head.is-scrolled {
+  background: color-mix(in srgb, var(--p-bg) 50%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
+}
+.ck-head .ck-head-word { justify-self: center; }
+.ck-head .ck-word.ck-sm:not(.is-ar) { font-size: 21px; letter-spacing: -0.05em; }
+.ck-head .ck-word.is-ar.ck-sm { font-size: 23px; }
+.ck-head-btn {
+  width: 42px; height: 42px; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; position: relative;
+  color: var(--p-ink); background: color-mix(in srgb, var(--p-ink) 6%, transparent);
+  transition: transform 0.15s ease, background-color 0.2s;
+}
+.ck-head-btn:active { transform: scale(0.93); }
+.ck-head-btn svg.lucide { color: currentColor !important; }
+.ck-head-pub { background: var(--p-btn); color: var(--p-onbtn); box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--p-btn) 80%, transparent); }
+.ck-head-bell { justify-self: end; }
+.ck-head-bell.is-on { background: color-mix(in srgb, var(--p-btn) 20%, transparent); color: var(--p-btn); }
+.ck-head-dot {
+  position: absolute; top: 5px; right: 5px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; line-height: 1;
+  background: var(--p-gold); color: #FFFFFF; box-shadow: 0 0 0 2px var(--p-bg);
+}
+/* la barre collante n'a plus son fond propre : c'est l'en-tête qui gère le voile */
+.ck-mtop { background: transparent !important; }
+.ck-mtop.has-sep::after { left: 16px; right: 16px; }
+.ck-mtop:has(.ck-head.is-scrolled).has-sep::after { opacity: 0.5; }
+.ck-notif-pos { top: calc(64px + env(safe-area-inset-top)); }
+
+/* ---------- Barre du bas : 6 entrées, recherche au centre ---------- */
+.bn-bar { gap: 0 !important; }
+.bn-item { min-width: 0; font-size: 10px; }
+.bn-item > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bn-ic { position: relative; display: inline-flex; }
+.bn-badge {
+  position: absolute; top: -5px; right: -9px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 9.5px; font-weight: 800;
+  background: var(--p-gold); color: #FFFFFF; box-shadow: 0 0 0 2px var(--p-surface);
+}
+.bn-plus.bn-search { width: 50px; height: 50px; border-radius: 17px; margin: 0 2px; background: var(--p-gold); color: #FFFFFF; box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--p-gold) 90%, transparent); }
+.bn-plus.bn-search.ck-emb::after { background: radial-gradient(100% 100% at 0 100%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.3) 40%, transparent 78%) !important; background-size: 40px 30px !important; background-repeat: no-repeat !important; background-position: 0 100% !important; }
+.bn-plus.bn-search.ck-emb::before { background: radial-gradient(100% 100% at 0 100%, rgba(255, 255, 255, 0.16), transparent 80%) !important; background-size: 36px 26px !important; background-repeat: no-repeat !important; background-position: 0 100% !important; }
+
+/* ---------- Missions : pied du panneau (toutes les missions + portefeuille) ---------- */
+.sm-foot { display: flex; gap: 8px; margin-top: 12px; }
+.sm-foot .sm-all { flex: 1; margin-top: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border-radius: 12px; background: color-mix(in srgb, var(--p-ink) 6%, transparent); }
+.sm-foot .sm-wallet { color: var(--p-ink); background: color-mix(in srgb, var(--p-gold) 14%, transparent); }
+.sm-foot .sm-wallet svg { color: var(--p-gold); }
+
+/* ---------- Recherche : hub Amis · Communautés · Pages ---------- */
+.ck-srch { display: flex; flex-direction: column; max-height: calc(100dvh - 96px - env(safe-area-inset-top)); }
+.ck-srch-body { overflow-y: auto; margin: 0 -4px; padding: 0 4px; overscroll-behavior: contain; }
+.ck-hub { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 4px; }
+.ck-hub-t {
+  --hc: var(--p-btn);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px; border-radius: 16px;
+  background: color-mix(in srgb, var(--hc) 10%, var(--p-soft)); color: var(--p-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hc) 16%, transparent);
+  transition: transform 0.15s ease;
+}
+.ck-hub-t:active { transform: scale(0.97); }
+.ck-hub-t.k-groups { --hc: var(--p-gold); }
+.ck-hub-t.k-pages { --hc: var(--ck-r2, var(--p-btn)); }
+.ck-hub-ic { width: 36px; height: 36px; margin-bottom: 6px; border-radius: 11px; display: flex; align-items: center; justify-content: center; color: var(--hc); background: color-mix(in srgb, var(--hc) 18%, transparent); }
+.ck-hub-ic svg.lucide { color: currentColor !important; }
+.ck-hub-t b { font-size: 13.5px; }
+.ck-hub-t small { font-size: 11px; color: var(--p-ink3); }
+.ck-sres { margin-top: 14px; }
+.ck-sres > header { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 6px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--p-ink3); }
+.ck-sres > header a { display: inline-flex; align-items: center; gap: 2px; font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--p-btn); }
+.dark .ck-sres > header a { color: var(--ck-g1, var(--p-btn)); }
+.ck-sfriends { display: flex; gap: 12px; overflow-x: auto; padding: 2px 4px 4px; }
+.ck-sfr { display: flex; flex-direction: column; align-items: center; gap: 5px; flex: none; width: 54px; }
+.ck-sfr small { font-size: 11.5px; color: var(--p-ink2); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ck-sav { position: relative; flex: none; width: 46px; height: 46px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #FFFFFF; overflow: visible; }
+.ck-sav.is-sq { width: 42px; height: 42px; border-radius: 12px; overflow: hidden; font-size: 19px; }
+.ck-sav.is-sq.k-groups { background: color-mix(in srgb, var(--p-gold) 18%, var(--p-soft)); color: var(--p-gold); }
+.ck-sav img { width: 100%; height: 100%; object-fit: cover; }
+.ck-sav i { position: absolute; right: 1px; bottom: 1px; width: 11px; height: 11px; border-radius: 999px; background: #3ECF8E; box-shadow: 0 0 0 2px var(--p-surface); }
+.ck-srow { display: flex; align-items: center; gap: 12px; padding: 8px 6px; border-radius: 14px; color: var(--p-ink); }
+.ck-srow:hover, .ck-srow:active { background: color-mix(in srgb, var(--p-ink) 5%, transparent); }
+.ck-srow .ck-sav { width: 42px; height: 42px; font-size: 13px; }
+.ck-srow-t { min-width: 0; display: flex; flex-direction: column; }
+.ck-srow-t b { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ck-srow-t small { font-size: 12px; color: var(--p-ink3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ck-snone { margin: 18px 6px 4px; font-size: 13.5px; color: var(--p-ink3); text-align: center; }
+@media (max-width: 1023px) {
+  .ck-srch-ov { padding-top: calc(14px + env(safe-area-inset-top)); }
+  .ck-srch { max-height: calc(100dvh - 110px - env(safe-area-inset-top)); }
+}
+.ck-head > a, .ck-head > .ck-word { justify-self: center; grid-column: 2; }
+.ck-head > .ck-head-pub { grid-column: 1; }
+.ck-head > .ck-head-bell { grid-column: 3; }
+
+/* ---------- (19/11) Ordinateur : fil d'actualité allégé ----------
+   Rien ne disparaît : moins de fond, plus d'air, actions réduites à leurs icônes. */
+@media (min-width: 1024px) {
+  :root[data-shell="uw"] .ln-card {
+    background: color-mix(in srgb, var(--p-surface) 58%, transparent) !important;
+    box-shadow: none !important;
+    padding: 16px 20px 10px !important;
+  }
+  :root[data-shell="uw"] .ln-stop { padding-bottom: 30px !important; }
+  /* boutons de réaction : icône seule (le nom reste en info-bulle) */
+  :root[data-shell="uw"] .ln-card .rx-lbl { display: none !important; }
+  :root[data-shell="uw"] .ln-card .ln-actions button.rounded-xl { padding: 6px 9px !important; }
+  /* méta et étiquettes un ton plus discrètes */
+  :root[data-shell="uw"] .ln-meta { opacity: 0.8; }
+  :root[data-shell="uw"] .ln-tag { background: transparent !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kc) 35%, transparent); }
+  /* ligne de temps : un fil plus fin et plus doux */
+  :root[data-shell="uw"] .ln-stop::before { opacity: 0.55; }
+}
