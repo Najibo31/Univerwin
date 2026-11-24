@@ -33,6 +33,8 @@ import { Play, BarChart3, CalendarDays, Ticket, Star, TriangleAlert, Heart } fro
 import { CoffeeModal } from "../common/CoffeeModal";
 import { LevelBadge } from "../common/LevelBadge";
 import { Emo } from "../common/Emo";
+import { FileSignature } from "lucide-react";
+import { mandatsFor } from "../../data/mandats";
 
 type Tab = "posts" | "avis" | "stats";
 
@@ -254,6 +256,13 @@ export const ScreenProfile: React.FC = () => {
             <section className="ck-panel">
               <div className="ck-panel-h"><h2>{isAr ? "مساحتي" : "Mon espace"}</h2></div>
               <div className="pf-space">
+                {!persona && mandatsFor(user.name).length > 0 && (
+                  <Link to="/mandats">
+                    <span className="pf-sp-ico is-warm"><FileSignature size={17} /></span>
+                    <span className="min-w-0 flex-1"><b>{isAr ? "تفويضاتي" : "Mes mandats"}</b><small>{isAr ? `${mandatsFor(user.name).length} تفويضات موقّعة · القواعد وفضائي` : `${mandatsFor(user.name).length} mandats signés · règles et mon espace`}</small></span>
+                    <span className="pf-sp-badge">{mandatsFor(user.name).length}</span>
+                  </Link>
+                )}
                 <Link to={myShop ? "/boutique/gestion" : "/marketplace"}>
                   <span className="pf-sp-ico"><Store size={17} /></span>
                   <span className="min-w-0 flex-1"><b>{isAr ? "متاجري" : "Mes boutiques"}</b><small>{myShop ? myShop : isAr ? "أنشئ متجرك للبيع" : "Crée ta boutique pour vendre"}</small></span>

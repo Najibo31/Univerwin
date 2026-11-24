@@ -6,6 +6,7 @@ import { SIDEBAR_ITEMS } from "../common/navItems";
 import { useNavBadges } from "../../hooks/useNavBadges";
 import { openPublish } from "../../lib/publishStore";
 import { Wordmark } from "../common/Wordmark";
+import { mandatsFor } from "../../data/mandats";
 
 /**
  * Menu gauche (ordinateur) — seul élément de navigation sur ordinateur :
@@ -36,6 +37,8 @@ export const UWSidebar: React.FC<{ className?: string }> = ({ className = "" }) 
     path === "/" ? location.pathname === "/" || location.pathname === "/feed" : location.pathname.startsWith(path);
 
   const find = (id: string) => SIDEBAR_ITEMS.find((it) => it.id === id)!;
+  // « Mon espace » apparaît dans le menu dès qu'un mandat est signé
+  const groups = mandatsFor(user.name).length ? [...GROUPS.slice(0, 2), [...GROUPS[2], "espace"]] : GROUPS;
 
   return (
     <aside className={`uw-lnav ck-lnav ${collapsed ? "is-collapsed" : ""} ${className}`} aria-label={isAr ? "التنقل" : "Navigation"}>
@@ -58,7 +61,7 @@ export const UWSidebar: React.FC<{ className?: string }> = ({ className = "" }) 
       </div>
 
       <nav className="ck-scroll">
-        {GROUPS.map((group, gi) => (
+        {groups.map((group, gi) => (
           <div className="uw-nvl" key={gi}>
             {gi > 0 && <span className="uw-nsep" aria-hidden="true" />}
             {group.map((id) => {

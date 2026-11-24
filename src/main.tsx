@@ -4,6 +4,7 @@ import './index.css';
 import './styles/verre.css';
 import './styles/patrimoine.css';
 import './styles/univerwin.css';
+import './styles/espace.css';
 
 // En développement : on retire tout ancien service worker et ses caches,
 // sinon certains navigateurs continuent d'afficher l'ancienne version du site.

@@ -1,6 +1,6 @@
 import React from "react";
 import {
-  Home, Compass, ShoppingBag, Target, Users, UserCheck, BookUser, MessageSquare, Bell, Wallet, User, Trophy, Building2,
+  Home, Compass, ShoppingBag, Target, Users, UserCheck, BookUser, MessageSquare, Bell, Wallet, User, Trophy, Building2, LayoutDashboard,
 } from "lucide-react";
 
 /** Rubriques de navigation (menu gauche sur ordinateur ; certaines aussi ailleurs sur téléphone). */
@@ -27,4 +27,6 @@ export const SIDEBAR_ITEMS: SidebarItem[] = [
   { id: "profil", path: "/profil", labelFr: "Profil", labelAr: "حسابي", icon: User },
   { id: "classement", path: "/classement", labelFr: "Classement", labelAr: "الترتيب", icon: Trophy },
   { id: "smartcity", path: "/smart-city", labelFr: "Smart City", labelAr: "المدينة الذكية", icon: Building2 },
+  /** Visible seulement quand l'utilisateur a signé au moins un mandat. */
+  { id: "espace", path: "/espace", labelFr: "Mon espace", labelAr: "فضائي", icon: LayoutDashboard },
 ];

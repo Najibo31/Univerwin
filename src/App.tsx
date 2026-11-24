@@ -47,6 +47,8 @@ import { ScreenSettings } from "./components/screens/ScreenSettings";
 import { ScreenWallet } from "./components/screens/ScreenWallet";
 import { ScreenOrders } from "./components/screens/ScreenOrders";
 import { ScreenWebLanding } from "./components/screens/ScreenWebLanding";
+import { ScreenMandats } from "./components/screens/ScreenMandats";
+import { ScreenEspace } from "./components/screens/ScreenEspace";
 
 
 /**
@@ -83,6 +85,7 @@ const PAGE_EYEBROW: [string, string, string][] = [
   ["/classement", "الترتيب", "Classement"],
   ["/creer", "انشر", "Publier"],
   ["/abonnements", "الاشتراكات", "Abonnements"],
+  ["/mandats", "تفويضاتي", "Mes mandats"],
 ];
 const PageEyebrow: React.FC = () => {
   const location = useLocation();
@@ -101,6 +104,16 @@ const UWLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();
   const noRightCol = location.pathname.startsWith("/messages");
   useWalletTilt(true);
+  // « Mon espace » (mandats) : sa propre mise en page, avec son menu latéral
+  if (location.pathname.startsWith("/espace")) {
+    return (
+      <div className="uw-app es-app relative min-h-screen text-gasra-text">
+        <GasraBackground />
+        {children}
+        <SearchOverlay />
+      </div>
+    );
+  }
   return (
     <div className="uw-app relative min-h-screen text-gasra-text">
       <GasraBackground />
@@ -197,6 +210,14 @@ export default function App() {
             {/* Messaging */}
             <Route path="/messages" element={<ScreenMessages />} />
             <Route path="/messages/:id" element={<ScreenMessages />} />
+
+            {/* Mandats (signés électroniquement) et espaces de travail */}
+            <Route path="/mandats" element={<ScreenMandats />} />
+            <Route path="/mandats/:id" element={<ScreenMandats />} />
+            <Route path="/espace" element={<ScreenEspace />} />
+            <Route path="/espace/:mid" element={<ScreenEspace />} />
+            <Route path="/espace/:mid/:sec" element={<ScreenEspace />} />
+            <Route path="/espace/:mid/:sec/:sub" element={<ScreenEspace />} />
 
             {/* Notifications */}
             <Route path="/notifications" element={<ScreenNotifications />} />

@@ -3202,3 +3202,42 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   }
 }
+
+/* ═══════════ EMOJIS chakayen? (texte + palette) ═══════════ */
+.ck-etext { white-space: pre-wrap; word-break: break-word; }
+.ck-ei { display: inline-block; width: 1.35em; height: 1.35em; vertical-align: -0.32em; margin: 0 0.04em; }
+.ck-etext.is-big .ck-ei { width: 2.9em; height: 2.9em; vertical-align: middle; margin: 0.1em 0.05em; }
+.ck-etext.is-big .ck-enative { font-size: 2.6em; line-height: 1.15; }
+.msg-mine:has(.ck-etext.is-big), .msg-theirs:has(.ck-etext.is-big) { background: transparent !important; box-shadow: none !important; padding: 0 !important; }
+.ck-ep { position: absolute; z-index: 60; bottom: calc(100% + 8px); inset-inline-end: 8px; width: 360px; height: 420px; display: flex; flex-direction: column; border-radius: 22px; background: var(--p-surface); box-shadow: 0 0 0 1px var(--uw-line), 0 24px 60px -24px rgba(0, 0, 0, 0.55); overflow: hidden; animation: ckPopIn 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; }
+@media (max-width: 640px) {
+  .ck-ep { position: fixed; inset-inline: 0; bottom: 0; width: 100%; height: min(46vh, 380px); border-radius: 22px 22px 0 0; animation: ckSheetIn 0.26s cubic-bezier(0.2, 0.9, 0.3, 1) both; padding-bottom: env(safe-area-inset-bottom); z-index: 95; }
+}
+.ck-ep-top { display: flex; align-items: center; gap: 8px; padding: 10px 10px 6px; }
+.ck-ep-search { flex: 1; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 12px; color: var(--p-ink3); background: var(--p-soft); }
+.ck-ep-search input { flex: 1; min-width: 0; padding: 9px 0; border: 0 !important; outline: none; background: transparent !important; font-size: 13.5px; color: var(--p-ink); box-shadow: none !important; }
+.ck-ep-x { flex: none; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--p-ink2); }
+.ck-ep-x:hover { background: var(--p-soft); }
+.ck-ep-tabs { display: flex; gap: 2px; padding: 0 8px 6px; border-bottom: 1px solid var(--uw-line); overflow-x: auto; scrollbar-width: none; }
+.ck-ep-tabs button { flex: none; width: 38px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--p-ink3); opacity: 0.7; }
+.ck-ep-tabs button img { width: 22px; height: 22px; }
+.ck-ep-tabs button[aria-selected="true"] { opacity: 1; background: var(--p-soft); box-shadow: inset 0 -2px 0 var(--ck-g1); }
+.ck-ep-body { flex: 1; overflow-y: auto; padding: 6px 10px 12px; position: relative; }
+.ck-ep-body h4 { position: sticky; top: -6px; z-index: 1; margin: 0 -10px; padding: 8px 12px 6px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--p-ink3); background: var(--p-surface); }
+.ck-ep-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; }
+.ck-ep-grid button { aspect-ratio: 1; border-radius: 10px; display: grid; place-items: center; transition: background-color 0.15s, transform 0.12s; }
+.ck-ep-grid button:hover { background: var(--p-soft); }
+.ck-ep-grid button:active { transform: scale(0.9); }
+.ck-ep-grid img { width: 78%; height: 78%; }
+.ck-ep-grid.is-dz { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; }
+.ck-ep-grid.is-dz button { aspect-ratio: auto; display: flex; flex-direction: column; gap: 3px; padding: 8px 2px 6px; background: color-mix(in srgb, var(--p-soft) 60%, transparent); }
+.ck-ep-grid.is-dz img { width: 44px; height: 44px; }
+.ck-ep-grid.is-dz span { font-size: 10.5px; font-weight: 600; color: var(--p-ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.ck-ep-empty { padding: 30px 0; text-align: center; font-size: 13px; color: var(--p-ink3); }
+.msg-fi.is-on { color: var(--p-btn); }
+.dark .msg-fi.is-on { color: var(--ck-g1); }
+.ck-dzbar { display: flex; gap: 4px; padding: 0 16px 6px; overflow-x: auto; scrollbar-width: none; }
+.ck-dzbar button { flex: none; width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; transition: background-color .15s, transform .12s; }
+.ck-dzbar button:hover { background: var(--p-soft); }
+.ck-dzbar button:active { transform: scale(.9); }
+.ck-dzbar img { width: 28px; height: 28px; }

@@ -8,6 +8,9 @@ import { PEOPLE } from "../../data/people";
 import { useSocial, social } from "../../hooks/useSocial";
 import { PersonAvatar } from "../common/PersonAvatar";
 import { CkModal } from "../common/CkModal";
+import { EmojiText } from "../common/EmojiText";
+import { EmojiPicker } from "../common/EmojiPicker";
+import { CUSTOM_EMOJIS, customSrc } from "../../data/emojiSet";
 
 /** Jour d'un message (séparateurs de dates) et heure seule. */
 const dayOf = (t: string) => (/^Hier/i.test(t) ? "hier" : /^(Lun|Mar|Mer|Jeu|Ven|Sam|Dim)/.test(t) ? t.split(" ")[0] : "auj");
@@ -62,6 +65,7 @@ export const ScreenMessages: React.FC = () => {
   const [q, setQ] = useState("");
   const [activeId, setActiveId] = useState<string | null>(id || null);
   const [input, setInput] = useState("");
+  const [emojiOpen, setEmojiOpen] = useState(false);
   const [typing, setTyping] = useState(false);
   const [call, setCall] = useState(false);
   const [callSec, setCallSec] = useState(0);
@@ -74,6 +78,17 @@ export const ScreenMessages: React.FC = () => {
   }, [call]);
   const endRef = useRef<HTMLDivElement>(null);
   const taRef = useRef<HTMLTextAreaElement>(null);
+  /** Insère un emoji à l'endroit du curseur (un emoji maison s'écrit « :code: »). */
+  const insertEmoji = (ins: string) => {
+    const t = taRef.current;
+    const start = t ? t.selectionStart ?? input.length : input.length;
+    const end = t ? t.selectionEnd ?? input.length : input.length;
+    const needSpace = ins.startsWith(":") && start > 0 && !/\s$/.test(input.slice(0, start));
+    const piece = (needSpace ? " " : "") + ins + (ins.startsWith(":") ? " " : "");
+    const next = input.slice(0, start) + piece + input.slice(end);
+    setInput(next);
+    requestAnimationFrame(() => { if (t && window.matchMedia("(min-width: 641px)").matches) { t.focus(); t.setSelectionRange(start + piece.length, start + piece.length); } });
+  };
 
   const active = convs.find((c) => c.id === activeId) || null;
   // Téléphone : la conversation ouverte prend tout l'écran (on masque en-tête, barre du bas, boutons flottants)
@@ -195,7 +210,7 @@ export const ScreenMessages: React.FC = () => {
                         <span className="shrink-0 text-[10px] text-gasra-text-muted">{c.lastMessageTime}</span>
                       </span>
                       <span className="flex items-center justify-between gap-2">
-                        <span className={`truncate text-xs ${c.unreadCount ? "text-gasra-text" : "text-gasra-text-muted"}`}>{c.lastMessage || (isAr ? "محادثة جديدة" : "Nouvelle conversation")}</span>
+                        <span className={`truncate text-xs ${c.unreadCount ? "text-gasra-text" : "text-gasra-text-muted"}`}>{c.lastMessage ? <EmojiText text={c.lastMessage} bigAlone={false} /> : (isAr ? "محادثة جديدة" : "Nouvelle conversation")}</span>
                         {c.unreadCount > 0 && <span className="shrink-0 min-w-[18px] h-[18px] px-1 rounded-full bg-gasra-accent text-gasra-on-accent text-[10px] font-bold flex items-center justify-center">{c.unreadCount}</span>}
                       </span>
                     </span>
@@ -279,7 +294,7 @@ export const ScreenMessages: React.FC = () => {
                       const last = !nx || nx.isMine !== m.isMine;
                       return (
                         <motion.div initial={{ opacity: 0, y: 8, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} className={`msg-b flex flex-col ${m.isMine ? "items-end is-mine" : "items-start"} ${last ? "is-last" : "is-run"}`}>
-                          <div className={`max-w-[78%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${m.isMine ? "msg-mine rounded-br-md" : "msg-theirs rounded-bl-md"}`}>{m.text}</div>
+                          <div className={`max-w-[78%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${m.isMine ? "msg-mine rounded-br-md" : "msg-theirs rounded-bl-md"}`}><EmojiText text={m.text} /></div>
                           {last && (
                             <span className="msg-time text-[10px] text-gasra-text-muted mt-1 px-1 flex items-center gap-1">
                               {hourOf(m.time)}
@@ -310,17 +325,25 @@ export const ScreenMessages: React.FC = () => {
               <div className="msg-quick px-4 pb-2 flex gap-1.5 overflow-x-auto scrollbar-none">
                 {QUICK_REPLIES.map((r) => (
                   <button key={r} onClick={() => send(r)} className="shrink-0 px-3 py-1.5 rounded-full bg-gasra-surface-subtle text-xs text-gasra-text-secondary hover:text-gasra-text transition-colors">
-                    {r}
+                    <EmojiText text={r} bigAlone={false} />
                   </button>
+                ))}
+              </div>
+              {/* nos emojis algériens, toujours à portée de main au-dessus de la saisie */}
+              <div className="ck-dzbar" aria-label={isAr ? "رموزنا الجزائرية" : "Nos emojis DZ"}>
+                {CUSTOM_EMOJIS.map((e) => (
+                  <button key={e.code} type="button" onClick={() => insertEmoji(`:${e.code}:`)} title={`${e.fr} · ${e.ar}`} aria-label={e.fr}><img src={customSrc(e.code)} alt="" /></button>
                 ))}
               </div>
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
+                  setEmojiOpen(false);
                   send(input);
                 }}
-                className="msg-composer flex items-end gap-2 p-4 pt-2"
+                className="msg-composer relative flex items-end gap-2 p-4 pt-2"
               >
+                <EmojiPicker open={emojiOpen} onClose={() => setEmojiOpen(false)} onPick={insertEmoji} isAr={isAr} />
                 <button type="button" className="msg-cb msg-plus" aria-label={isAr ? "إرفاق" : "Joindre"}><Plus size={20} /></button>
                 <div className="msg-field">
                   <textarea
@@ -332,7 +355,7 @@ export const ScreenMessages: React.FC = () => {
                     placeholder={isAr ? "اكتب رسالة..." : "Message…"}
                     aria-label={isAr ? "اكتب رسالة" : "Écrire un message"}
                   />
-                  <button type="button" className="msg-fi" aria-label="Emoji"><Smile size={19} /></button>
+                  <button type="button" data-emoji-toggle className={`msg-fi ${emojiOpen ? "is-on" : ""}`} aria-label="Emoji" aria-expanded={emojiOpen} onClick={() => { setEmojiOpen((o) => !o); if (window.matchMedia("(max-width: 640px)").matches) taRef.current?.blur(); }}><Smile size={19} /></button>
                   {!input.trim() && <button type="button" className="msg-fi" aria-label={isAr ? "صورة" : "Photo"}><ImageIcon size={19} /></button>}
                 </div>
                 {input.trim() ? (

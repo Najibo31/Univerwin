@@ -1,8 +1,9 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { MOCK_POSTS, MOCK_DEALS, MOCK_NOTIFICATIONS, NEW_USER_NOTIFICATIONS, Post, Deal, GasraNotification } from "../data/mockData";
 import { getAccount, saveAccount, logout } from "../data/accounts";
+import { startEnglish, stopEnglish } from "../i18n/translate";
 
-export type Language = "fr" | "ar";
+export type Language = "fr" | "ar" | "en";
 export type Theme = "light" | "dark";
 
 export interface UserProfile {
@@ -124,7 +125,11 @@ const initialUser: UserProfile = {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [language, setLanguage] = useState<Language>("fr");
+  // langue mémorisée sur l'appareil (français, arabe ou anglais)
+  const [language, setLanguage] = useState<Language>(() => {
+    try { const l = localStorage.getItem("ck.lang"); if (l === "ar" || l === "en" || l === "fr") return l; } catch {}
+    return "fr";
+  });
   // Sombre par défaut ; le choix de l'utilisateur est mémorisé (lu aussi par index.html avant l'affichage)
   const [theme, setTheme] = useState<Theme>(() => {
     try {
@@ -180,6 +185,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     document.documentElement.setAttribute("dir", dir);
     document.documentElement.setAttribute("lang", language);
+    try { localStorage.setItem("ck.lang", language); } catch {}
+    // anglais : traduction à l'affichage de tous les textes français du site
+    if (language === "en") startEnglish(); else stopEnglish();
   }, [language, dir]);
 
   useEffect(() => {
@@ -207,7 +215,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const addPost = (p: Post) => setPosts((prev) => [p, ...prev]);
 
   const toggleLanguage = () => {
-    setLanguage((prev) => (prev === "fr" ? "ar" : "fr"));
+    setLanguage((prev) => (prev === "fr" ? "ar" : prev === "ar" ? "en" : "fr"));
   };
 
   const toggleTheme = () => {

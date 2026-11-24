@@ -12,6 +12,9 @@ import {
 import { useApp } from "../../context/AppContext";
 import { ALGERIAN_WILAYAS } from "../../data/wilayas";
 import { PWAInstallButton } from "../common/PWAInstallButton";
+import { Link } from "react-router-dom";
+import { LayoutDashboard, FileSignature, ChevronRight } from "lucide-react";
+import { mandatsFor } from "../../data/mandats";
 
 export const ScreenSettings: React.FC = () => {
   const {
@@ -41,6 +44,20 @@ export const ScreenSettings: React.FC = () => {
       </div>
 
       <div className="space-y-4">
+        {/* Mon espace (téléphone) : en attendant une place dans la navigation */}
+        {mandatsFor(user.name).length > 0 && (
+          <div className="lg:hidden p-4 rounded-3xl bg-gasra-surface border border-gasra-surface-border shadow-xs space-y-2">
+            <h3 className="font-bold text-xs uppercase tracking-wider text-gasra-text-secondary flex items-center gap-1.5">
+              <LayoutDashboard size={14} /><span>{isAr ? "فضائي" : "Mon espace"}</span>
+            </h3>
+            <Link to="/espace" className="flex items-center gap-3 p-3 rounded-2xl bg-gasra-surface-subtle">
+              <LayoutDashboard size={18} /><span className="flex-1 text-sm font-semibold">{isAr ? "فتح فضائي" : "Ouvrir mon espace"}</span><ChevronRight size={16} className="es-flip" />
+            </Link>
+            <Link to="/mandats" className="flex items-center gap-3 p-3 rounded-2xl bg-gasra-surface-subtle">
+              <FileSignature size={18} /><span className="flex-1 text-sm font-semibold">{isAr ? "تفويضاتي وقواعدها" : "Mes mandats et leurs règles"}</span><ChevronRight size={16} className="es-flip" />
+            </Link>
+          </div>
+        )}
         {/* APPEARANCE SECTION */}
         <div className="p-4 rounded-3xl bg-gasra-surface border border-gasra-surface-border shadow-xs space-y-3">
           <h3 className="font-bold text-xs uppercase tracking-wider text-gasra-text-secondary flex items-center gap-1.5">
