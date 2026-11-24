@@ -198,7 +198,14 @@ export const InviteModal: React.FC<{ open: boolean; onClose: () => void; roles: 
   );
 };
 
-/* ---------- Mon équipe (secteur, intersectoriel, régional) ---------- */
+/* ---------- Mon responsable : qui est au-dessus de chaque rôle ---------- */
+export const bossOf = (mandat: string): [string, string] => {
+  if (mandat === "resp-secteur" || mandat === "resp-inter" || mandat === "commercial-gc") return ["Responsable régional", "المسؤول الجهوي"];
+  if (mandat === "commercial-prox" || mandat === "ambassadeur" || mandat === "point-relais") return ["Responsable secteur", "مسؤول القطاع"];
+  return ["L'équipe chakayen?", "فريق شاكاين؟"];
+};
+
+/* ---------- Mon équipe (intersectoriel, régional) ---------- */
 export const TeamBlock: React.FC<{ mandat: string }> = ({ mandat }) => {
   const { t, isAr } = useT();
   const s = useEspace();
@@ -218,7 +225,7 @@ export const TeamBlock: React.FC<{ mandat: string }> = ({ mandat }) => {
           <Kpi label={t("Dossiers à vérifier", "ملفات للتحقق")} value={0} />
           <Kpi label={t("Invitations en attente", "دعوات قيد الانتظار")} value={inv.filter((i) => i.status === "attente").length} />
         </div>
-        <div className="es-boss"><UserIcon size={22} /><span><small>{t("Mon responsable", "مسؤولي")}</small><b>{t("L'équipe chakayen?", "فريق شاكاين؟")}</b></span></div>
+        <div className="es-boss"><UserIcon size={22} /><span><small>{t("Mon responsable", "مسؤولي")}</small><b>{t(...bossOf(mandat))}</b></span></div>
       </div>
       <Seg items={[["verif", t("À vérifier", "للتحقق")], ["recrues", t("Mes recrues", "مجنّديّ")], ["inv", t("Invitations", "الدعوات")]]} value={tab} onChange={setTab} />
       {tab === "verif" && <Empty>{t("Aucun dossier à vérifier. Bon travail !", "لا ملف للتحقق. عمل جيد!")}</Empty>}

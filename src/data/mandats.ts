@@ -10,7 +10,7 @@ export type MandatId =
   | "mkt-valideur" | "mkt-editeur" | "point-relais" | "ambassadeur" | "commercial-gc"
   | "commercial-prox" | "resp-secteur" | "resp-inter" | "resp-regional";
 
-export type Scope = { kind: "national" } | { kind: "zone"; id: string } | { kind: "sector"; id: string };
+export type Scope = { kind: "national" } | { kind: "wilaya" } | { kind: "zone"; id: string } | { kind: "sector"; id: string };
 
 export interface Mandat {
   id: MandatId;
@@ -35,12 +35,12 @@ export const MANDATS: Mandat[] = [
   { id: "mkt-valideur", fr: "Marketing / Valideur", ar: "التسويق / مُصادِق", shortFr: "Marketing · Valideur", shortAr: "التسويق · مُصادِق", scope: { kind: "national" }, accent: "#38BDF8", contract: "CTR-2026-00014", contractFr: "Contrat relecteur marketing", contractAr: "عقد مراجع التسويق", spaceFr: "Espace marketing", spaceAr: "فضاء التسويق", spaceSubFr: "Supports officiels · relecture et visa", spaceSubAr: "الوثائق الرسمية · المراجعة والتأشير" },
   { id: "mkt-editeur", fr: "Marketing / Éditeur de présentations", ar: "التسويق / محرّر العروض", shortFr: "Marketing · Éditeur", shortAr: "التسويق · محرّر", scope: { kind: "national" }, accent: "#22D3EE", contract: "CTR-2026-00015", contractFr: "Contrat éditeur marketing", contractAr: "عقد محرّر التسويق", spaceFr: "Espace marketing", spaceAr: "فضاء التسويق", spaceSubFr: "Supports officiels · préparation et versions", spaceSubAr: "الوثائق الرسمية · التحضير والنسخ" },
   { id: "point-relais", fr: "Point relais", ar: "نقطة ارتكاز", shortFr: "Point relais", shortAr: "نقطة ارتكاز", scope: { kind: "zone", id: "arzew-1" }, accent: "#F59E0B", contract: "CTR-2026-00016", contractFr: "Contrat point relais", contractAr: "عقد نقطة الارتكاز", spaceFr: "Point relais", spaceAr: "نقطة ارتكاز", spaceSubFr: "Mon point relais et mon territoire", spaceSubAr: "نقطتي وإقليمي" },
-  { id: "ambassadeur", fr: "Ambassadeur terrain", ar: "سفير ميداني", shortFr: "Ambassadeur terrain", shortAr: "سفير ميداني", scope: { kind: "sector", id: "bir-el-djir" }, accent: "#22C55E", contract: "CTR-2026-00017", contractFr: "Contrat ambassadeur terrain", contractAr: "عقد السفير الميداني", spaceFr: "Mon réseau de filleuls", spaceAr: "شبكة المُحالين", spaceSubFr: "Ambassadeur terrain · périmètre attribué", spaceSubAr: "سفير ميداني · النطاق المسند" },
-  { id: "commercial-gc", fr: "Commercial grands comptes", ar: "مندوب الحسابات الكبرى", shortFr: "Commercial grands comptes", shortAr: "الحسابات الكبرى", scope: { kind: "zone", id: "bir-el-djir-1" }, accent: "#EC4899", contract: "CTR-2026-00018", contractFr: "Contrat commercial grands comptes", contractAr: "عقد مندوب الحسابات الكبرى", spaceFr: "Mon pipeline B2B", spaceAr: "مسار المؤسسات", spaceSubFr: "Portefeuille mandaté · PME, entreprises et sponsors", spaceSubAr: "محفظة مسندة · مؤسسات صغيرة، شركات ورعاة" },
+  { id: "ambassadeur", fr: "Ambassadeur terrain", ar: "سفير ميداني", shortFr: "Ambassadeur terrain", shortAr: "سفير ميداني", scope: { kind: "zone", id: "bir-el-djir-1" }, accent: "#22C55E", contract: "CTR-2026-00017", contractFr: "Contrat ambassadeur terrain", contractAr: "عقد السفير الميداني", spaceFr: "Mon réseau de filleuls", spaceAr: "شبكة المُحالين", spaceSubFr: "Ambassadeur terrain · périmètre attribué", spaceSubAr: "سفير ميداني · النطاق المسند" },
+  { id: "commercial-gc", fr: "Commercial grands comptes", ar: "مندوب الحسابات الكبرى", shortFr: "Commercial grands comptes", shortAr: "الحسابات الكبرى", scope: { kind: "wilaya" }, accent: "#EC4899", contract: "CTR-2026-00018", contractFr: "Contrat commercial grands comptes", contractAr: "عقد مندوب الحسابات الكبرى", spaceFr: "Mon pipeline B2B", spaceAr: "مسار المؤسسات", spaceSubFr: "Portefeuille mandaté · PME, entreprises et sponsors", spaceSubAr: "محفظة مسندة · مؤسسات صغيرة، شركات ورعاة" },
   { id: "commercial-prox", fr: "Commercial proximité", ar: "مندوب الجوار", shortFr: "Commercial proximité", shortAr: "مندوب الجوار", scope: { kind: "zone", id: "ain-el-kerma" }, accent: "#F97316", contract: "CTR-2026-00019", contractFr: "Contrat commercial de proximité", contractAr: "عقد مندوب الجوار", spaceFr: "Mon portefeuille commerces", spaceAr: "محفظة المحلات", spaceSubFr: "Commerces de mes zones · périmètre attribué", spaceSubAr: "محلات مناطقي · النطاق المسند" },
   { id: "resp-secteur", fr: "Responsable secteur", ar: "مسؤول القطاع", shortFr: "Responsable secteur", shortAr: "مسؤول القطاع", scope: { kind: "sector", id: "ain-turk" }, accent: "#60A5FA", contract: "CTR-2026-00020", contractFr: "Contrat chef de secteur", contractAr: "عقد رئيس القطاع", spaceFr: "Couverture de ma zone", spaceAr: "تغطية منطقتي", spaceSubFr: "Recrutement terrain", spaceSubAr: "التوظيف الميداني" },
-  { id: "resp-inter", fr: "Responsable intersectoriel", ar: "مسؤول ما بين القطاعات", shortFr: "Responsable intersectoriel", shortAr: "ما بين القطاعات", scope: { kind: "zone", id: "arzew-1" }, accent: "#A855F7", contract: "CTR-2026-00021", contractFr: "Contrat chef intersectoriel", contractAr: "عقد رئيس ما بين القطاعات", spaceFr: "Relations institutionnelles", spaceAr: "العلاقات المؤسساتية", spaceSubFr: "Pôle institutionnel · périmètre attribué", spaceSubAr: "القطب المؤسساتي · النطاق المسند" },
-  { id: "resp-regional", fr: "Responsable régional", ar: "المسؤول الجهوي", shortFr: "Responsable régional", shortAr: "المسؤول الجهوي", scope: { kind: "zone", id: "bir-el-djir-1" }, accent: "#818CF8", contract: "CTR-2026-00022", contractFr: "Contrat chef régional", contractAr: "عقد الرئيس الجهوي", spaceFr: "Pilotage de ma wilaya", spaceAr: "قيادة ولايتي", spaceSubFr: "Déploiement territorial", spaceSubAr: "الانتشار الإقليمي" },
+  { id: "resp-inter", fr: "Responsable intersectoriel", ar: "مسؤول ما بين القطاعات", shortFr: "Responsable intersectoriel", shortAr: "ما بين القطاعات", scope: { kind: "wilaya" }, accent: "#A855F7", contract: "CTR-2026-00021", contractFr: "Contrat chef intersectoriel", contractAr: "عقد رئيس ما بين القطاعات", spaceFr: "Relations institutionnelles", spaceAr: "العلاقات المؤسساتية", spaceSubFr: "Pôle institutionnel · périmètre attribué", spaceSubAr: "القطب المؤسساتي · النطاق المسند" },
+  { id: "resp-regional", fr: "Responsable régional", ar: "المسؤول الجهوي", shortFr: "Responsable régional", shortAr: "المسؤول الجهوي", scope: { kind: "wilaya" }, accent: "#818CF8", contract: "CTR-2026-00022", contractFr: "Contrat chef régional", contractAr: "عقد الرئيس الجهوي", spaceFr: "Pilotage de ma wilaya", spaceAr: "قيادة ولايتي", spaceSubFr: "Déploiement territorial", spaceSubAr: "الانتشار الإقليمي" },
 ];
 
 export const getMandat = (id?: string) => MANDATS.find((m) => m.id === id);
@@ -60,13 +60,14 @@ export const zonesOf = (sectorId: string) => ZONES.filter((z) => z.sector === se
 
 export function scopeLabel(s: Scope, isAr: boolean): string {
   if (s.kind === "national") return isAr ? "وطني" : "National";
+  if (s.kind === "wilaya") return isAr ? "ولاية وهران" : "Wilaya d'Oran";
   if (s.kind === "sector") { const a = SECTORS.find((x) => x.id === s.id); return a ? (isAr ? a.ar : a.fr) : s.id; }
   const z = ZONES.find((x) => x.id === s.id);
   return z ? (isAr ? z.ar : z.fr) : s.id;
 }
 /** Quartiers couverts par un périmètre. */
 export function scopeZones(s: Scope): Area[] {
-  if (s.kind === "national") return ZONES;
+  if (s.kind === "national" || s.kind === "wilaya") return ZONES;
   if (s.kind === "sector") return zonesOf(s.id);
   const z = ZONES.find((x) => x.id === s.id);
   return z ? [z] : [];
@@ -108,7 +109,7 @@ export const ROLE_RULES: Record<MandatId, [string, string][]> = {
     ["Chaque encaissement donne lieu à un reçu ; une remise doit être justifiée.", "كل تحصيل يعطي وصلاً؛ أي تخفيض يجب تبريره."],
   ],
   "resp-secteur": [
-    ["Vous recrutez et accompagnez les ambassadeurs et points relais de votre secteur.", "توظّف وترافق السفراء ونقاط الارتكاز في قطاعك."],
+    ["Vous recrutez et accompagnez les ambassadeurs, les points relais et les commerciaux de proximité de votre secteur.", "توظّف وترافق السفراء ونقاط الارتكاز ومندوبي الجوار في قطاعك."],
     ["Les tickets de votre zone doivent être pris en charge sous 24 h.", "يجب التكفل بتذاكر منطقتك خلال 24 ساعة."],
   ],
   "resp-inter": [
@@ -116,7 +117,7 @@ export const ROLE_RULES: Record<MandatId, [string, string][]> = {
     ["Les conventions sont signées par l'institution puis contresignées par votre responsable.", "تُوقّع الاتفاقيات من المؤسسة ثم يصادق عليها مسؤولك."],
   ],
   "resp-regional": [
-    ["Vous pilotez le déploiement de la wilaya et nommez les responsables de secteur.", "تقود انتشار الولاية وتعيّن مسؤولي القطاعات."],
+    ["Vous pilotez le déploiement de la wilaya et nommez les responsables de secteur, les responsables intersectoriels et les commerciaux grands comptes.", "تقود انتشار الولاية وتعيّن مسؤولي القطاعات ومسؤولي ما بين القطاعات ومندوبي الحسابات الكبرى."],
     ["Les escalades des secteurs vous sont transmises avant le médiateur.", "تُحال إليك تصعيدات القطاعات قبل الوسيط."],
   ],
 };

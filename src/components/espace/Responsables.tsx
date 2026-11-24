@@ -8,7 +8,7 @@ import { CkModal } from "../common/CkModal";
 import { CkSheet } from "../common/CkSheet";
 import { useCkToast } from "../common/CkToast";
 import { TerritoryMap, usePlaces, typeLabel, STATUS } from "./TerritoryMap";
-import { useT, Panel, Kpi, Kpis, Empty, Seg, Chips, Sel, Field, Badge, PeriodBar, TourBar, InviteModal, TeamBlock, CommissionsBlock, ZoneRanking, DemoTag, Pill, SortViews, dateFr, hm, type ViewMode } from "./ui";
+import { useT, Panel, Kpi, Kpis, Empty, Seg, Chips, Sel, Field, Badge, PeriodBar, TourBar, InviteModal, TeamBlock, bossOf, CommissionsBlock, ZoneRanking, DemoTag, Pill, SortViews, dateFr, hm, type ViewMode } from "./ui";
 
 const zLabel = (id: string, isAr: boolean) => { const z = ZONES.find((x) => x.id === id); return z ? (isAr ? z.ar : z.fr) : id; };
 
@@ -64,7 +64,6 @@ export const SecteurSpace: React.FC<{ mandat: Mandat; sec: string; base: string;
       <Empty>{t("Aucun ambassadeur dans votre zone.", "لا سفير في منطقتك.")}</Empty>
     </Panel>
   );
-  if (sec === "equipe") body = <TeamBlock mandat={mandat.id} />;
   if (sec === "relais") body = (
     <>
       <PeriodBar value={period} onChange={setPeriod} />
@@ -126,7 +125,7 @@ export const SecteurSpace: React.FC<{ mandat: Mandat; sec: string; base: string;
     <>
       <TourBar />
       {body}
-      <InviteModal open={action} onClose={() => setAction(false)} mandat={mandat.id} roles={["Ambassadeur", "Commercial proximité", "Point relais", "Une institution"]} territories={[...ZONES].sort((a, b) => a.fr.localeCompare(b.fr))} />
+      <InviteModal open={action} onClose={() => setAction(false)} mandat={mandat.id} roles={["Ambassadeur", "Commercial proximité", "Point relais"]} territories={[...ZONES].sort((a, b) => a.fr.localeCompare(b.fr))} />
       <CkModal open={planOpen} onClose={() => setPlanOpen(false)} title={t("Planifier une visite", "برمجة زيارة")}>
         <div className="es-stack">
           <Field label={t("Quartier", "الحي")}><select className="es-input" value={v.zone} onChange={(e) => setV({ ...v, zone: e.target.value })}>{zones.map((z) => <option key={z.id} value={z.id}>{isAr ? z.ar : z.fr}</option>)}</select></Field>
@@ -215,9 +214,9 @@ export const InterSpace: React.FC<{ mandat: Mandat; sec: string; base: string; a
         <Kpi label={t("Publications ce mois", "منشورات هذا الشهر")} value={0} hint={t("Activité agrégée", "نشاط مجمّع")} />
         <Kpi label={t("À accompagner", "للمرافقة")} value={0} hint={t("Sans publication depuis 30 jours", "بلا نشر منذ 30 يوماً")} />
       </Kpis>
-      <Panel title={t("Mon réseau", "شبكتي")} action={<Link to={`${base}/reseau`} className="es-link">{t("Voir mon réseau", "عرض شبكتي")} <ArrowRight size={13} /></Link>}>
+      <Panel title={t("Mon équipe", "فريقي")} action={<Link to={`${base}/equipe`} className="es-link">{t("Voir mon équipe", "عرض فريقي")} <ArrowRight size={13} /></Link>}>
         <div className="es-team"><div className="es-team-k">{[["Recrues", "المجنّدون"], ["Directes", "مباشرون"], ["Actives", "نشطون"], ["Dossiers à vérifier", "ملفات للتحقق"], ["Invitations en attente", "دعوات قيد الانتظار"]].map(([f, a], i) => <Kpi key={f} label={t(f, a)} value={i === 4 ? s.invitations.filter((x) => x.mandat === mandat.id && x.status === "attente").length : 0} />)}</div>
-          <div className="es-boss"><UserIcon size={22} /><span><small>{t("Mon responsable", "مسؤولي")}</small><b>{t("L'équipe chakayen?", "فريق شاكاين؟")}</b></span></div></div>
+          <div className="es-boss"><UserIcon size={22} /><span><small>{t("Mon responsable", "مسؤولي")}</small><b>{t(...bossOf(mandat.id))}</b></span></div></div>
       </Panel>
       <Panel title={t("Couverture institutionnelle", "التغطية المؤسساتية")} sub={t("Wilaya, daïra et commune · votre périmètre", "الولاية والدائرة والبلدية · نطاقك")}><TerritoryMap mandat={mandat} height={440} /></Panel>
       <div className="es-grid-2">
@@ -297,7 +296,7 @@ export const InterSpace: React.FC<{ mandat: Mandat; sec: string; base: string; a
       )}
     </>
   );
-  if (sec === "reseau") body = <TeamBlock mandat={mandat.id} />;
+  if (sec === "equipe") body = <TeamBlock mandat={mandat.id} />;
   if (sec === "pages") body = (
     <>
       <div className="es-row-between">
@@ -360,7 +359,7 @@ export const InterSpace: React.FC<{ mandat: Mandat; sec: string; base: string; a
     <>
       <TourBar />
       {body}
-      <InviteModal open={action} onClose={() => setAction(false)} mandat={mandat.id} roles={["Une institution", "Responsable secteur", "Ambassadeur", "Commercial proximité", "Commercial grands comptes"]} territories={[...ZONES].sort((a, b) => a.fr.localeCompare(b.fr))} />
+      <InviteModal open={action} onClose={() => setAction(false)} mandat={mandat.id} roles={["Une institution"]} territories={[...ZONES].sort((a, b) => a.fr.localeCompare(b.fr))} />
       <CkSheet open={convOpen} onClose={() => setConvOpen(false)} title={t("Préparer une convention", "تحضير اتفاقية")} sub={t("La convention est remplie depuis l'institution et son responsable, qui la signe ; un responsable au-dessus de vous la contresigne.", "تُملأ الاتفاقية من المؤسسة ومسؤولها الذي يوقّعها؛ ويصادق عليها مسؤول أعلى منك.")}
         footer={<div className="es-row"><button type="button" className="es-btn is-mint" disabled={!cv.institution} onClick={createConv}>{t("Créer la convention", "إنشاء الاتفاقية")}</button><button type="button" className="es-btn is-ghost" onClick={() => setConvOpen(false)}>{t("Annuler", "إلغاء")}</button></div>}>
         <div className="es-stack">
@@ -485,7 +484,7 @@ export const RegionalSpace: React.FC<{ mandat: Mandat; sec: string; base: string
     <>
       <TourBar />
       {body}
-      <InviteModal open={action} onClose={() => setAction(false)} mandat={mandat.id} roles={["Responsable intersectoriel", "Responsable secteur", "Commercial proximité", "Commercial grands comptes", "Ambassadeur", "Point relais", "Une institution"]} territories={[...ZONES].sort((a, b) => a.fr.localeCompare(b.fr))} />
+      <InviteModal open={action} onClose={() => setAction(false)} mandat={mandat.id} roles={["Responsable intersectoriel", "Commercial grands comptes", "Responsable secteur"]} territories={[...ZONES].sort((a, b) => a.fr.localeCompare(b.fr))} />
     </>
   );
 };
