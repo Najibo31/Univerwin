@@ -123,6 +123,19 @@ export const ScreenSettings: React.FC = () => {
               <div>العربية (RTL)</div>
               <div className="text-[10px] font-normal opacity-75">اتجاه من اليمين إلى اليسار</div>
             </button>
+
+            <button
+              onClick={() => setLanguage("en")}
+              data-no-tr
+              className={`col-span-2 p-3 rounded-2xl border text-center font-bold transition-all ${
+                language === "en"
+                  ? "btn-gasra-primary shadow-xs"
+                  : "bg-gasra-surface-subtle border-gasra-surface-border text-gasra-text"
+              }`}
+            >
+              <div>English (LTR)</div>
+              <div className="text-[10px] font-normal opacity-75">Left-to-right direction</div>
+            </button>
           </div>
         </div>
 

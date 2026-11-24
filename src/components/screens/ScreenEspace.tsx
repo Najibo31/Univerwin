@@ -14,6 +14,7 @@ import { PointRelaisSpace, AmbassadeurSpace } from "../espace/Terrain";
 import { GrandsComptesSpace, ProximiteSpace } from "../espace/Commercial";
 import { SecteurSpace, InterSpace, RegionalSpace } from "../espace/Responsables";
 import { CkSheet } from "../common/CkSheet";
+import { LangSwitch } from "../common/LangSwitch";
 
 type Ico = React.ComponentType<{ size?: number; className?: string }>;
 /** [id, libellé FR, libellé AR, icône, titre de page FR?, titre AR?] */
@@ -133,7 +134,7 @@ const ACTION: Partial<Record<MandatId, [string, string]>> = {
 
 export const ScreenEspace: React.FC = () => {
   const { mid, sec, sub } = useParams();
-  const { user, language, setLanguage, theme, toggleTheme } = useApp();
+  const { user, theme, toggleTheme } = useApp();
   const { t, isAr } = useT();
   const nav = useNavigate();
   const mine = mandatsFor(user.name);
@@ -190,15 +191,15 @@ export const ScreenEspace: React.FC = () => {
   const link = (i: Item) => {
     const Icon = i[3];
     return (
-      <NavLink key={i[0]} to={`${base}/${i[0]}`} className={({ isActive }) => `es-nav-i ${isActive ? "is-on" : ""}`}>
+      <NavLink key={i[0]} to={`${base}/${i[0]}`} title={isAr ? i[2] : i[1]} className={({ isActive }) => `es-nav-i ${isActive ? "is-on" : ""}`}>
         <Icon size={17} /><span>{isAr ? i[2] : i[1]}</span>
       </NavLink>
     );
   };
   const switcher = (
     <div className="es-switch">
-      <button type="button" className="es-switch-b" onClick={() => setSwitchOpen((v) => !v)} aria-expanded={switchOpen}>
-        <span className="truncate">{t("Mes espaces", "فضاءاتي")} · {isAr ? mandat.shortAr : mandat.shortFr}</span><ChevronDown size={15} />
+      <button type="button" className="es-switch-b" onClick={() => setSwitchOpen((v) => !v)} aria-expanded={switchOpen} title={isAr ? mandat.shortAr : mandat.shortFr}>
+        <i className="es-switch-dot" style={{ background: mandat.accent }} /><span className="truncate">{t("Mes espaces", "فضاءاتي")} · {isAr ? mandat.shortAr : mandat.shortFr}</span><ChevronDown size={15} />
       </button>
       {switchOpen && (
         <ul className="es-switch-m" role="menu">
@@ -229,10 +230,10 @@ export const ScreenEspace: React.FC = () => {
         <div className="es-side-foot">
           <div className="es-side-ctrl">
             <button type="button" onClick={toggleTheme} aria-label={theme === "dark" ? "Mode clair" : "Mode sombre"}>{theme === "dark" ? <Moon size={15} /> : <Sun size={15} />}</button>
-            <button type="button" onClick={() => setLanguage(language === "ar" ? "fr" : "ar")} aria-label="Langue">{isAr ? "FR" : "ع"}</button>
+            <LangSwitch />
             <Link to="/mandats" title={t("Mes mandats", "تفويضاتي")}><FileSignature size={15} /></Link>
           </div>
-          <Link to="/" className="es-back"><ArrowLeft size={15} className="es-flip" /> {t("Retour à mon fil", "العودة إلى الصفحة الرئيسية")}</Link>
+          <Link to="/" className="es-back" title={t("Retour à mon fil", "العودة إلى الصفحة الرئيسية")}><ArrowLeft size={15} className="es-flip" /> <span>{t("Retour à mon fil", "العودة إلى الصفحة الرئيسية")}</span></Link>
         </div>
       </aside>
 
@@ -257,7 +258,7 @@ export const ScreenEspace: React.FC = () => {
           </div>
           {act && !isResource && <button type="button" className="es-btn is-ac" onClick={() => setAction(true)}><Plus size={16} /> {t(act[0], act[1])}</button>}
         </header>
-        <div className="es-mchips">{[...items, ...res].map((i) => <NavLink key={i[0]} to={`${base}/${i[0]}`} className={({ isActive }) => (isActive ? "is-on" : "")}>{isAr ? i[2] : i[1]}</NavLink>)}</div>
+        <div className="es-mchips">{[...items, ...res].map((i) => { const Icon = i[3]; return <NavLink key={i[0]} to={`${base}/${i[0]}`} className={({ isActive }) => (isActive ? "is-on" : "")}><Icon size={15} />{isAr ? i[2] : i[1]}</NavLink>; })}</div>
         <div className="es-body" key={`${mandat.id}/${sec}/${sub ?? ""}`}>{content}</div>
       </main>
     </div>

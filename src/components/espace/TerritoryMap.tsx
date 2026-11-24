@@ -211,17 +211,20 @@ export const TerritoryMap: React.FC<{ mandat: Mandat; height?: number; caption?:
   layersRef.current = layers;
   const scopeRef = useRef(scopeIds);
   scopeRef.current = scopeIds;
-  const langRef = useRef(isAr);
-  langRef.current = isAr;
+  const { lang } = useT();
+  const langRef = useRef(lang);
+  langRef.current = lang;
 
   function addOverlay(map: any) {
-    const ar = langRef.current;
+    const ar = langRef.current === "ar";
     const lib = (window as any).maplibregl;
     const rtlOk = ar && lib?.getRTLTextPluginStatus?.() !== "error";
-    // libellés du fond : français ou arabe uniquement (jamais d'autre écriture)
+    // libellés du fond : français, arabe ou anglais uniquement (jamais d'autre écriture)
     const nameExpr = rtlOk
       ? ["coalesce", ["get", "name:ar"], ["get", "name:fr"], ["get", "name:latin"], ["get", "name"]]
-      : ["coalesce", ["get", "name:fr"], ["get", "name:latin"], ["get", "name_int"], ["get", "name"]];
+      : langRef.current === "en"
+        ? ["coalesce", ["get", "name:en"], ["get", "name_int"], ["get", "name:latin"], ["get", "name:fr"], ["get", "name"]]
+        : ["coalesce", ["get", "name:fr"], ["get", "name:latin"], ["get", "name_int"], ["get", "name"]];
     (map.getStyle().layers || []).forEach((l: any) => {
       if (l.type === "symbol" && l.layout && l.layout["text-field"] && !l.id.startsWith("ck-")) {
         try { map.setLayoutProperty(l.id, "text-field", nameExpr); } catch {}
@@ -277,13 +280,13 @@ export const TerritoryMap: React.FC<{ mandat: Mandat; height?: number; caption?:
     baseRef.current = layers.base;
     m.setStyle(layers.base === "sat" ? STYLE_SAT : STYLE_PLAN, { diff: false });
   }, [layers.base]);
-  const langOnce = useRef(isAr);
+  const langOnce = useRef(lang);
   useEffect(() => {
     const m = mapRef.current;
-    if (!m || langOnce.current === isAr) return;
-    langOnce.current = isAr;
+    if (!m || langOnce.current === lang) return;
+    langOnce.current = lang;
     m.setStyle(layersRef.current.base === "sat" ? STYLE_SAT : STYLE_PLAN, { diff: false });
-  }, [isAr]);
+  }, [lang]);
   useEffect(() => { const i = window.setInterval(() => setStamp(hm()), 60000); return () => window.clearInterval(i); }, []);
 
   /* ---- actions ---- */

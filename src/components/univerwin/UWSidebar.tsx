@@ -6,6 +6,7 @@ import { SIDEBAR_ITEMS } from "../common/navItems";
 import { useNavBadges } from "../../hooks/useNavBadges";
 import { openPublish } from "../../lib/publishStore";
 import { Wordmark } from "../common/Wordmark";
+import { LangSwitch } from "../common/LangSwitch";
 import { mandatsFor } from "../../data/mandats";
 
 /**
@@ -98,9 +99,7 @@ export const UWSidebar: React.FC<{ className?: string }> = ({ className = "" }) 
         <button type="button" onClick={toggleTheme} title={dark ? "Mode clair" : "Mode sombre"} aria-label={dark ? "Passer en mode clair" : "Passer en mode sombre"}>
           {dark ? <Moon size={15} /> : <Sun size={15} />}
         </button>
-        <button type="button" className="ck-lang" onClick={() => setLanguage(isAr ? "fr" : "ar")} title={isAr ? "Français" : "العربية"} aria-label="Changer de langue">
-          {isAr ? "FR" : "ع"}
-        </button>
+        <LangSwitch />
         <Link to="/classement" className={isActive("/classement") ? "is-on" : ""} title={isAr ? "الترتيب" : "Classement citoyen"} aria-label={isAr ? "الترتيب" : "Classement"}><Trophy size={15} className="ck-trophy" /></Link>
         <Link to="/smart-city" className={isActive("/smart-city") || isActive("/ville") ? "is-on" : ""} title="Smart City" aria-label="Smart City"><Building2 size={15} /></Link>
         <Link to="/parametres" title="Paramètres" aria-label="Paramètres"><Settings size={15} /></Link>

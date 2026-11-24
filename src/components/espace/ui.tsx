@@ -13,7 +13,8 @@ import geo from "../../data/oranGeo.json";
 export function useT() {
   const { language } = useApp();
   const isAr = language === "ar";
-  return { isAr, t: (fr: string, ar: string) => (isAr ? ar : fr) };
+  // en anglais, le texte français est traduit à l'affichage (src/i18n)
+  return { isAr, lang: language, t: (fr: string, ar: string) => (isAr ? ar : fr) };
 }
 export const hm = (d = new Date()) => d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
 export const da = (n: number) => `${n.toLocaleString("fr-FR")} DA`;
