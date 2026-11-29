@@ -6,6 +6,7 @@ import { usePresence } from "../../hooks/usePresence";
 /**
  * Volet latéral (repris du projet UniverWin) : glisse depuis le bord de l'écran,
  * prend tout l'écran sur téléphone. Échap ou clic sur le fond pour fermer.
+ * `float` : fenêtre flottante centrée au lieu du volet latéral (fiche produit du Marketplace).
  */
 export const CkSheet: React.FC<{
   open: boolean;
@@ -16,7 +17,8 @@ export const CkSheet: React.FC<{
   footer?: React.ReactNode;
   bare?: boolean;
   label?: string;
-}> = ({ open, onClose, title, sub, children, footer, bare, label }) => {
+  float?: boolean;
+}> = ({ open, onClose, title, sub, children, footer, bare, label, float }) => {
   const pres = usePresence(open, 260);
   useEffect(() => {
     if (!open) return;
@@ -28,7 +30,7 @@ export const CkSheet: React.FC<{
   }, [open, onClose]);
   if (!pres.mounted) return null;
   return (
-    <div data-anim={pres.state} className="ck-sheet-ov ck-hov" onClick={onClose} role="dialog" aria-modal="true" aria-label={title || label}>
+    <div data-anim={pres.state} className={"ck-sheet-ov ck-hov" + (float ? " is-float" : "")} onClick={onClose} role="dialog" aria-modal="true" aria-label={title || label}>
       <CkHalo state={pres.state} />
       <aside data-float className={"ck-sheet" + (bare ? " is-bare" : "")} onClick={(e) => e.stopPropagation()}>
         <button type="button" onClick={onClose} className="ck-sheet-x" aria-label="Fermer"><X size={18} /></button>

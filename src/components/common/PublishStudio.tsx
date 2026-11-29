@@ -1,10 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { CkHalo } from "./CkHalo";
 import { useNavigate, useLocation } from "react-router-dom";
-import { BarChart3, CalendarDays, Globe2, Image as ImageIcon, ImagePlus, MapPin, Minus, Plus, RefreshCw, Sparkles, Tag, Trash2, Type, X, CheckCircle2 } from "lucide-react";
+import { BarChart3, CalendarDays, Globe2, Image as ImageIcon, ImagePlus, MapPin, Minus, Plus, RefreshCw, Sparkles, Tag, Trash2, Type, X } from "lucide-react";
 import { useApp } from "../../context/AppContext";
-import { usePresence } from "../../hooks/usePresence";
-import { usePublishState, closePublish } from "../../lib/publishStore";
+import { usePublishState, closePublish, showPublishToast } from "../../lib/publishStore";
 import { compressImage, type ImageError } from "../../lib/image";
 import {
   AUDIENCES, LIMITS, PUBLISH_POINTS, draftHasContent, draftToPost, emptyDraft, isoDay, validateDraft, frTime,
@@ -36,6 +34,10 @@ const Field: React.FC<{ id: string; label: string; error?: string; hint?: React.
   </div>
 );
 
+/**
+ * Studio « Publier » (29/11) : une page complète (/publier), sur téléphone comme sur ordinateur.
+ * Fermer revient à la page d'où l'on vient.
+ */
 export const PublishStudio: React.FC = () => {
   const { user, language, updateUser, addPost } = useApp();
   const isAr = language === "ar";
@@ -43,14 +45,13 @@ export const PublishStudio: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const ps = usePublishState();
-  const pres = usePresence(ps.open, 240);
+  const exit = () => { closePublish(); if ((window.history.state?.idx ?? 0) > 0) navigate(-1); else navigate("/"); };
 
   const [draft, setDraft] = useState<PostDraft>(() => ({ ...emptyDraft(), place: user.commune }));
   const [showErrors, setShowErrors] = useState(false);
   const [imgBusy, setImgBusy] = useState(false);
   const [imgError, setImgError] = useState<ImageError | null>(null);
   const [dragOver, setDragOver] = useState(false);
-  const [done, setDone] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   // ouvert depuis un raccourci (Photo, Bon plan…) ou avec un début de texte : le reste du brouillon est gardé
@@ -61,13 +62,11 @@ export const PublishStudio: React.FC = () => {
   }, [ps.seq]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (!ps.open) return;
-    const k = (e: KeyboardEvent) => e.key === "Escape" && closePublish();
+    window.scrollTo(0, 0);
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape" && !(e.target as HTMLElement)?.closest?.("input, textarea, select")) exit(); };
     window.addEventListener("keydown", k);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => { window.removeEventListener("keydown", k); document.body.style.overflow = prev; };
-  }, [ps.open]);
+    return () => window.removeEventListener("keydown", k);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const set = <K extends keyof PostDraft>(key: K, value: PostDraft[K]) => setDraft((d) => ({ ...d, [key]: value }));
   const today = isoDay(new Date());
@@ -115,8 +114,7 @@ export const PublishStudio: React.FC = () => {
     const post = draftToPost(draft, user);
     addPost(post);
     updateUser({ points: (user.points ?? 0) + PUBLISH_POINTS });
-    setDone(L(`Publié dans le fil · +${PUBLISH_POINTS} points · visible par ${draft.audience.toLowerCase()}`, `نُشر في الأخبار · +${PUBLISH_POINTS} نقاط · مرئي لـ ${AUDIENCE_AR[draft.audience]}`));
-    window.setTimeout(() => setDone(null), 4200);
+    showPublishToast(L(`Publié dans le fil · +${PUBLISH_POINTS} points · visible par ${draft.audience.toLowerCase()}`, `نُشر في الأخبار · +${PUBLISH_POINTS} نقاط · مرئي لـ ${AUDIENCE_AR[draft.audience]}`));
     setDraft({ ...emptyDraft(draft.kind), place: user.commune });
     setShowErrors(false);
     closePublish();
@@ -195,16 +193,14 @@ export const PublishStudio: React.FC = () => {
 
   return (
     <>
-      {pres.mounted && (
-        <div data-anim={pres.state} className="ps-ov ck-hov" onClick={() => closePublish()} role="dialog" aria-modal="true" aria-labelledby="ps-title">
-          <CkHalo state={pres.state} />
+      {(
+        <div className="ps-page-wrap">
           <div
-            data-float
-            className="ps-dialog"
-            onClick={(e) => e.stopPropagation()}
+            className="ps-page"
+            aria-labelledby="ps-title"
             onKeyDown={(e) => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") { e.preventDefault(); submit(); } }}
           >
-            <button type="button" className="ps-x" onClick={() => closePublish()} aria-label={L("Fermer", "إغلاق")}><X size={18} /></button>
+            <button type="button" className="ps-x" onClick={exit} aria-label={L("Fermer", "إغلاق")}><X size={18} /></button>
             {/* En-tête : titre + format */}
             <div className="ps-head">
               <div className="flex items-start gap-3 pe-10">
@@ -402,7 +398,6 @@ export const PublishStudio: React.FC = () => {
           </div>
         </div>
       )}
-      {done && <div className="ck-toast" role="status"><CheckCircle2 size={17} /> {done}</div>}
     </>
   );
 };

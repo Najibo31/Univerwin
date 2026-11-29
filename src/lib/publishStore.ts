@@ -11,3 +11,11 @@ export function closePublish() { st = { ...st, open: false }; emit(); }
 export function usePublishState() {
   return useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, () => st, () => st);
 }
+
+/* Message « Publié » : affiché par le site après le retour au fil (la page Publier est déjà fermée). */
+let toast: string | null = null;
+const tsubs = new Set<() => void>();
+export function showPublishToast(msg: string) { toast = msg; tsubs.forEach((f) => f()); window.setTimeout(() => { toast = null; tsubs.forEach((f) => f()); }, 4200); }
+export function usePublishToast() {
+  return useSyncExternalStore((cb) => { tsubs.add(cb); return () => tsubs.delete(cb); }, () => toast, () => toast);
+}

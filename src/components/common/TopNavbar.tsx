@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { Bell, PenLine, MessageCircle } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
-import { useNavBadges } from "../../hooks/useNavBadges";
+import { Bell, PenLine, Search } from "lucide-react";
+import { openSearch } from "./SearchOverlay";
 import { Wordmark } from "./Wordmark";
 import { useApp } from "../../context/AppContext";
 import { NotificationDropdown } from "./NotificationDropdown";
@@ -9,7 +8,8 @@ import { openPublish } from "../../lib/publishStore";
 
 /**
  * En-tête du téléphone (19/11) : plus de menu ☰ ni de barre chargée.
- *   [ Publier ]        chakayen?        [ Messages ][ Notifications ]
+ *   [ Publier ]        chakayen?        [ Recherche ][ Notifications ]
+ * (29/11) Messages est descendu au centre de la barre du bas ; la Recherche est montée ici.
  * Il se cache quand on descend et revient quand on remonte (géré par MobileTop).
  * Tout en haut de la page il est transparent ; dès que le contenu passe dessous,
  * un voile flouté à 50 % crée une légère barrière.
@@ -20,8 +20,6 @@ export const TopNavbar: React.FC = () => {
   const isAr = language === "ar";
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const badges = useNavBadges();
-  const onMsg = useLocation().pathname.startsWith("/messages");
 
   useEffect(() => {
     const on = () => setScrolled((window.scrollY || document.documentElement.scrollTop) > 6);
@@ -46,11 +44,10 @@ export const TopNavbar: React.FC = () => {
       <Wordmark size="sm" className="ck-head-word" />
 
       <div className="ck-head-r">
-      {/* Messages : ouvre directement la page (pas de fenêtre flottante) */}
-      <Link to="/messages" className={`ck-head-btn ck-head-msg ${onMsg ? "is-on" : ""}`} aria-current={onMsg ? "page" : undefined} aria-label={isAr ? "الرسائل" : "Messages"} title={isAr ? "الرسائل" : "Messages"}>
-        <MessageCircle size={19} strokeWidth={2.2} />
-        {badges.messages ? <span className="ck-head-dot">{Number(badges.messages) > 9 ? "9+" : badges.messages}</span> : null}
-      </Link>
+      {/* Recherche : amis, communautés, pages, commerces */}
+      <button type="button" onClick={() => openSearch()} className="ck-head-btn ck-head-search" aria-label={isAr ? "بحث" : "Recherche"} title={isAr ? "بحث" : "Recherche"} aria-haspopup="dialog">
+        <Search size={19} strokeWidth={2.2} />
+      </button>
       <button
         type="button"
         onClick={() => setNotificationsOpen(!notificationsOpen)}

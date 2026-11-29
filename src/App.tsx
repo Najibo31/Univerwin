@@ -17,12 +17,24 @@ import { ScreenMissions } from "./components/screens/ScreenMissions";
 import { ScreenPostDetail } from "./components/screens/ScreenPostDetail";
 import { PublishStudio } from "./components/common/PublishStudio";
 import { SearchOverlay } from "./components/common/SearchOverlay";
-import { openPublish } from "./lib/publishStore";
+import { usePublishState, usePublishToast } from "./lib/publishStore";
+import { useNavigate } from "react-router-dom";
+import { CheckCircle2 } from "lucide-react";
 
-/** Ancienne adresse /creer : ouvre le studio de publication par-dessus le fil. */
-const CreateRedirect: React.FC = () => {
-  React.useEffect(() => { openPublish(); }, []);
-  return <Navigate to="/" replace />;
+/** « Publier » (29/11) : chaque bouton Publier du site ouvre la page complète /publier. */
+const PublishRoute: React.FC = () => {
+  const ps = usePublishState();
+  const navigate = useNavigate();
+  const location = useLocation();
+  React.useEffect(() => {
+    if (ps.open && ps.seq > 0 && location.pathname !== "/publier") navigate("/publier");
+  }, [ps.seq]); // eslint-disable-line react-hooks/exhaustive-deps
+  return null;
+};
+/** Message « Publié dans le fil » : reste affiché après le retour au fil. */
+const PublishToast: React.FC = () => {
+  const msg = usePublishToast();
+  return msg ? <div className="ck-toast" role="status"><CheckCircle2 size={17} /> {msg}</div> : null;
 };
 import { ScreenProfile } from "./components/screens/ScreenProfile";
 import { ScreenExploreMap } from "./components/screens/ScreenExploreMap";
@@ -83,7 +95,7 @@ const PAGE_EYEBROW: [string, string, string][] = [
   ["/annuaire", "الدليل", "Annuaire"],
   ["/smart-city", "المدينة الذكية", "Smart City"],
   ["/classement", "الترتيب", "Classement"],
-  ["/creer", "انشر", "Publier"],
+  ["/publier", "انشر", "Publier"],
   ["/abonnements", "الاشتراكات", "Abonnements"],
   ["/mandats", "تفويضاتي", "Mes mandats"],
 ];
@@ -102,7 +114,8 @@ const PageEyebrow: React.FC = () => {
 
 const UWLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const location = useLocation();
-  const noRightCol = location.pathname.startsWith("/messages");
+  const onPublish = location.pathname === "/publier";
+  const noRightCol = location.pathname.startsWith("/messages") || onPublish;
   useWalletTilt(true);
   // « Mon espace » (mandats) : sa propre mise en page, avec son menu latéral
   if (location.pathname.startsWith("/espace")) {
@@ -125,13 +138,16 @@ const UWLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       </div>
       {/* ordinateur : seul le menu latéral (plus de dock en bas ni d'îlot en haut) */}
       <SpecialMissionsTab />
-      <PublishStudio />
+      <PublishRoute />
+      <PublishToast />
       <SearchOverlay />
       {/* pas de pastille « Comparer » flottante ni d'onglet Missions latéral dans ce template :
           « Comparer » est dans l'îlot en haut (ordinateur) ou le menu ☰ (téléphone) */}
-      <div className="lg:hidden">
-        <BottomNav />
-      </div>
+      {!onPublish && (
+        <div className="lg:hidden">
+          <BottomNav />
+        </div>
+      )}
     </div>
   );
 };
@@ -166,7 +182,8 @@ export default function App() {
             <Route path="/post/:id" element={<ScreenPostDetail />} />
 
             {/* Create Post */}
-            <Route path="/creer" element={<CreateRedirect />} />
+            <Route path="/publier" element={<PublishStudio />} />
+            <Route path="/creer" element={<Navigate to="/publier" replace />} />
             <Route path="/screen/creer" element={<Navigate to="/creer" replace />} />
 
             {/* Profile (own and other personas) */}

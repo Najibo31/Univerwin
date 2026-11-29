@@ -1,19 +1,18 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Home, Compass, Search, ShoppingBag, User, BookUser } from "lucide-react";
+import { Home, Compass, MessageCircle, ShoppingBag, User, BookUser } from "lucide-react";
 import { useApp } from "../../context/AppContext";
-import { openSearch } from "./SearchOverlay";
 import { useNavBadges } from "../../hooks/useNavBadges";
 import { useAutoHideNav } from "../../hooks/useAutoHideNav";
 
-/* Accueil · Explorer · Recherche · Market · Profil (Messages est en haut, à côté des notifications).
-   La recherche regroupe Amis et Communautés. Publier est en haut à gauche.
+/* Accueil · Explorer · Messages · Market · Profil (29/11 : Messages descend au centre, sur un fond à part ;
+   la Recherche monte en haut, à côté des notifications). La recherche regroupe Amis et Communautés. Publier est en haut à gauche.
    L'Annuaire a son bouton flottant juste au-dessus de la barre (à gauche) ;
    Classement et Smart City sont dans le panneau des missions (bouton latéral). */
 const NAV_ITEMS = [
   { id: "feed", path: "/", labelFr: "Accueil", labelAr: "الرئيسية", icon: Home },
   { id: "explorer", path: "/explorer", labelFr: "Explorer", labelAr: "استكشاف", icon: Compass },
-  { id: "recherche", path: "", labelFr: "Recherche", labelAr: "بحث", icon: Search },
+  { id: "messages", path: "/messages", labelFr: "Messages", labelAr: "الرسائل", icon: MessageCircle },
   { id: "marketplace", path: "/marketplace", labelFr: "Market", labelAr: "السوق", icon: ShoppingBag },
   { id: "profil", path: "/profil", labelFr: "Profil", labelAr: "حسابي", icon: User },
 ];
@@ -50,17 +49,9 @@ export const BottomNav: React.FC = () => {
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const label = isAr ? item.labelAr : item.labelFr;
-          if (item.id === "recherche") {
-            return (
-              <button type="button" key={item.id} onClick={() => openSearch()} className="bn-item bn-search-it" aria-label={label} aria-haspopup="dialog">
-                <span className="bn-ic"><Search size={21} strokeWidth={2} /></span>
-                <span>{label}</span>
-              </button>
-            );
-          }
           const active = isActive(item.path);
           return (
-            <Link key={item.id} to={item.path} className={`bn-item ${active ? "is-active" : ""}`} aria-current={active ? "page" : undefined}>
+            <Link key={item.id} to={item.path} className={`bn-item ${item.id === "messages" ? "bn-msg" : ""} ${active ? "is-active" : ""}`} aria-current={active ? "page" : undefined}>
               <span className="bn-ic">
                 <Icon size={21} strokeWidth={active ? 2.3 : 2} />
                 {item.id === "messages" && badges.messages ? <i className="bn-badge">{badges.messages}</i> : null}

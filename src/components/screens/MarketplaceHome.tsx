@@ -510,7 +510,7 @@ export const MarketplaceHome: React.FC = () => {
       </CkSheet>
 
       {/* Fiche produit (volet latéral) */}
-      <CkSheet open={!!detail} onClose={() => { setDetail(null); setDqty(1); }} bare label={detail?.name}
+      <CkSheet open={!!detail} onClose={() => { setDetail(null); setDqty(1); }} bare float label={detail?.name}
         footer={detail && <>
           <div className="flex items-center gap-2">
             <span className="mk-qty is-big">

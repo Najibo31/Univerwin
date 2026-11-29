@@ -3336,3 +3336,64 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 :root[data-shell="uw"] .ln-media .ln-mi img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-fit: cover; border-radius: 0 !important; margin: 0; }
 .ln-more { position: absolute; inset: 0; display: grid; place-items: center; font-size: 26px; font-weight: 800; color: #FFFFFF; background: rgba(4, 12, 28, 0.5); }
 @media (max-width: 767px) { :root[data-shell="uw"] .ln-media { border-radius: 14px; } }
+
+/* ---------- « Publier » : page complète /publier (29/11) ----------
+   Plus de fenêtre flottante : le studio prend toute la colonne centrale (sans colonne de droite).
+   Ordinateur : hauteur de l'écran, éditeur et aperçu défilent chacun de leur côté.
+   Téléphone : la page défile normalement, le bouton Publier reste collé en bas. */
+.ps-page-wrap { padding: 8px 0 24px; }
+.ps-page { position: relative; display: flex; flex-direction: column; width: 100%; border-radius: 24px; background: var(--p-surface); border: 1px solid var(--uw-line); box-shadow: 0 24px 60px -30px rgba(15, 30, 46, 0.35); }
+.dark .ps-page { box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.7); }
+@media (min-width: 1024px) {
+  .ps-page { height: calc(100dvh - 104px); max-height: 940px; overflow: hidden; }
+}
+@media (max-width: 1023px) {
+  .ps-page-wrap { padding: 4px 0 0; }
+  .ps-page .ps-body { overflow: visible; }
+  .ps-page .ps-foot { position: sticky; bottom: 0; z-index: 4; background: var(--p-surface); border-radius: 0 0 24px 24px; }
+}
+@media (max-width: 640px) {
+  .ps-page { border-radius: 20px; }
+  .ps-page .ps-foot { border-radius: 0 0 20px 20px; }
+}
+
+/* ---------- Barre du bas (téléphone) : Messages au centre, sur son propre fond (29/11) ----------
+   Une pastille pleine (couleur principale) derrière l'icône : c'est le seul bouton de la barre
+   qui a un fond, il se repère tout de suite. Le libellé reste dessous comme les autres. */
+.bn-item.bn-msg .bn-ic { width: 46px; height: 30px; margin-top: -2px; align-items: center; justify-content: center; border-radius: 12px; color: var(--p-onbtn); background: var(--p-btn); box-shadow: 0 6px 14px -8px color-mix(in srgb, var(--p-btn) 80%, transparent); }
+.bn-item.bn-msg .bn-ic svg.lucide { color: var(--p-onbtn) !important; }
+.bn-item.bn-msg { color: var(--p-ink2); }
+.bn-item.bn-msg.is-active { color: var(--p-btn); }
+.dark .bn-item.bn-msg.is-active { color: var(--p-ink); }
+.bn-item.bn-msg.is-active::after { display: none; }
+.bn-item.bn-msg.is-active .bn-ic { box-shadow: 0 0 0 3px color-mix(in srgb, var(--p-btn) 28%, transparent); }
+.bn-item.bn-msg .bn-badge { top: -6px; right: -6px; }
+.ck-head-search { color: var(--p-ink); }
+
+/* ---------- Liseré lumineux au survol des blocs (ordinateur, 29/11) ----------
+   Il ne démarre que si la souris reste 1,5 s sur le bloc (un simple passage ne déclenche rien),
+   et il tourne plus lentement (2,4 s au lieu de 1,5 s). */
+@media (hover: hover) {
+  :is(.ln-card, .uw-box:not(.uw-walm), .uw-comp, .market-row, .ck-grid > *, .mk-card):hover::after { animation: var(--ck-park-anim) 2.4s cubic-bezier(.3,.6,.3,1) 1.5s 1 both; }
+}
+
+/* ---------- Fiche produit du Marketplace : fenêtre flottante (29/11) ----------
+   Plus de volet qui glisse sur le côté : une fenêtre centrée qui « pop ».
+   Ordinateur : photo à gauche, infos à droite, bouton d'achat en bas. Téléphone : une colonne. */
+.ck-sheet-ov.is-float { justify-content: center; align-items: center; padding: 20px; }
+.ck-sheet-ov.is-float .ck-sheet { width: min(880px, 100%); height: auto; max-height: min(88dvh, 720px); border-radius: 24px; box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.6); }
+.ck-sheet-ov.is-float .ck-sheet::before { display: none; }
+.ck-sheet-ov.is-float[data-anim="open"] .ck-sheet, [dir="rtl"] .ck-sheet-ov.is-float[data-anim="open"] .ck-sheet { animation: ckPopIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; }
+.ck-sheet-ov.is-float[data-anim="closing"] .ck-sheet, [dir="rtl"] .ck-sheet-ov.is-float[data-anim="closing"] .ck-sheet { animation: ckPopOut 0.2s ease-in both; }
+.ck-sheet-ov.is-float .ck-sheet-f { padding-bottom: 16px; }
+@media (min-width: 768px) {
+  .ck-sheet-ov.is-float .mk-det { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .ck-sheet-ov.is-float .mk-det-img { aspect-ratio: 1; margin: 16px; border-radius: 18px; position: sticky; top: 16px; }
+  .ck-sheet-ov.is-float .mk-det-b { padding: 20px 22px 20px 6px; }
+  [dir="rtl"] .ck-sheet-ov.is-float .mk-det-b { padding: 20px 6px 20px 22px; }
+  .ck-sheet-ov.is-float .ck-sheet-f { display: flex; flex-direction: column; align-items: stretch; }
+}
+@media (max-width: 767px) {
+  .ck-sheet-ov.is-float { padding: 12px 10px; }
+  .ck-sheet-ov.is-float .ck-sheet { max-height: calc(100dvh - 24px); border-radius: 22px; }
+}
