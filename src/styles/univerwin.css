@@ -412,7 +412,7 @@
   --uw-bad: #B83A2E; --uw-badS: #FAE6E3;
 }
 :root[data-shell="uw"].dark {
-  --uw-ok: #5FD3A2; --uw-okS: #163127;
+  --uw-ok: #1F7A5C; --uw-okS: #163127;
   --uw-info: #8DB8F2; --uw-infoS: #18263B;
   --uw-warn: #F2BF5E; --uw-warnS: #33280F;
   --uw-bad: #FF8B7E; --uw-badS: #3A1C19;
@@ -1406,7 +1406,7 @@ body:has(.ck-modal) .sm-dock, body:has(.ck-drawer) .sm-dock { display: none; }
 
 /* =====================================================================
    ORANGE « EMBER » (repris du projet UniverWin) — bons plans, « ? », tickets
-   clair #DA4620 · sombre #F47249 · dégradé du ticket : orange → doré chaud
+   accent vert identique en clair et en sombre (#2E8C74 / #1E8A5E) · dégradé du ticket : vert → doré chaud
    ===================================================================== */
 :root[data-shell="uw"] { --ck-warm: #E1901F; }
 :root[data-shell="uw"].dark { --ck-warm: #F9BA5F; }
@@ -1440,15 +1440,15 @@ body:has(.ck-modal) .sm-dock, body:has(.ck-drawer) .sm-dock { display: none; }
 :root[data-shell="uw"][data-style="patrimoine"][data-theme][data-ck-pal="alger"].dark {
   --p-bg: #01081B; --p-surface: #07162C; --p-soft: #15273E;
   --p-ink: #EFF4FA; --p-ink2: #9EB0C4; --p-ink3: #7F92A9;
-  --p-btn: #A8C8F0; --p-onbtn: #0D1E38; --p-gold: #F47249; --p-orn: #A8C8F0; --p-ornink: #0D1E38;
+  --p-btn: #A8C8F0; --p-onbtn: #0D1E38; --p-gold: #2E8C74; --p-orn: #A8C8F0; --p-ornink: #0D1E38;
   --p-sqbg: #15335A; --p-sqfg: #A8C8F0; --p-deep: #010410;
   --p-v1: #4F78AE; --p-v2: #2E5285; --p-v3: #142C52;
-  --p-ok: #53D277; --p-bad: #F4514F;
+  --p-ok: #1F7A5C; --p-bad: #F4514F;
   --uw-line: rgba(177, 214, 246, 0.11);
-  --uw-ok: #53D277; --uw-bad: #F4514F; --uw-warn: #F9BA5F;
-  --k-houma: #A8C8F0; --k-deal: #F47249; --k-away: #B79CFF; --k-alert: #F4514F;
-  --k-mission: #F9BA5F; --k-learn: #53D277; --k-inst: #7F92A9;
-  --ck-r1: #A8C8F0; --ck-r2: #47D5FF; --ck-r3: #53D277; --ck-r4: #FEC672;
+  --uw-ok: #1F7A5C; --uw-bad: #F4514F; --uw-warn: #F9BA5F;
+  --k-houma: #A8C8F0; --k-deal: #1E8A5E; --k-away: #B79CFF; --k-alert: #F4514F;
+  --k-mission: #F9BA5F; --k-learn: #1F8A4C; --k-inst: #7F92A9;
+  --ck-r1: #A8C8F0; --ck-r2: #47D5FF; --ck-r3: #7FD3B8; --ck-r4: #FEC672;
   --ck-glow: rgba(168, 200, 240, 0.5); --ck-glow2: rgba(71, 213, 255, 0.25);
   --ck-warm: #F9BA5F;
 }
@@ -1457,7 +1457,7 @@ body:has(.ck-modal) .sm-dock, body:has(.ck-drawer) .sm-dock { display: none; }
 :root[data-shell="uw"][data-ck-pal="alger"]:not(.dark) .uw-live-av { background: linear-gradient(135deg, #3A8BE0, #1E6FCC 40%, #1559A0 70%, #2E8C74) !important; color: #FFFFFF !important; }
 :root[data-shell="uw"][data-ck-pal="alger"].dark .uw-live-av { background: linear-gradient(135deg, #A8C8F0, #4F78AE 55%, #2E5285) !important; color: #0D1E38 !important; }
 /* textes sur boutons clairs (sombre) */
-:root[data-ck-pal="alger"].dark :is(.ln-stub, .ln-take) { color: #2B1401 !important; }
+:root[data-ck-pal="alger"].dark :is(.ln-stub, .ln-take) { color: #FFFFFF !important; }
 
 /* sélecteur de palette : bouton actif dans le menu, cartes dans Paramètres */
 .ck-ctrl > .is-on { background: var(--p-surface); color: var(--p-btn); }
@@ -2072,13 +2072,15 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 }
 /* Nuit d'Alger · clair */
 :root[data-ck-pal="alger"]:not(.dark) .ck-depth {
+  --d-top: rgba(255, 255, 255, 0.95); --d-edge: rgba(15, 45, 80, 0.06);
   --d-sky: #F1F4F6; --d-near: #C6DBF1; --d-road: #E3EFFA;
   --d-wave: rgba(35, 115, 196, 0.13); --d-glow: rgba(46, 140, 116, 0.17); --d-glow2: rgba(140, 200, 240, 0.45);
 }
 /* Nuit d'Alger · sombre */
 :root[data-ck-pal="alger"].dark .ck-depth {
+  --d-top: rgba(79, 120, 174, 0.20); --d-edge: rgba(0, 2, 10, 0.55);
   --d-sky: #01081B; --d-near: #0C2246; --d-road: #15335A;
-  --d-wave: rgba(79, 120, 174, 0.28); --d-glow: rgba(244, 114, 73, 0.17); --d-glow2: rgba(168, 200, 240, 0.24);
+  --d-wave: rgba(79, 120, 174, 0.28); --d-glow: rgba(46, 140, 116, 0.17); --d-glow2: rgba(168, 200, 240, 0.24);
 }
 @media (max-width: 767px) { .ck-depth { --d-vy: 80%; } }
 
@@ -2395,7 +2397,11 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
   .ck-depth {
     position: fixed; top: 0; left: 0; right: 0; bottom: auto;
     height: 100vh; height: 100lvh;
-    background: var(--d-sky) !important;
+    /* profondeur (29/11) : une lumière douce tombe du haut, les bords s’assombrissent à peine */
+    background:
+      radial-gradient(110% 60% at 50% -8%, var(--d-top, transparent), transparent 70%),
+      radial-gradient(140% 110% at 50% 45%, transparent 58%, var(--d-edge, transparent) 100%),
+      var(--d-sky) !important;
     transform: translate3d(0, 0, 0); will-change: transform;
     contain: strict;
   }
@@ -2492,7 +2498,7 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 .dark [data-cat="vetements"]   { --cc: #E58BC4; }
 .dark [data-cat="tech"]        { --cc: #7FB2F5; }
 .dark [data-cat="beaute"]      { --cc: #F28DB8; }
-.dark [data-cat="sport"]       { --cc: #5FD39A; }
+.dark [data-cat="sport"]       { --cc: #23905A; }
 /* pastille de l'icône : fond teinté + icône colorée */
 :root[data-shell="uw"] [data-cat] > .ex-ic {
   background: linear-gradient(145deg, color-mix(in srgb, var(--cc) 24%, transparent), color-mix(in srgb, var(--cc) 10%, transparent)) !important;
@@ -2505,7 +2511,6 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 :root[data-shell="uw"] .explore-item[data-cat].is-active { border-color: color-mix(in srgb, var(--cc) 45%, transparent) !important; background: color-mix(in srgb, var(--cc) 6%, var(--p-surface)) !important; }
 /* réductions : accent chaud */
 :root[data-shell="uw"][data-ck-pal][data-theme] .explore-item .ex-deal { background: var(--p-gold) !important; color: #FFFFFF !important; }
-:root[data-shell="uw"][data-ck-pal][data-ck-pal="alger"].dark .explore-item .ex-deal { color: #2B1401 !important; }
 /* puces de catégories : icône colorée ; la puce choisie prend la teinte */
 :root[data-shell="uw"] .ex-chip:not(.is-on) .ck-emo, :root[data-shell="uw"] .ex-chip:not(.is-on) svg { color: var(--cc); }
 :root[data-shell="uw"] .ex-chip.is-on { background: var(--cc) !important; color: #FFFFFF !important; }
@@ -3253,3 +3258,42 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 .ck-langm em { width: 26px; font-style: normal; font-weight: 800; color: var(--p-ink3); }
 .ck-langm span { flex: 1; }
 .ck-langm svg.lucide { color: var(--uw-ok) !important; }
+
+/* =====================================================================
+   FORMES DES BOUTONS — un seul système pour tout le site
+   · bouton rectangulaire (texte ou icône, plein, contour ou discret) : 12 px
+   · puce / filtre / bascule : pilule 999 px (inchangé)
+   · ligne de menu déroulant : 10 px
+   · onglets et sélecteurs segmentés : 10 px dedans, conteneur = 10 px + marge
+   · hauteurs : grand 44 · moyen 40 · petit 32
+   ===================================================================== */
+:root[data-shell="uw"] {
+  --ck-rad-btn: 12px;
+  --ck-rad-item: 10px;
+}
+/* boutons rectangulaires */
+:root[data-shell="uw"] :is(
+  .ck-btn, .wl-btn, .uw-btn, .uw-pubbtn, .uw-btn-orn, .cv-cta, .ck-srch-go,
+  .ln-ghost, .ln-take, .ln-go, .sm-go, .ps-img-acts button, .ck-srch-q button, .cv-wsel > button,
+  .es-btn, .es-btn.is-sm, .es-mbtn, .es-place-a button, .page-act,
+  .ck-head-btn, .ck-sbtn, .ck-sbtn-desk, .msg-callbtn, .msg-chead > button:first-child,
+  .es-icon-btn, .es-icons button, .ck-dzbar button
+):not(.rounded-full) { border-radius: var(--ck-rad-btn); }
+:root[data-shell="uw"][data-ck-pal] :is(.btn-gasra-primary, .btn-gasra-secondary):not(.rounded-full),
+:root[data-shell="uw"] button:is(.rounded-2xl, .rounded-lg):is(.border, [class*="bg-gasra"]):not(.rounded-full) { border-radius: var(--ck-rad-btn) !important; }
+:root[data-shell="uw"] .msg-call-acts .ck-btn { border-radius: 50% !important; }
+/* puces : toujours en pilule */
+:root[data-shell="uw"] .cv-chips button { border-radius: 999px; }
+/* lignes de menus déroulants */
+:root[data-shell="uw"] :is(
+  .ck-langm button, .cv-wmenu button, .es-switch-m button, .es-msearch-r button,
+  .es-mlist li button, .es-pill-f li button
+) { border-radius: var(--ck-rad-item); }
+/* onglets et sélecteurs segmentés */
+:root[data-shell="uw"] :is(.ln-tabs button, .cv-tabs button, .ck-ctrl > *, .ck-dset-lang button, .es-seg button, .ps-aud button, .ck-ep-tabs button) { border-radius: var(--ck-rad-item); }
+:root[data-shell="uw"] :is(.ln-tabs, .cv-tabs, .ck-ctrl) { border-radius: calc(var(--ck-rad-item) + 4px); }
+:root[data-shell="uw"] :is(.ck-dset-lang, .es-seg) { border-radius: calc(var(--ck-rad-item) + 3px); }
+/* hauteurs alignées sur la grille 44 / 40 / 32 */
+:root[data-shell="uw"] :is(.cv-cta, .ck-srch-go) { height: 44px; }
+:root[data-shell="uw"] :is(.wl-btn, .uw-pubbtn) { min-height: 44px; }
+:root[data-shell="uw"] .sm-go { min-height: 32px; }

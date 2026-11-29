@@ -25,8 +25,8 @@ export const REPORT_CATS: Record<ReportCat, { fr: string; ar: string; color: str
   eau: { fr: "Eau", ar: "الماء", color: "#2C6CC9", colorDark: "#7FB2F5" },
   voirie: { fr: "Voirie", ar: "الطرقات", color: "#B07415", colorDark: "#F2B85B" },
   eclairage: { fr: "Éclairage", ar: "الإنارة", color: "#9A7A00", colorDark: "#FEC672" },
-  proprete: { fr: "Propreté", ar: "النظافة", color: "#23905A", colorDark: "#5FD39A" },
-  vert: { fr: "Espaces verts", ar: "المساحات الخضراء", color: "#3F8A2E", colorDark: "#8FD46F" },
+  proprete: { fr: "Propreté", ar: "النظافة", color: "#23905A", colorDark: "#23905A" },
+  vert: { fr: "Espaces verts", ar: "المساحات الخضراء", color: "#3F8A2E", colorDark: "#3F8A2E" },
   securite: { fr: "Sécurité", ar: "الأمن", color: "#C0392B", colorDark: "#FF7B6E" },
   transport: { fr: "Transport", ar: "النقل", color: "#7A4FC0", colorDark: "#B79CFF" },
 };
