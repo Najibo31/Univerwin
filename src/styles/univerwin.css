@@ -3297,3 +3297,29 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 :root[data-shell="uw"] :is(.cv-cta, .ck-srch-go) { height: 44px; }
 :root[data-shell="uw"] :is(.wl-btn, .uw-pubbtn) { min-height: 44px; }
 :root[data-shell="uw"] .sm-go { min-height: 32px; }
+
+/* ---------- Badges citoyens : maquette « Badges illustrés d'après leur titre » (29/11) ----------
+   Carte centrée : le dessin (fond rond teinté et étoile dorée « pro » compris dans le fichier),
+   le nom, le nom en arabe, l'accroche en vert, la description, la pastille Débutant / Pro.
+   Verrouillé : dessin en gris estompé ; débloqué : pleines couleurs. */
+:root[data-shell="uw"] .cv-badge { align-items: center; text-align: center; gap: 5px; padding: 18px 14px 14px; border-radius: 20px; border-color: transparent; box-shadow: 0 12px 32px -18px rgba(15, 30, 46, 0.35); }
+:root[data-shell="uw"].dark .cv-badge { border-color: var(--uw-line); box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.6); }
+:root[data-shell="uw"] .cv-badge.is-compact { width: 168px; padding: 14px 10px 12px; }
+:root[data-shell="uw"] .cv-badge-ic, :root[data-shell="uw"] .cv-badge.t-pro .cv-badge-ic { width: 96px; height: 96px; border-radius: 0; background: none; margin-bottom: 4px; }
+:root[data-shell="uw"] .cv-badge.is-compact .cv-badge-ic { width: 72px; height: 72px; }
+.cv-badge-ic img { width: 100%; height: 100%; display: block; }
+:root[data-shell="uw"] .cv-badge.is-locked .cv-badge-ic { filter: grayscale(1); opacity: 0.5; }
+:root[data-shell="uw"] .cv-badge b { font-size: 15px; font-weight: 800; }
+.cv-badge-ar { font-family: "Readex Pro", "Noto Kufi Arabic", sans-serif; font-size: 12px; color: var(--p-btn); }
+.cv-badge-sub { font-size: 12px; font-weight: 600; color: var(--p-gold); }
+:root[data-shell="uw"] .cv-badge small { font-size: 12px; line-height: 1.45; color: var(--p-ink2); min-height: 3em; }
+:root[data-shell="uw"] .cv-badge .cv-tier { margin-top: 2px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0; color: #0D3A6C; background: #E2EEF8; }
+:root[data-shell="uw"] .cv-badge.t-pro .cv-tier { color: #8A5A0C; background: #FBF0D9; }
+:root[data-shell="uw"].dark .cv-badge .cv-tier { color: var(--p-btn); background: color-mix(in srgb, var(--p-btn) 14%, transparent); }
+:root[data-shell="uw"].dark .cv-badge.t-pro .cv-tier { color: #F2C76B; background: color-mix(in srgb, #E0A526 16%, transparent); }
+:root[data-shell="uw"] .cv-badge .cv-bar { align-self: stretch; }
+:root[data-shell="uw"] .cv-badge-foot { align-self: stretch; }
+:root[data-shell="uw"] .cv-badge.is-compact .cv-badge-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+:root[data-shell="uw"] .cv-badge.is-compact .cv-tier { font-size: 10.5px; line-height: 1.3; padding: 3px 9px; border-radius: 10px; }
+:root[data-shell="uw"] .cv-badge-ic img { background: none !important; animation: none !important; border-radius: 0 !important; }
+:root[data-shell="uw"] .cv-badge .cv-tier { margin-bottom: auto; } :root[data-shell="uw"] .cv-badge .cv-bar { margin-top: 8px; }

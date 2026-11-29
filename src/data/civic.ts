@@ -103,7 +103,7 @@ export const REPORTS: CivicReport[] = [
   { id: "r1", wilaya: "16", cat: "eau", priority: "critique", status: "ouvert", titleFr: "Fuite canalisation Cité 5 Juillet", titleAr: "تسرب قناة الماء في حي 5 جويلية", descFr: "Fuite importante sur la conduite principale. L'eau coule en continu depuis 48 h devant le bloc 12.", place: "Cité 5 Juillet, Bab Ezzouar", ago: "il y a 3 h", confirmations: 214, author: "Samia Mansouri" },
   { id: "r2", wilaya: "16", cat: "voirie", priority: "elevee", status: "en_cours", titleFr: "Nid-de-poule boulevard de l'ALN", titleAr: "حفرة في شارع جيش التحرير", descFr: "Trou profond au niveau du carrefour. Plusieurs accidents évités de justesse cette semaine.", place: "Bd de l'ALN, Bab Ezzouar", ago: "hier", confirmations: 128, author: "Karim Benchikh" },
   { id: "r3", wilaya: "16", cat: "eclairage", priority: "moyenne", status: "ouvert", titleFr: "Lampadaires éteints rue des Frères Bouadou", titleAr: "أعمدة إنارة مطفأة", descFr: "Quatre lampadaires ne fonctionnent plus depuis une semaine, la rue est très sombre le soir.", place: "Rue des Frères Bouadou", ago: "il y a 2 j", confirmations: 23, author: "Amine Rezgui", authorId: "user-amine", mine: true },
-  { id: "r4", wilaya: "16", cat: "proprete", priority: "moyenne", status: "resolu", titleFr: "Dépôt sauvage derrière le marché", titleAr: "مزبلة عشوائية خلف السوق", descFr: "Sacs et gravats abandonnés. Enlevés par l'APC après le signalement, merci à tous !", place: "Marché de Bab Ezzouar", ago: "il y a 5 j", confirmations: 87, author: "Leïla Hamdi" },
+  { id: "r4", wilaya: "16", cat: "proprete", priority: "moyenne", status: "resolu", titleFr: "Dépôt sauvage derrière le marché", titleAr: "مزبلة عشوائية خلف السوق", descFr: "Sacs et gravats abandonnés. Enlevés par l'APC après le signalement, merci à tous !", place: "Marché de Bab Ezzouar", ago: "il y a 5 j", confirmations: 87, author: "Leïla Hamdi" },
   { id: "r5", wilaya: "16", cat: "securite", priority: "elevee", status: "ouvert", titleFr: "Plaque d'égout descellée près de l'école", titleAr: "غطاء بالوعة مفتوح قرب المدرسة", descFr: "La plaque bouge quand les voitures passent, dangereux pour les enfants à la sortie des classes.", place: "École Ibn Khaldoun, Kouba", ago: "il y a 6 h", confirmations: 61, author: "Yacine Ould" },
   { id: "r6", wilaya: "31", cat: "eau", priority: "critique", status: "ouvert", titleFr: "Fuite canalisation Hai El Yasmine", titleAr: "تسرب قناة الماء حي الياسمين", descFr: "Fuite importante sur conduite principale. Eau perdue en continu depuis 48 h.", place: "Hai El Yasmine, Oran", ago: "il y a 1 j", confirmations: 214, author: "Nadia Bouzid" },
   { id: "r7", wilaya: "31", cat: "voirie", priority: "elevee", status: "ouvert", titleFr: "Nid-de-poule av. Larbi Ben M'Hidi", titleAr: "حفرة في شارع العربي بن مهيدي", descFr: "Nid-de-poule profond au niveau du carrefour. Plusieurs accidents évités de justesse.", place: "Avenue Larbi Ben M'Hidi, Oran", ago: "il y a 2 j", confirmations: 128, author: "Rafik Kadi" },
@@ -137,8 +137,12 @@ export type BadgeMetric = "reports" | "actions" | "shares" | "confirmsGiven" | "
 export interface CivicBadge {
   id: string;
   name: string;
+  /** nom en arabe (maquette « Badges illustrés ») */
+  ar: string;
   subFr: string;
   descFr: string;
+  /** condition affichée dans la pastille : « Débutant · 1er signalement » */
+  reqFr: string;
   tier: "starter" | "pro";
   metric: BadgeMetric;
   goal: number;
@@ -146,16 +150,16 @@ export interface CivicBadge {
   icon: "hand" | "eye" | "handshake" | "hero" | "megaphone" | "radio" | "binoculars" | "check" | "flag" | "landmark";
 }
 export const CIVIC_BADGES: CivicBadge[] = [
-  { id: "b1", name: "Sahbi El Hay", subFr: "L'ami du quartier", descFr: "Ton 1er signalement dans ta ville.", tier: "starter", metric: "reports", goal: 1, xp: 50, icon: "hand" },
-  { id: "b2", name: "3in El Baladiya", subFr: "L'œil de la mairie", descFr: "10 signalements publiés. Rien ne t'échappe !", tier: "pro", metric: "reports", goal: 10, xp: 250, icon: "eye" },
-  { id: "b3", name: "Yed F'Yed", subFr: "Main dans la main", descFr: "Ta 1re action citoyenne sur le terrain.", tier: "starter", metric: "actions", goal: 1, xp: 50, icon: "handshake" },
-  { id: "b4", name: "Batal El Houma", subFr: "Héros du quartier", descFr: "5 actions citoyennes. Tu fais bouger ta ville !", tier: "pro", metric: "actions", goal: 5, xp: 250, icon: "hero" },
-  { id: "b5", name: "Hadra Mlih", subFr: "La bonne parole", descFr: "3 annonces officielles relayées.", tier: "starter", metric: "shares", goal: 3, xp: 50, icon: "megaphone" },
-  { id: "b6", name: "Radio Houma", subFr: "La voix du quartier", descFr: "25 annonces relayées : relais d'infos confirmé.", tier: "pro", metric: "shares", goal: 25, xp: 250, icon: "radio" },
-  { id: "b7", name: "3ayni 3liha", subFr: "J'ai l'œil dessus", descFr: "10 signalements confirmés. Merci !", tier: "starter", metric: "confirmsGiven", goal: 10, xp: 50, icon: "binoculars" },
-  { id: "b8", name: "Ness Sah", subFr: "Les gens sérieux", descFr: "100 confirmations pertinentes. Référence de confiance.", tier: "pro", metric: "confirmsGiven", goal: 100, xp: 250, icon: "check" },
-  { id: "b9", name: "Wled El Bled", subFr: "Enfant du pays", descFr: "7 jours actifs sur Smart City.", tier: "starter", metric: "days", goal: 7, xp: 50, icon: "flag" },
-  { id: "b10", name: "Khadem Bladou", subFr: "Au service de son pays", descFr: "30 jours actifs. Citoyen exemplaire.", tier: "pro", metric: "days", goal: 30, xp: 250, icon: "landmark" },
+  { id: "b1", name: "Sahbi El Hay", ar: "صاحبي الحي", subFr: "L'ami du quartier", descFr: "Ton 1er signalement dans ta ville.", reqFr: "1er signalement", tier: "starter", metric: "reports", goal: 1, xp: 50, icon: "hand" },
+  { id: "b2", name: "3in El Baladiya", ar: "عين البلدية", subFr: "L'œil de la mairie", descFr: "10 signalements publiés. Rien ne t'échappe !", reqFr: "10 signalements", tier: "pro", metric: "reports", goal: 10, xp: 250, icon: "eye" },
+  { id: "b3", name: "Yed F'Yed", ar: "يد في يد", subFr: "Main dans la main", descFr: "Ta 1re action citoyenne sur le terrain.", reqFr: "1re action sur le terrain", tier: "starter", metric: "actions", goal: 1, xp: 50, icon: "handshake" },
+  { id: "b4", name: "Batal El Houma", ar: "بطل الحومة", subFr: "Héros du quartier", descFr: "5 actions citoyennes. Tu fais bouger ta ville !", reqFr: "5 actions citoyennes", tier: "pro", metric: "actions", goal: 5, xp: 250, icon: "hero" },
+  { id: "b5", name: "Hadra Mlih", ar: "هضرة مليحة", subFr: "La bonne parole", descFr: "3 annonces officielles relayées.", reqFr: "3 annonces relayées", tier: "starter", metric: "shares", goal: 3, xp: 50, icon: "megaphone" },
+  { id: "b6", name: "Radio Houma", ar: "راديو الحومة", subFr: "La voix du quartier", descFr: "25 annonces relayées : relais d'infos confirmé.", reqFr: "25 annonces relayées", tier: "pro", metric: "shares", goal: 25, xp: 250, icon: "radio" },
+  { id: "b7", name: "3ayni 3liha", ar: "عيني عليها", subFr: "J'ai l'œil dessus", descFr: "10 signalements confirmés. Merci !", reqFr: "10 confirmations", tier: "starter", metric: "confirmsGiven", goal: 10, xp: 50, icon: "binoculars" },
+  { id: "b8", name: "Ness Sah", ar: "ناس صح", subFr: "Les gens sérieux", descFr: "100 confirmations pertinentes. Référence de confiance.", reqFr: "100 confirmations", tier: "pro", metric: "confirmsGiven", goal: 100, xp: 250, icon: "check" },
+  { id: "b9", name: "Wled El Bled", ar: "ولاد البلاد", subFr: "Enfant du pays", descFr: "7 jours actifs sur Smart City.", reqFr: "7 jours actifs", tier: "starter", metric: "days", goal: 7, xp: 50, icon: "flag" },
+  { id: "b10", name: "Khadem Bladou", ar: "خادم بلادو", subFr: "Au service de son pays", descFr: "30 jours actifs. Citoyen exemplaire.", reqFr: "30 jours actifs", tier: "pro", metric: "days", goal: 30, xp: 250, icon: "landmark" },
 ];
 
 /* ---------- Citoyens classés (points de leurs signalements uniquement) ---------- */
