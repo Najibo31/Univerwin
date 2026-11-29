@@ -269,11 +269,14 @@ export const ScreenFeed: React.FC = () => {
 
                   {/* Photos : une grande, ou une galerie */}
                   {post.images && post.images.length > 0 && (
-                    <div className={`ln-media n-${Math.min(post.images.length, 3)}`}>
-                      {post.images.slice(0, 3).map((src, k) => (
-                        <img key={k} src={src} alt="" loading="lazy" />
+                    <Link to={`/post/${post.id}`} className={`ln-media n-${Math.min(post.images.length, 4)}`} aria-label={isAr ? "عرض الصور" : "Voir les photos"}>
+                      {post.images.slice(0, 4).map((src, k) => (
+                        <span key={k} className="ln-mi">
+                          <img src={src} alt="" loading="lazy" />
+                          {k === 3 && post.images!.length > 4 && <b className="ln-more">+{post.images!.length - 4}</b>}
+                        </span>
                       ))}
-                    </div>
+                    </Link>
                   )}
 
                   {/* Vidéo courte */}

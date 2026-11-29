@@ -3323,3 +3323,16 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 :root[data-shell="uw"] .cv-badge.is-compact .cv-tier { font-size: 10.5px; line-height: 1.3; padding: 3px 9px; border-radius: 10px; }
 :root[data-shell="uw"] .cv-badge-ic img { background: none !important; animation: none !important; border-radius: 0 !important; }
 :root[data-shell="uw"] .cv-badge .cv-tier { margin-bottom: auto; } :root[data-shell="uw"] .cv-badge .cv-bar { margin-top: 8px; }
+
+/* ---------- Fil : photos multiples en galerie nette (29/11) ----------
+   Un cadre aux proportions fixes (16/10), découpé en cases égales, sans trous :
+   1 photo pleine largeur · 2 côte à côte · 3 = une grande + deux empilées · 4 et plus = grille 2×2 (« +N » sur la dernière). */
+:root[data-shell="uw"] .ln-media { display: grid; gap: 3px; margin: 2px 0 12px; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; grid-template-columns: 1fr; grid-template-rows: 1fr; }
+:root[data-shell="uw"] .ln-media.n-2 { grid-template-columns: 1fr 1fr; }
+:root[data-shell="uw"] .ln-media.n-3 { grid-template-columns: 3fr 2fr; grid-template-rows: 1fr 1fr; }
+:root[data-shell="uw"] .ln-media.n-3 > .ln-mi:first-child { grid-row: 1 / span 2; }
+:root[data-shell="uw"] .ln-media.n-4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.ln-mi { position: relative; display: block; min-width: 0; min-height: 0; overflow: hidden; background: var(--p-soft); }
+:root[data-shell="uw"] .ln-media .ln-mi img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-fit: cover; border-radius: 0 !important; margin: 0; }
+.ln-more { position: absolute; inset: 0; display: grid; place-items: center; font-size: 26px; font-weight: 800; color: #FFFFFF; background: rgba(4, 12, 28, 0.5); }
+@media (max-width: 767px) { :root[data-shell="uw"] .ln-media { border-radius: 14px; } }
