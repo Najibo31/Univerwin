@@ -3397,3 +3397,31 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
   .ck-sheet-ov.is-float { padding: 12px 10px; }
   .ck-sheet-ov.is-float .ck-sheet { max-height: calc(100dvh - 24px); border-radius: 22px; }
 }
+
+/* =====================================================================
+   COHÉRENCE D'AFFICHAGE (30/11)
+   ===================================================================== */
+/* 1 · Missions spéciales : la ligne du bas d'une mission (visages + « Participer »)
+   n'est pas la grille des raccourcis : le bouton garde sa taille naturelle, à droite. */
+.sm-list li .sm-foot { display: flex !important; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.sm-list li .sm-go { flex: none; width: auto; padding: 0 10px 0 12px; }
+.sm-list li .sm-faces { min-width: 0; }
+
+/* 2 · Menu latéral : le fil de couleur de la rubrique active est posé à l'intérieur
+   de la pastille (plus collé au bord arrondi), menu ouvert comme replié. */
+.ck-lnav .uw-nb.is-active::before { left: 5px !important; width: 3px; height: 18px; margin-top: -9px; border-radius: 3px !important; }
+[dir="rtl"] .ck-lnav .uw-nb.is-active::before { left: auto !important; right: 5px !important; }
+.uw-lnav.is-collapsed .uw-nb.is-active::before, .ck-lnav.is-collapsed .uw-nb.is-active::before { left: 3px !important; height: 16px; margin-top: -8px; }
+[dir="rtl"] .uw-lnav.is-collapsed .uw-nb.is-active::before { left: auto !important; right: 3px !important; }
+
+/* 3 · Icônes dans les boutons pleins et les états actifs : elles prennent la couleur du texte.
+   Toutes les icônes du site étaient forcées en bleu : sur un fond bleu (onglet actif, puce choisie,
+   bouton plein) elles disparaissaient. :where() garde la règle faible, les icônes volontairement
+   colorées (catégories, trophée…) restent comme elles sont. */
+:where(:root[data-shell="uw"]) :where(
+  [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], .is-on, .is-active,
+  .ck-chip, .ck-btn, .uw-btn, .uw-fbtn, .uw-pubbtn, .sm-go, .ln-take, .ln-ghost, .ln-go, .ln-filter,
+  .cv-cta, .cv-chips button, .cv-join, .cv-share, .gd-acts button, .ps-aud button,
+  .ln-tabs button, .cv-tabs button, .uw-scope button, .ck-dset-lang button, .ck-srch-go, .wl-btn,
+  .mk-qty button, .ck-head-btn, .bn-item, [class~="text-white"], [class*="text-\[#fff"], [class*="text-\[#FFF"]
+) svg.lucide { color: currentColor !important; }
