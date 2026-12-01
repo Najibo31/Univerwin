@@ -94,4 +94,3 @@ export function useEspace(): EspaceState {
   return useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, () => state, () => state);
 }
 export const uid = (p = "") => p + Math.random().toString(36).slice(2, 8).toUpperCase();
-export const DAY_MS = DAY;

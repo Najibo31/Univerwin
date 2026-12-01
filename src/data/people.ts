@@ -23,9 +23,3 @@ export const PEOPLE: Person[] = [
   { id: "p-amina", name: "Amina Zerrouki", initials: "AZ", wilaya: "Alger", levelNumber: 2, bio: "Toujours au courant des nouveautés", mutual: 7, hue: "#F43F5E" },
 ];
 
-export const LEVEL_TITLES: Record<number, string> = {
-  1: "Jar",
-  2: "Weld el Houma",
-  3: "Sahb el Kelma",
-  4: "Kbir el Houma",
-};

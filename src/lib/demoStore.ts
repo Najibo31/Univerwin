@@ -68,7 +68,6 @@ export function setDemo(fn: (s: DemoState) => Partial<DemoState>) {
   state = { ...state, ...fn(state) };
   emit();
 }
-export function getDemo() { return state; }
 export function useDemo<T>(sel: (s: DemoState) => T): T {
   return useSyncExternalStore(
     (cb) => { subs.add(cb); return () => subs.delete(cb); },

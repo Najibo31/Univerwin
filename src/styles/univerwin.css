@@ -544,10 +544,10 @@
 /* ---------- Socle commun des deux modes (typo, formes) ----------
    Les couleurs sont dans le bloc « PALETTE NUIT D'ALGER » plus bas (19/11 : Lagune supprimée). */
 :root[data-shell="uw"][data-style="patrimoine"][data-theme]:not(.dark) {
-  --p-display: "Alexandria", "Readex Pro", sans-serif; --p-hw: 700;
+  --p-display: var(--ck-f-title); --p-hw: 700;
 }
 :root[data-shell="uw"][data-style="patrimoine"][data-theme].dark {
-  --p-display: "Alexandria", "Readex Pro", sans-serif; --p-hw: 700;
+  --p-display: var(--ck-f-title); --p-hw: 700;
 }
 /* ---------- Marque écrite « chakayen? » ---------- */
 .ck-link { display: inline-flex; align-items: center; border-radius: 10px; }
@@ -780,10 +780,10 @@
 .dark .ln-stub { color: #2A1206; }
 .ln-tbody { flex: 1; min-width: 0; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
 .ln-biz { font-size: 13px; font-weight: 700; color: var(--p-ink); }
-.ln-price { display: flex; align-items: baseline; gap: 8px; font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 17px; }
+.ln-price { display: flex; align-items: baseline; gap: 8px; font-family: var(--ck-f-accent); font-weight: 700; font-size: 17px; }
 .ln-price s { font-size: 12px; font-weight: 400; color: var(--p-ink3); }
 .ln-gain { font-size: 11px; color: var(--p-ink2); }
-.ln-gain b { color: var(--p-ink); font-family: "IBM Plex Mono", monospace; }
+.ln-gain b { color: var(--p-ink); font-family: var(--ck-f-accent); }
 .ln-tact { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
 .ln-ghost, .ln-take { min-height: 32px; padding: 0 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700; }
 .ln-ghost { border: 1px solid color-mix(in srgb, var(--k-deal) 50%, transparent); color: var(--k-deal); }
@@ -940,7 +940,7 @@
 .sm-list li { padding: 12px; border-radius: 14px; background: var(--p-soft); animation: ckRise 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .sm-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .sm-row b { font-size: 13.5px; line-height: 1.35; color: var(--p-ink); }
-.sm-rw { flex: none; font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 13px; color: var(--uw-ok); }
+.sm-rw { flex: none; font-family: var(--ck-f-accent); font-weight: 700; font-size: 13px; color: var(--uw-ok); }
 .sm-meta { display: flex; gap: 12px; margin: 6px 0 8px; font-size: 11.5px; color: var(--p-ink3); }
 .sm-meta span { display: inline-flex; align-items: center; gap: 4px; }
 .sm-meta svg.lucide { color: currentColor !important; }
@@ -1235,7 +1235,7 @@ body:has(.ck-modal) .sm-dock, body:has(.ck-drawer) .sm-dock { display: none; }
 .ck-hello-t b { color: var(--p-btn); }
 .dark .ck-hello-t b { color: var(--p-orn); }
 .ck-hello-d { font-size: 13px; color: var(--p-ink3); text-transform: capitalize; }
-.ck-hello-pts { margin-inline-start: auto; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--p-soft); color: var(--p-ink); }
+.ck-hello-pts { margin-inline-start: auto; font-family: var(--ck-f-accent); font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--p-soft); color: var(--p-ink); }
 @keyframes ckWave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-8deg); } }
 .ck-wave { display: inline-block; margin-inline-start: 6px; transform-origin: 70% 80%; animation: ckWave 2.8s ease-in-out 0.6s 2; }
 /* =====================================================================
@@ -1365,7 +1365,7 @@ body:has(.ck-modal) .sm-dock, body:has(.ck-drawer) .sm-dock { display: none; }
 .sm-twinkle svg.lucide { color: currentColor !important; }
 .sm-teaser { display: flex; align-items: center; gap: 6px; margin: -2px 0 12px; font-size: 13px; color: var(--p-ink2); }
 .sm-teaser svg.lucide { color: var(--p-gold) !important; }
-.sm-teaser b { color: var(--uw-ok); font-family: "IBM Plex Mono", monospace; }
+.sm-teaser b { color: var(--uw-ok); font-family: var(--ck-f-accent); }
 
 .sm-list li { position: relative; overflow: hidden; transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s; }
 @media (hover: hover) { .sm-list li:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -16px rgba(0, 0, 0, 0.4); } }
@@ -1562,9 +1562,9 @@ body:has(.ck-modal) .sm-dock, body:has(.ck-drawer) .sm-dock { display: none; }
 :root[data-shell="uw"][data-ck-pal][data-theme].dark .uw-center :is(.gasra-card-glass, .bg-gasra-surface):not(.uw-box):not(.uw-comp):not(.ln-card) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07) !important; }
 
 /* 6 — accroche en arabe (ou en français quand le site est en arabe) au-dessus des titres */
-.ck-eyebrow { width: fit-content; margin: 0 0 -10px; padding: 0 4px; font-family: "Noto Kufi Arabic", "Readex Pro", sans-serif; font-size: 13.5px; font-weight: 500; color: color-mix(in srgb, var(--p-btn) 75%, var(--p-ink)); }
+.ck-eyebrow { width: fit-content; margin: 0 0 -10px; padding: 0 4px; font-family: var(--ck-f-title); font-size: 13.5px; font-weight: 500; color: color-mix(in srgb, var(--p-btn) 75%, var(--p-ink)); }
 .dark .ck-eyebrow { color: var(--ck-g1); }
-.ck-eyebrow[lang="fr"] { font-family: "Alexandria", "Readex Pro", sans-serif; }
+.ck-eyebrow[lang="fr"] { font-family: var(--ck-f-title); }
 .ck-eyebrow-feed { margin-bottom: -14px; }
 .ck-page > .ck-eyebrow { margin: 6px 12px -2px; }
 @media (min-width: 640px) { .ck-page > .ck-eyebrow { margin: 10px 20px -6px; } }
@@ -1616,7 +1616,7 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 .wl-card { color: #FFFFFF; }
 .wl-crescent { position: absolute; top: -50px; inset-inline-end: -40px; width: 220px; height: 220px; border-radius: 50%; box-shadow: inset -28px 10px 0 0 rgba(255, 255, 255, 0.10); pointer-events: none; }
 .wl-eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.75; }
-.wl-eyebrow-ar { font-family: "Noto Kufi Arabic", sans-serif; font-size: 12px; opacity: 0.6; }
+.wl-eyebrow-ar { font-family: var(--ck-f-title); font-size: 12px; opacity: 0.6; }
 .wl-bal { font-family: var(--p-display); font-size: clamp(44px, 9vw, 60px); font-weight: 700; line-height: 1; letter-spacing: -0.02em; background: linear-gradient(100deg, #FFFFFF 30%, var(--p-orn) 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .wl-cap { position: relative; display: block; height: 5px; margin-top: 8px; border-radius: 5px; background: rgba(255, 255, 255, 0.16); overflow: hidden; }
 .wl-cap i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.7), var(--p-gold)); }
@@ -1633,7 +1633,7 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 .wl-col small { font-size: 11px; color: var(--p-ink3); }
 @keyframes wlGrow { from { transform: scaleY(0); } }
 .wl-bar { position: relative; width: 100%; max-width: 28px; border-radius: 8px 8px 4px 4px; background: linear-gradient(180deg, var(--ck-g1), color-mix(in srgb, var(--p-btn) 55%, transparent)); transform-origin: bottom; animation: wlGrow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; transition: filter 0.2s; }
-.wl-bar em { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-style: normal; font-size: 10.5px; font-weight: 700; font-family: "IBM Plex Mono", monospace; color: var(--p-ink2); opacity: 0; transition: opacity 0.2s; }
+.wl-bar em { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); font-style: normal; font-size: 10.5px; font-weight: 700; font-family: var(--ck-f-accent); color: var(--p-ink2); opacity: 0; transition: opacity 0.2s; }
 .wl-col:hover .wl-bar { filter: brightness(1.15); }
 .wl-col:hover .wl-bar em { opacity: 1; }
 .wl-method { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: var(--p-soft); }
@@ -1643,7 +1643,7 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 .wl-txi.is-in { color: var(--uw-ok); background: color-mix(in srgb, var(--uw-ok) 14%, transparent); }
 .wl-txi.is-out { color: var(--p-gold); background: color-mix(in srgb, var(--p-gold) 12%, transparent); }
 .wl-txi svg.lucide { color: currentColor !important; }
-.wl-txa { flex: none; font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 13.5px; color: var(--p-ink); }
+.wl-txa { flex: none; font-family: var(--ck-f-accent); font-weight: 700; font-size: 13.5px; color: var(--p-ink); }
 .wl-txa.is-in { color: var(--uw-ok); }
 
 /* ---------- Marketplace : panier, produit de la semaine ---------- */
@@ -1660,7 +1660,7 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 .mk-qty { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 3px; border-radius: 999px; background: var(--p-surface); }
 .mk-qty button { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--p-ink); }
 .mk-qty button:hover { background: var(--p-soft); }
-.mk-qty b { min-width: 16px; text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 13px; color: var(--p-ink); }
+.mk-qty b { min-width: 16px; text-align: center; font-family: var(--ck-f-accent); font-size: 13px; color: var(--p-ink); }
 
 /* ---------- Mes commandes ---------- */
 .od-state { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
@@ -1961,18 +1961,6 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 .dark .mk-info svg.lucide:not(.mk-star) { color: var(--ck-g1); }
 
 /* ═══════════ STUDIO DE PUBLICATION (reprise UniverWin) ═══════════ */
-.ps-ov { position: fixed; inset: 0; z-index: 88; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0, 0, 0, 0.55); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-.ps-ov[data-anim="open"] { animation: ckFadeIn 0.2s ease-out both; }
-.ps-ov[data-anim="closing"] { animation: ckFadeOut 0.22s ease-in both; pointer-events: none; }
-.ps-ov[data-anim="open"] .ps-dialog { animation: ckPopIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1) both; }
-.ps-ov[data-anim="closing"] .ps-dialog { animation: ckPopOut 0.2s ease-in both; }
-.ps-dialog { position: relative; display: flex; flex-direction: column; width: min(1040px, 100%); height: min(92dvh, 880px); overflow: hidden; border-radius: 28px; background: var(--p-surface); box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.6); isolation: isolate; }
-.ps-dialog::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 5; background: conic-gradient(from var(--ck-ga), transparent 0deg 210deg, var(--ck-g1) 300deg, var(--ck-g2) 330deg, transparent 355deg); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: ckGlowSpin 10s linear infinite; }
-@media (max-width: 640px) {
-  .ps-ov { padding: 0; }
-  .ps-dialog { width: 100%; height: 100dvh; border-radius: 0; }
-  .ps-ov[data-anim="open"] .ps-dialog { animation: ckSheetIn 0.32s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
-}
 .ps-x { position: absolute; z-index: 6; top: 14px; inset-inline-end: 14px; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; color: var(--p-ink2); background: var(--p-soft); }
 .ps-x:hover { color: var(--p-ink); }
 .ps-head { flex: none; padding: 18px 22px 12px; border-bottom: 1px solid var(--uw-line); }
@@ -2050,7 +2038,7 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 .ps-pts b { color: var(--uw-ok); }
 .ps-pub { min-width: 120px; }
 @media (max-width: 480px) { .ps-aud { width: 100%; justify-content: space-between; } .ps-go { width: 100%; } .ps-pub { flex: 1; } }
-@media (prefers-reduced-motion: reduce) { .ps-dialog::after, .ps-live i { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .ps-live i { animation: none; } }
 
 /* ═══════════ FOND « ROUTE INFINIE » (une teinte par palette) ═══════════
    Que de la couleur (aucun trait). Le point lointain est en bas de l'écran
@@ -2241,7 +2229,7 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 .ck-comp .ck-cg-fold:hover { background: color-mix(in srgb, var(--p-ink) 8%, transparent); }
 .ck-cg-line { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 1.35; color: var(--p-ink3); }
 .ck-cg-t b { font-weight: 700; color: var(--p-gold); }
-.ck-cg-ar { font-family: "Noto Kufi Arabic", "Readex Pro", sans-serif; color: color-mix(in srgb, var(--p-gold) 80%, var(--p-ink2)); }
+.ck-cg-ar { font-family: var(--ck-f-title); color: color-mix(in srgb, var(--p-gold) 80%, var(--p-ink2)); }
 .ck-cg-ar[lang="fr"] { font-family: inherit; }
 .ck-cg-sep { margin: 0 6px; opacity: 0.6; }
 .ck-cg-t .ck-wave { margin-inline-start: 4px; font-size: 12px; }
@@ -2249,7 +2237,7 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 @keyframes ckHintIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .ck-cg-open { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .ck-cg-open .ck-cg-line { padding: 2px 4px 0; }
-.ck-cg-pts { flex: none; align-self: center; display: inline-flex; align-items: baseline; gap: 3px; padding: 6px 10px; border-radius: 999px; font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 700; color: var(--p-ink); background: color-mix(in srgb, var(--p-gold) 12%, var(--p-soft)); }
+.ck-cg-pts { flex: none; align-self: center; display: inline-flex; align-items: baseline; gap: 3px; padding: 6px 10px; border-radius: 999px; font-family: var(--ck-f-accent); font-size: 12.5px; font-weight: 700; color: var(--p-ink); background: color-mix(in srgb, var(--p-gold) 12%, var(--p-soft)); }
 .ck-cg-pts small { font-size: 10.5px; font-weight: 600; color: var(--p-ink3); }
 :root[data-shell="uw"] .uw-comp.ck-comp.is-folded { border-radius: 999px !important; padding: 6px !important; }
 :root[data-shell="uw"] .uw-comp.ck-comp.is-folded .uw-ctop { gap: 8px; align-items: center; }
@@ -2302,8 +2290,8 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 @media all { /* (18/11) étendu à l'ordinateur */
   .ck-hov, .ck-drawer-ov { background: transparent !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
   /* le fond de la fenêtre ne doit pas s'estomper (sinon le flou n'apparaît qu'à la fin) : le halo a son propre fondu */
-  .ck-modal.ck-hov[data-anim="open"], .ps-ov.ck-hov[data-anim="open"], .ck-sheet-ov.ck-hov[data-anim="open"] { animation: none !important; }
-  .ck-modal.ck-hov[data-anim="closing"], .ps-ov.ck-hov[data-anim="closing"], .ck-sheet-ov.ck-hov[data-anim="closing"] { animation: none !important; }
+  .ck-modal.ck-hov[data-anim="open"], .ck-sheet-ov.ck-hov[data-anim="open"] { animation: none !important; }
+  .ck-modal.ck-hov[data-anim="closing"], .ck-sheet-ov.ck-hov[data-anim="closing"] { animation: none !important; }
   /* la fenêtre des missions spéciales passe au-dessus de la barre du bas */
   .sm-dock.is-open { z-index: 72; }
 }
@@ -2740,7 +2728,6 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 :root[data-shell="uw"] :is(a, button):hover > .uw-i > svg.lucide { animation: none !important; }
 
 /* (19/11) barre du bas : la recherche ressemble aux autres boutons (icône + libellé, sans pastille orange) */
-.bn-item.bn-search-it { background: none; border: 0; padding: 0; cursor: pointer; font-family: inherit; }
 :root[data-shell="uw"].dark .uw-nb:not(.is-active):hover { transform: translateY(-1px) !important; }
 
 /* (19/11) en-tête : [Publier]  chakayen?  [Messages][Notifications] — colonnes latérales égales pour garder le nom centré */
@@ -2873,7 +2860,6 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 .cv-brow > * { scroll-snap-align: start; }
 .cv-badge { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 12px; border-radius: 16px; background: var(--p-surface); border: 1px solid var(--uw-line); }
 .cv-badge.is-compact { flex: none; width: 150px; }
-.cv-badge-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
 .cv-badge-ic { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--p-btn); background: color-mix(in srgb, var(--p-btn) 13%, transparent); }
 .cv-badge.t-pro .cv-badge-ic { color: var(--p-gold); background: color-mix(in srgb, var(--p-gold) 14%, transparent); }
 .cv-badge.is-locked .cv-badge-ic { filter: grayscale(0.85); opacity: 0.6; }
@@ -3058,14 +3044,6 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
    pour tout voir d'un coup d'œil.
    ===================================================================== */
 @media (max-width: 640px) {
-  .ps-ov { padding: calc(12px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom)) !important; align-items: center !important; }
-  .ps-dialog {
-    width: 100% !important; height: auto !important;
-    max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
-    border-radius: 24px !important;
-  }
-  .ps-ov[data-anim="open"] .ps-dialog { animation: ckPopIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1) both !important; }
-  .ps-ov[data-anim="closing"] .ps-dialog { animation: ckPopOut 0.2s ease-in both !important; }
   .ps-x { top: 10px; inset-inline-end: 10px; width: 32px; height: 32px; border-radius: 10px; }
   .ps-head { padding: 12px 14px 8px; }
   .ps-head h2 { font-size: 16px; }
@@ -3104,10 +3082,6 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
   .ps-pin { inset-inline-start: 11px; width: 15px; height: 15px; }
 }
 /* (19/11) la fenêtre de publication ne prend plus tout l'écran : environ les trois quarts, centrée */
-@media (max-width: 640px) {
-  .ps-ov { padding: 16px 18px !important; }
-  .ps-dialog { max-height: min(76dvh, 620px) !important; border-radius: 22px !important; }
-}
 
 /* =====================================================================
    (19/11) MESSAGERIE — interface de vraie messagerie
@@ -3310,7 +3284,7 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 .cv-badge-ic img { width: 100%; height: 100%; display: block; }
 :root[data-shell="uw"] .cv-badge.is-locked .cv-badge-ic { filter: grayscale(1); opacity: 0.5; }
 :root[data-shell="uw"] .cv-badge b { font-size: 15px; font-weight: 800; }
-.cv-badge-ar { font-family: "Readex Pro", "Noto Kufi Arabic", sans-serif; font-size: 12px; color: var(--p-btn); }
+.cv-badge-ar { font-family: var(--ck-f-text); font-size: 12px; color: var(--p-btn); }
 .cv-badge-sub { font-size: 12px; font-weight: 600; color: var(--p-gold); }
 :root[data-shell="uw"] .cv-badge small { font-size: 12px; line-height: 1.45; color: var(--p-ink2); min-height: 3em; }
 :root[data-shell="uw"] .cv-badge .cv-tier { margin-top: 2px; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; letter-spacing: 0; color: #0D3A6C; background: #E2EEF8; }
@@ -3433,3 +3407,39 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
   .ln-tabs button, .cv-tabs button, .uw-scope button, .ck-dset-lang button, .ck-srch-go, .wl-btn,
   .mk-qty button, .ck-head-btn, .bn-item, [class~="text-white"], [class*="text-\[#fff"], [class*="text-\[#FFF"]
 ) svg.lucide { color: currentColor !important; }
+
+/* ---------- Emojis (01/12) : fond toujours transparent, l'emoji entier dans son cadre ----------
+   Les images du fil reçoivent un fond gris pendant leur chargement : pas les emojis.
+   La palette n'a plus de pastilles grises derrière nos emojis DZ (seulement au survol). */
+:root[data-shell="uw"] img:is(.ck-ei), :root[data-shell="uw"] :is(.ck-ep, .ck-dzbar, .ck-etext) img { background: none !important; border-radius: 0 !important; object-fit: contain; }
+.ck-ep-grid.is-dz button { background: transparent; }
+.ck-ep-grid.is-dz button:hover, .ck-ep-grid button:hover, .ck-dzbar button:hover { background: color-mix(in srgb, var(--p-ink) 6%, transparent); }
+.ck-ep-grid img { width: 80%; height: 80%; object-fit: contain; }
+
+/* =====================================================================
+   TYPOGRAPHIE (01/12) — polices servies par le site (src/styles/fonts.ts)
+                 latin          arabe
+   · titres  :  Alexandria  ·  El Messiri   (Alexandria chargée en latin seulement)
+   · texte   :  Readex Pro  ·  Readex Pro   (publications : épaisseur inchangée)
+   · accents :  Rubik       ·  Rubik        (prix, points, montants, badges, boutons, compteurs)
+   · logo    :  Syne        ·  Lalezar      (inchangé)
+   ===================================================================== */
+:root {
+  --ck-f-title: "Alexandria", "El Messiri", "Readex Pro", system-ui, sans-serif;
+  --ck-f-text: "Readex Pro", "Noto Sans Tifinagh", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ck-f-accent: "Rubik", "Readex Pro", system-ui, sans-serif;
+}
+:root[data-shell="uw"], :root[data-shell="uw"][data-style] {
+  --font-sans: var(--ck-f-text); --font-ui: var(--ck-f-text);
+  --font-display: var(--ck-f-title); --font-titles: var(--ck-f-title); --p-display: var(--ck-f-title);
+  --font-mono: var(--ck-f-accent); --font-pixel: var(--ck-f-accent);
+}
+:root[data-shell="uw"] body { font-family: var(--ck-f-text); }
+/* accents : chiffres et actions */
+:root[data-shell="uw"] :is(
+  .ck-btn, .es-btn, .uw-btn, .uw-pubbtn, .uw-fbtn, .cv-cta, .sm-go, .ln-take, .ln-ghost, .ln-go, .wl-btn, .es-mbtn,
+  .mk-price, .mk-old, .mk-off, .sm-rw, .gasra-money, .ps-pts, .cv-pts, .cv-xp, .cv-tier, .cv-hpts, .ck-cg-pts,
+  .uw-cnt, .bn-badge, .ck-head-dot, .es-kpi b, .es-big, .uw-n, .es-pill, .ln-price, .wl-amt, .es-code
+) { font-family: var(--ck-f-accent); }
+:root[data-shell="uw"] :is(.mk-price, .sm-rw, .gasra-money, .uw-n, .es-kpi b, .es-big, .font-mono) { font-variant-numeric: tabular-nums; }
+.ck-langm.is-fixed { position: fixed; z-index: 120; inset: auto; }

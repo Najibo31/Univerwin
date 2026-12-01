@@ -1,5 +1,6 @@
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
+import './styles/fonts';
 import './index.css';
 import './styles/verre.css';
 import './styles/patrimoine.css';

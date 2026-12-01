@@ -6,7 +6,6 @@ import type { Post } from "../data/mockData";
  */
 export type DraftKind = "text" | "photo" | "deal" | "poll" | "event";
 
-export const DRAFT_KINDS: DraftKind[] = ["text", "photo", "deal", "poll", "event"];
 
 export const AUDIENCES = ["Mon quartier", "Ma wilaya", "Toute l'Algérie"] as const;
 export type Audience = (typeof AUDIENCES)[number];

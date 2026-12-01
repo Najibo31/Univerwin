@@ -424,7 +424,6 @@ export const MyData: React.FC = () => {
   );
 };
 
-export const sectorName = (id: string, isAr: boolean) => { const s = SECTORS.find((x) => x.id === id); return s ? (isAr ? s.ar : s.fr) : id; };
 export { Check, MapPin, XIcon };
 
 /* ---------- Filtre en pastille avec menu (« Type  Institutions et lieux ▾ ») ---------- */

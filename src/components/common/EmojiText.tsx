@@ -1,11 +1,11 @@
 import React from "react";
-import { BASE_BY_KEY, CUSTOM_BY_CODE, baseSrc, customSrc, emojiKey } from "../../data/emojiSet";
+import { BASE_BY_KEY, CUSTOM_BY_CODE, baseSrc, customSrc, emojiKey, twemojiFile } from "../../data/emojiSet";
 
 /**
  * Affiche un texte en remplaçant :
  *  - les codes « :code: » des emojis maison par leur dessin ;
- *  - les emojis Unicode que nous avons redessinés par notre version (même rendu sur Android, iPhone et ordinateur).
- * Un emoji que nous n'avons pas redessiné reste l'emoji natif de l'appareil.
+ *  - tous les emojis Unicode par notre version (même rendu sur Android, iPhone et ordinateur),
+ *    variantes de couleur de peau comprises ; si un fichier manque, l'emoji natif de l'appareil reprend la main.
  * Un message fait seulement de 1 à 3 emojis s'affiche en grand.
  */
 const seg: { segment(s: string): Iterable<{ segment: string }> } | null =
@@ -25,7 +25,7 @@ export function parseEmojiText(text: string): Part[] {
     for (const g of graphemes(c)) {
       const hit = BASE_BY_KEY[emojiKey(g)];
       if (hit) out.push({ t: "img", src: baseSrc(hit.file), alt: g });
-      else if (isEmojiLike(g)) out.push({ t: "img", src: "", alt: g, native: g });
+      else if (isEmojiLike(g)) out.push({ t: "img", src: baseSrc(twemojiFile(g)), alt: g, native: g });
       else push(g);
     }
   }
@@ -41,8 +41,8 @@ export const EmojiText: React.FC<{ text: string; className?: string; bigAlone?: 
     <span className={`ck-etext ${big ? "is-big" : ""} ${className}`}>
       {parts.map((p, i) =>
         p.t === "txt" ? <React.Fragment key={i}>{p.v}</React.Fragment>
-        : p.native ? <span key={i} className="ck-enative">{p.native}</span>
-        : <img key={i} src={p.src} alt={p.alt} title={p.alt} className="ck-ei" draggable={false} />
+        : <img key={i} src={p.src} alt={p.alt} title={p.alt} className="ck-ei" draggable={false}
+            onError={p.native ? (e) => { const s = document.createElement("span"); s.className = "ck-enative"; s.textContent = p.native!; e.currentTarget.replaceWith(s); } : undefined} />
       )}
     </span>
   );

@@ -93,7 +93,7 @@
 .es-count { font-size: 14px; color: var(--p-ink); }
 .es-ac { color: var(--es-ac); }
 .es-break { word-break: break-all; }
-.es-code { font-family: ui-monospace, monospace; font-size: 22px; font-weight: 800; letter-spacing: .12em; color: var(--p-ink); }
+.es-code { font-family: var(--ck-f-accent); font-size: 22px; font-weight: 800; letter-spacing: .12em; color: var(--p-ink); }
 .es-dot { flex: none; width: 10px; height: 10px; border-radius: 99px; }
 
 .es-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -223,7 +223,6 @@ textarea.es-input { padding: 9px 12px; resize: vertical; }
 .es-bar span { height: 100%; background: var(--es-ac); }
 .es-copy { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; background: var(--p-soft); font-size: 12.5px; }
 .es-copy code { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.es-tpl { padding: 12px 14px; border-radius: 12px; background: var(--p-soft); font-size: 14px; line-height: 1.55; color: var(--p-ink); }
 .es-dash { padding: 22px; border-radius: 14px; border: 1px dashed var(--uw-line); text-align: center; font-size: 13px; color: var(--p-ink3); }
 .es-contract { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--p-soft); font-size: 13px; color: var(--p-ink2); display: flex; flex-direction: column; gap: 6px; }
 .es-sign { align-self: flex-start; padding: 4px 12px; border-bottom: 1px solid var(--uw-line); font-family: "Segoe Script", "Brush Script MT", cursive; font-size: 22px; color: var(--p-ink); }
@@ -272,8 +271,6 @@ textarea.es-input { padding: 9px 12px; resize: vertical; }
 .es-slot { display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: 12px; border: 1px dashed var(--uw-line); font-size: 12.5px; color: var(--p-ink2); text-align: start; }
 .es-slot.is-full { border-style: solid; border-color: color-mix(in srgb, var(--uw-ok) 60%, transparent); color: var(--uw-ok); }
 .es-group { display: flex; flex-direction: column; gap: 4px; }
-.es-group-h { margin-top: 6px; font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--es-ac); }
-.es-group-h em { font-style: normal; color: var(--p-ink3); }
 .es-faq { display: flex; flex-direction: column; gap: 6px; }
 .es-faq > div { border-radius: 12px; background: var(--p-soft); }
 .es-faq button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; font-size: 13.5px; font-weight: 600; color: var(--p-ink); text-align: start; }

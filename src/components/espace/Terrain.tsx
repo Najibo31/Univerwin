@@ -244,5 +244,4 @@ export const AmbassadeurSpace: React.FC<{ mandat: Mandat; sec: string; base: str
   );
 };
 
-export const sectorZones = zonesOf;
 export { Send };

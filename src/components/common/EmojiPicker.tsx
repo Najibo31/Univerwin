@@ -38,7 +38,7 @@ export const EmojiPicker: React.FC<{ open: boolean; onClose: () => void; onPick:
 
   const needle = q.trim().toLowerCase();
   const custom = CUSTOM_EMOJIS.filter((e) => !needle || (e.fr + " " + e.ar + " " + e.keys + " " + e.code).toLowerCase().includes(needle));
-  const base = BASE_EMOJIS.filter((e) => !needle || e.fr.toLowerCase().includes(needle));
+  const base = BASE_EMOJIS.filter((e) => !needle || (e.fr + " " + (e.en || "")).toLowerCase().includes(needle));
   const byCat = useMemo(() => EMOJI_CATS.map((c) => ({ ...c, list: base.filter((e) => e.cat === c.id) })).filter((c) => c.list.length), [base]);
 
   const go = (id: string) => {

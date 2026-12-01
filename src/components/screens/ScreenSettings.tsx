@@ -202,6 +202,10 @@ export const ScreenSettings: React.FC = () => {
         <div className="text-center text-[11px] text-gasra-text-muted py-2">
           Gasra V1.0 · « من حومتك، لبلادك » · Défi Design
         </div>
+        {/* crédit obligatoire de la licence CC-BY 4.0 des emojis */}
+        <p className="text-center text-[10.5px] text-gasra-text-muted pb-2" data-no-tr>
+          Emojis basés sur Twemoji (jdecked/twemoji), © Twitter, Inc. et contributeurs, CC-BY 4.0 · modifiés par chakayen?
+        </p>
       </div>
     </div>
   );
