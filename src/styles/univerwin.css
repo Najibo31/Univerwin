@@ -3407,12 +3407,20 @@ input[type="range"].ck-range { width: 100%; accent-color: var(--p-btn); height: 
 .sm-list li .sm-go { flex: none; width: auto; padding: 0 10px 0 12px; }
 .sm-list li .sm-faces { min-width: 0; }
 
-/* 2 · Menu latéral : le fil de couleur de la rubrique active est posé à l'intérieur
-   de la pastille (plus collé au bord arrondi), menu ouvert comme replié. */
-.ck-lnav .uw-nb.is-active::before { left: 5px !important; width: 3px; height: 18px; margin-top: -9px; border-radius: 3px !important; }
-[dir="rtl"] .ck-lnav .uw-nb.is-active::before { left: auto !important; right: 5px !important; }
-.uw-lnav.is-collapsed .uw-nb.is-active::before, .ck-lnav.is-collapsed .uw-nb.is-active::before { left: 3px !important; height: 16px; margin-top: -8px; }
-[dir="rtl"] .uw-lnav.is-collapsed .uw-nb.is-active::before { left: auto !important; right: 3px !important; }
+/* 2 · Menu latéral (01/12) :
+   – la zone qui défile laisse 6 px de chaque côté : la case active, son ombre et le contour
+     de focus ne sont plus rognés sur les bords ;
+   – le fil de couleur est centré verticalement (l'ancien décalage s'ajoutait à un translate)
+     collé au bord gauche de la case, sur sa partie droite (hors de l'arrondi des coins). */
+.ck-lnav .ck-scroll { margin-left: 0 !important; margin-right: 0 !important; padding: 4px 6px 8px !important; }
+.ck-lnav .uw-nb:focus-visible { outline-offset: 1px !important; border-radius: 12px !important; }
+.ck-lnav .uw-nb.is-active::before { left: 0 !important; right: auto !important; top: 50% !important; width: 3px !important; height: 14px !important; margin: 0 !important; transform: translateY(-50%) !important; border-radius: 0 3px 3px 0 !important; }
+[dir="rtl"] .ck-lnav .uw-nb.is-active::before { left: auto !important; right: 0 !important; border-radius: 3px 0 0 3px !important; }
+.ck-lnav.is-collapsed .uw-nb.is-active::before { left: 0 !important; height: 14px !important; }
+[dir="rtl"] .ck-lnav.is-collapsed .uw-nb.is-active::before { left: auto !important; right: 0 !important; }
+/* le bouton Publier, les réglages et la carte de profil gardent la même marge : rien n'est rogné */
+.ck-lnav:not(.is-collapsed) .ck-pub, .ck-lnav .ck-ctrl, .ck-lnav:not(.is-collapsed) .uw-mecard { margin-left: 6px; margin-right: 6px; width: auto; }
+.ck-lnav:not(.is-collapsed) .ck-brand.uw-brand { padding-left: 12px; padding-right: 8px; }
 
 /* 3 · Icônes dans les boutons pleins et les états actifs : elles prennent la couleur du texte.
    Toutes les icônes du site étaient forcées en bleu : sur un fond bleu (onglet actif, puce choisie,
