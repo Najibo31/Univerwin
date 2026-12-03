@@ -12,6 +12,7 @@ import { motion } from "motion/react";
 import { Post } from "../../data/mockData";
 import { LevelBadge } from "../common/LevelBadge";
 import { ReactionsBar } from "../common/ReactionsBar";
+import { DoubleTapLike } from "../common/DoubleTapLike";
 import { CoffeeModal } from "../common/CoffeeModal";
 import { EllamaLiveModal } from "../common/EllamaLiveModal";
 import { WelcomeCard } from "../common/WelcomeCard";
@@ -245,7 +246,7 @@ export const ScreenFeed: React.FC = () => {
                   {initials}
                 </Link>
 
-                <article className="ln-card">
+                <DoubleTapLike className="ln-card" postId={post.id} userReaction={post.userReaction}>
                   <header className="ln-head">
                     <Link to={`/profil/${post.authorId}`} className="ln-who">
                       <span className="ln-mav" aria-hidden="true">{initials}</span>
@@ -387,7 +388,7 @@ export const ScreenFeed: React.FC = () => {
                     <span><Share2 size={14} />{post.sharesCount}</span>
                   </footer>
                   </div>
-                </article>
+                </DoubleTapLike>
               </li>
             );
           })}

@@ -5,6 +5,7 @@ import { useApp } from "../../context/AppContext";
 import { PostComment, INFLUENCER_POSTS } from "../../data/mockData";
 import { LevelBadge } from "../common/LevelBadge";
 import { ReactionsBar } from "../common/ReactionsBar";
+import { DoubleTapLike } from "../common/DoubleTapLike";
 import { CoffeeModal } from "../common/CoffeeModal";
 import { Emo } from "../common/Emo";
 
@@ -60,7 +61,7 @@ export const ScreenPostDetail: React.FC = () => {
       </div>
 
       {/* Main Post Card */}
-      <article className="p-4 rounded-3xl bg-gasra-surface border border-gasra-surface-border shadow-xs mb-4">
+      <DoubleTapLike className="p-4 rounded-3xl bg-gasra-surface border border-gasra-surface-border shadow-xs mb-4" postId={post.id} userReaction={post.userReaction}>
         {/* Author Header */}
         <div className="flex items-center justify-between gap-3 mb-3">
           <Link to={`/profil/${post.authorId}`} className="flex items-center gap-2.5">
@@ -141,7 +142,7 @@ export const ScreenPostDetail: React.FC = () => {
           userReaction={post.userReaction}
           onCoffeeClick={() => setCoffeeModalOpen(true)}
         />
-      </article>
+      </DoubleTapLike>
 
       {/* Comments Section */}
       <div className="space-y-3 mb-6">

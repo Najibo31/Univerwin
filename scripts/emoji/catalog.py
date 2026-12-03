@@ -126,6 +126,11 @@ def band(e):
         return 2000
     return 1000
 items.sort(key=lambda e: (ORDER.index(e["cat"]), band(e)))
+# Emojis retirés du catalogue chakayen/univerwin (décision produit)
+EXCLUDE = {"1f1ee-1f1f1", "2721", "1f52f", "1f48f", "1f491",
+           "1f468-200d-2764-fe0f-200d-1f468", "1f468-200d-2764-fe0f-200d-1f48b-200d-1f468",
+           "1f469-200d-2764-fe0f-200d-1f469", "1f469-200d-2764-fe0f-200d-1f48b-200d-1f469"}
+items = [e for e in items if e["file"] not in EXCLUDE]
 json.dump(items, open(OUTJ, "w"), ensure_ascii=False, separators=(",", ":"))
 from collections import Counter
 print(len(items), Counter(e["cat"] for e in items))
